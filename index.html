@@ -232,6 +232,19 @@
         padding:20px 22px;color:var(--ink-2);background:var(--green-soft);font-size:.99rem;
       }
 
+      /* botanical plates */
+      .plates{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+      @media (max-width:860px){ .plates{grid-template-columns:repeat(2,1fr)} }
+      @media (max-width:520px){ .plates{grid-template-columns:1fr} }
+      .plates figure{margin:0}
+      .plates .p-frame{
+        border-radius:14px;overflow:hidden;border:1px solid var(--line);
+        box-shadow:var(--shadow);background:#ffffff;
+      }
+      .plates img{width:100%;height:auto}
+      .plates figcaption{text-align:center}
+      .plates figcaption i{color:var(--ink-2)}
+
       /* next steps + contact */
       .steps-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
       @media (max-width:860px){ .steps-grid{grid-template-columns:1fr} }
@@ -300,6 +313,7 @@
           <a href="#projetos">Projetos</a>
           <a href="#publicacoes">Publicações</a>
           <a href="#campo">Campo</a>
+          <a href="#pranchas">Pranchas</a>
           <a href="#contato">Contato</a>
         </nav>
       </div>
@@ -600,6 +614,43 @@
         </div>
       </section>
 
+      <!-- PRANCHAS BOTÂNICAS -->
+      <section id="pranchas">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="rule"></div>
+            <h2>Pranchas botânicas</h2>
+            <p>Ilustrações científicas de espécies de <i>Eugenia</i>, em nanquim, por R. Garcia. Mais pranchas serão acrescentadas a esta seção.</p>
+          </div>
+          <div class="plates">
+            <figure>
+              <div class="p-frame"><img src="assets/pranchas/eugenia-brasiliensis.jpg" alt="Prancha botânica de Eugenia brasiliensis: ramo florido, botão floral ampliado e fruto" loading="lazy" /></div>
+              <figcaption><i>Eugenia brasiliensis</i> L.</figcaption>
+            </figure>
+            <figure>
+              <div class="p-frame"><img src="assets/pranchas/eugenia-excelsa.jpg" alt="Prancha botânica de Eugenia excelsa: ramo florido, botões, flor aberta e fruto" loading="lazy" /></div>
+              <figcaption><i>Eugenia excelsa</i> L.</figcaption>
+            </figure>
+            <figure>
+              <div class="p-frame"><img src="assets/pranchas/eugenia-squamiflora.jpg" alt="Prancha botânica de Eugenia squamiflora: ramo e detalhe da flor" loading="lazy" /></div>
+              <figcaption><i>Eugenia squamiflora</i> L.</figcaption>
+            </figure>
+            <figure>
+              <div class="p-frame"><img src="assets/pranchas/eugenia-bimarginata.jpg" alt="Prancha botânica de Eugenia bimarginata: ramo com flores pequenas, botão e fruto" loading="lazy" /></div>
+              <figcaption><i>Eugenia bimarginata</i> L.</figcaption>
+            </figure>
+            <figure>
+              <div class="p-frame"><img src="assets/pranchas/eugenia-adstringens.jpg" alt="Prancha botânica de Eugenia adstringens: ramo com botões, botão ampliado e fruto" loading="lazy" /></div>
+              <figcaption><i>Eugenia adstringens</i> L.</figcaption>
+            </figure>
+            <figure>
+              <div class="p-frame"><img src="assets/pranchas/eugenia-bahiensis.jpg" alt="Prancha botânica de Eugenia bahiensis: ramo e detalhe da flor" loading="lazy" /></div>
+              <figcaption><i>Eugenia bahiensis</i> L.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <!-- PRÓXIMOS PASSOS + CONTATO -->
       <section id="contato">
         <div class="wrap">
@@ -686,7 +737,7 @@
         });
 
         // Scroll-spy: highlight current section in nav
-        var sections = ['sobre','formacao','pesquisa','projetos','publicacoes','campo','contato'];
+        var sections = ['sobre','formacao','pesquisa','projetos','publicacoes','campo','pranchas','contato'];
         var navMap = {};
         links.querySelectorAll('a').forEach(function(a){
           navMap[a.getAttribute('href').slice(1)] = a;
