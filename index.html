@@ -227,6 +227,8 @@
       .gallery .g-frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
       .gallery img{width:100%;height:250px;object-fit:cover}
       @media (max-width:860px){ .gallery img{height:230px} }
+      .gallery figure.wide{grid-column:1/-1;width:100%;max-width:680px;margin:0 auto}
+      .gallery figure.wide img{height:auto}
       .note{
         margin-top:22px;border:1px dashed var(--green-2);border-radius:var(--radius);
         padding:20px 22px;color:var(--ink-2);background:var(--green-soft);font-size:.99rem;
@@ -605,14 +607,14 @@
               <div class="g-frame"><img src="assets/herbario.webp" alt="Ilustração de mesa de herbário com exsicatas, microscópio e frutos de Eugenia em frascos" /></div>
               <figcaption>No herbário: exsicatas, frutos em conserva e o caderno onde cada coleta vira registro permanente.</figcaption>
             </figure>
-            <figure>
-              <div class="g-frame"><img src="assets/flor.webp" alt="Ilustração botânica de flores de Myrtaceae com estames numerosos sobre fundo verde-escuro" /></div>
-              <figcaption>A flor de Myrtaceae: centenas de estames são a assinatura visual da família — e um caráter-chave na identificação.</figcaption>
+            <figure class="wide">
+              <div class="g-frame"><img src="assets/fotos/eugenia-petaloidea-prancha.jpg" alt="Prancha fotográfica de Eugenia petaloidea em quatro painéis: a, flor; b, flor aberta; c, fruto; d, antera polisporangiada em microscopia eletrônica de varredura, com escala de 500 µm" /></div>
+              <figcaption><i>Eugenia petaloidea</i> — a–b: flores; c: fruto; d: antera polisporangiada em microscopia eletrônica de varredura (MEV). Fotos a–c: Bruno Amorim. MEV: Augusto Giaretta.</figcaption>
             </figure>
           </div>
           <div class="note">
-            A foto de <i>Eugenia pisonis</i> é a primeira foto real da galeria; as demais imagens são
-            ilustrações botânicas que seguram o lugar. Envie mais fotos de campo — coletas, expedições,
+            A foto de <i>Eugenia pisonis</i> e a prancha de <i>Eugenia petaloidea</i> são fotos reais;
+            as demais imagens são ilustrações botânicas que seguram o lugar. Envie mais fotos de campo — coletas, expedições,
             herbários visitados, plantas fotografadas — que elas substituem as ilustrações, cada uma
             com legenda, local e data.
           </div>
