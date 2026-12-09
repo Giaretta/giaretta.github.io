@@ -110,7 +110,6 @@
       .hero h1 em{font-style:italic;color:var(--green)}
       .hero .affil{font-size:1.08rem;color:var(--ink-2);margin:0 0 18px}
       .hero .lede{font-size:1.13rem;color:var(--ink-2);max-width:56ch;margin:0 0 26px}
-      .hero .lede strong{color:var(--ink)}
       .cta-row{display:flex;flex-wrap:wrap;gap:12px}
       .btn{
         display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 20px;
@@ -153,7 +152,6 @@
       .about-grid figure{margin:0}
       .about-grid figure img{border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);width:100%;height:100%;max-height:430px;object-fit:cover}
       .about-txt p{margin:0 0 16px;color:var(--ink-2)}
-      .about-txt p strong{color:var(--ink)}
       .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
       .chip{
         font-size:.88rem;font-weight:600;padding:8px 13px;border-radius:999px;
@@ -193,18 +191,7 @@
       .project-body p{color:var(--ink-2);margin:0 0 14px}
       .project-img{min-height:280px}
       .project-img img{width:100%;height:100%;object-fit:cover}
-      .flow{
-        display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-        padding:20px 34px 26px;border-top:1px solid var(--line);background:var(--bg-soft);
-      }
-      @media (max-width:560px){ .flow{padding:18px 20px 22px} }
-      .flow .step{
-        font-family:"IBM Plex Mono",monospace;font-size:.83rem;font-weight:500;
-        background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);
-      }
-      .flow .arrow{color:var(--ink-3);font-weight:700}
-      .flow-label{width:100%;font-size:.82rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
-      .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+      .proj-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:20px}
       @media (max-width:760px){ .proj-grid{grid-template-columns:1fr} }
       .mini-proj{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--surface)}
       .mini-proj h3{margin:0 0 8px;font-size:1.16rem;font-weight:600}
@@ -214,20 +201,14 @@
       /* publications */
       .pub-list{display:flex;flex-direction:column}
       .pub{
-        display:grid;grid-template-columns:86px 1fr auto;gap:20px;align-items:start;
-        padding:24px 0;border-top:1px solid var(--line);
+        display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:baseline;
+        padding:11px 0;border-top:1px solid var(--line);
       }
-      @media (max-width:640px){ .pub{grid-template-columns:1fr;gap:8px} }
-      .pub .year{font-family:"Lora",serif;font-size:1.3rem;font-weight:600;color:var(--green)}
-      .pub h3{margin:0 0 6px;font-size:1.13rem;font-weight:600;line-height:1.4}
+      .pub .year{font-family:"IBM Plex Mono",monospace;font-size:.92rem;color:var(--ink-3)}
+      .pub h3{margin:0 0 2px;font-size:1.02rem;font-weight:600;line-height:1.35}
       .pub h3 i{color:var(--green)}
-      .pub p{margin:0;color:var(--ink-2);font-size:.97rem}
+      .pub p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.5}
       .pub .venue{font-style:italic}
-      .pub .badge{
-        font-size:.78rem;font-weight:700;padding:7px 11px;border-radius:999px;white-space:nowrap;
-        background:var(--green-soft);color:var(--green);border:1px solid var(--line);
-      }
-      .pub .badge.soon{background:var(--berry-soft);color:var(--berry)}
       .profiles{
         margin-top:28px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);
         padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;
@@ -250,7 +231,6 @@
         margin-top:22px;border:1px dashed var(--green-2);border-radius:var(--radius);
         padding:20px 22px;color:var(--ink-2);background:var(--green-soft);font-size:.99rem;
       }
-      .note b{color:var(--ink)}
 
       /* next steps + contact */
       .steps-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
@@ -315,6 +295,7 @@
         </button>
         <nav class="links" id="navLinks" aria-label="Seções do site">
           <a href="#sobre">Sobre</a>
+          <a href="#formacao">Formação</a>
           <a href="#pesquisa">Pesquisa</a>
           <a href="#projetos">Projetos</a>
           <a href="#publicacoes">Publicações</a>
@@ -331,12 +312,13 @@
           <div>
             <p class="role">Sistemática vegetal · Taxonomia · Filogenômica</p>
             <h1>Augusto Giaretta<br />de Oliveira</h1>
-            <p class="affil">Pesquisador em sistemática e evolução de plantas — <i>Eugenia</i> e Myrtaceae</p>
+            <p class="affil">Professor da FCBA/UFGD · Curador do Herbário DDMS</p>
             <p class="lede">
-              Trabalho com a classificação e a história evolutiva de <strong><i>Eugenia</i></strong>, um dos
+              Trabalho com a classificação e a história evolutiva de <i>Eugenia</i>, um dos
               gêneros de plantas mais diversos dos Neotrópicos. Combino taxonomia clássica, trabalho de
-              campo e herbário e dados genômicos para entender <strong>por que existem tantas espécies</strong> —
+              campo e herbário e dados genômicos para entender por que existem tantas espécies —
               e qual o papel da hibridização e da duplicação do genoma nessa diversidade.
+              Realizei pós-doutorado na UFV em 2025–2026, concluído em 2026.
             </p>
             <div class="cta-row">
               <a class="btn btn-solid" href="#projetos">Projeto em destaque</a>
@@ -353,10 +335,10 @@
         <div class="wrap">
           <div class="facts" role="list" aria-label="Destaques">
             <div class="facts-in">
-              <div class="fact" role="listitem"><b><i>Eugenia</i></b><span>gênero foco — entre os mais ricos em espécies dos Neotrópicos</span></div>
-              <div class="fact" role="listitem"><b>Myrtaceae</b><span>família das mirtáceas: mirtas, jabuticabas, eucaliptos e goiabas</span></div>
+              <div class="fact" role="listitem"><b>36 artigos</b><span>publicados em periódicos, 2013–2026 (Currículo Lattes)</span></div>
+              <div class="fact" role="listitem"><b>2.252 citações</b><span>58 trabalhos no Google Scholar</span></div>
+              <div class="fact" role="listitem"><b>UFGD desde 2020</b><span>professor efetivo da FCBA e curador do Herbário DDMS</span></div>
               <div class="fact" role="listitem"><b>Angiosperms353</b><span>enriquecimento de alvos para filogenômica em larga escala</span></div>
-              <div class="fact" role="listitem"><b>54 terminais</b><span>base de dados nucleares + plastoma do estudo de 2022</span></div>
             </div>
           </div>
         </div>
@@ -376,32 +358,51 @@
             </figure>
             <div class="about-txt">
               <p>
-                Sou botânico e taxonomista, especialista na <strong>sistemática, classificação e evolução de
-                <i>Eugenia</i> (Myrtaceae)</strong>. Minha pesquisa parte do trabalho clássico de taxonomia —
+                Sou botânico e taxonomista, especialista na sistemática, classificação e evolução de
+                <i>Eugenia</i> (Myrtaceae). Sou professor efetivo da Faculdade de Ciências
+                Biológicas e Ambientais (FCBA) da Universidade Federal da Grande Dourados (UFGD) desde
+                março de 2020 e curador do Herbário DDMS desde novembro de 2020.
+                Em 2025–2026, realizei pós-doutorado na Universidade Federal de Viçosa (UFV), concluído em 2026.
+              </p>
+              <p>
+                Minha pesquisa parte do trabalho clássico de taxonomia —
                 coleta em campo, estudo de exsicatas em herbários e análise morfológica — e chega à
                 filogenômica, usando sequenciamento de nova geração para reconstruir as relações de
                 parentesco dentro do gênero.
               </p>
               <p>
                 Nos últimos anos, meu foco tem sido testar mecanismos pouco explorados na diversificação de
-                <i>Eugenia</i>: a <strong>evolução reticulada</strong> (hibridização e introgressão) e a
-                <strong>poliploidização</strong> (duplicação completa do genoma). Para isso, trabalho com o
-                conjunto de sondas <strong>Angiosperms353</strong>, pipelines como o HybPiper e métodos de
+                <i>Eugenia</i>: a evolução reticulada (hibridização e introgressão) e a
+                poliploidização (duplicação completa do genoma). Para isso, trabalho com o
+                conjunto de sondas Angiosperms353, pipelines como o HybPiper e métodos de
                 árvores de espécies e redes filogenéticas, além de citometria de fluxo para estimar ploidia.
-              </p>
-              <p>
-                Também atuo na comunidade científica como revisor de manuscritos para periódicos da área de
-                taxonomia e botânica, incluindo <strong>Kew Bulletin</strong>, <strong>Phytotaxa</strong>,
-                <strong>AoB PLANTS</strong> e <strong>Feddes Repertorium</strong>.
               </p>
               <div class="chips" aria-label="Áreas de atuação">
                 <span class="chip">Taxonomia de <i>Eugenia</i></span>
                 <span class="chip">Sistemática de Myrtaceae</span>
                 <span class="chip">Filogenômica</span>
                 <span class="chip">Trabalho de campo e herbário</span>
-                <span class="chip">Revisão por pares</span>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMAÇÃO -->
+      <section id="formacao">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="rule"></div>
+            <h2>Formação &amp; trajetória</h2>
+            <p>Da graduação no Espírito Santo ao doutorado sanduíche em Kew — e à docência na UFGD. Fonte: Currículo Lattes (atualizado em 02/12/2026) e ORCID.</p>
+          </div>
+          <div class="interests">
+            <article class="interest"><span class="num">2010</span><div><h3>Graduação em Ciências Biológicas — UFES</h3><p>Universidade Federal do Espírito Santo. Base em botânica, florística e ecologia de restingas, tema dos primeiros trabalhos publicados.</p></div></article>
+            <article class="interest"><span class="num">2013</span><div><h3>Mestrado em Botânica — Jardim Botânico do Rio de Janeiro</h3><p>Escola Nacional de Botânica Tropical, Instituto de Pesquisas Jardim Botânico do Rio de Janeiro. Início do trabalho taxonômico com <i>Eugenia</i>.</p></div></article>
+            <article class="interest"><span class="num">2018</span><div><h3>Doutorado em Botânica — USP, com sanduíche em Kew</h3><p>Universidade de São Paulo, com período no Royal Botanic Gardens, Kew (Reino Unido). Tese voltada à sistemática e evolução de <i>Eugenia</i>.</p></div></article>
+            <article class="interest"><span class="num">2018–20</span><div><h3>Pós-doutorado — USP</h3><p>Instituto de Biociências, Universidade de São Paulo. Foco em filogenômica e diversificação neotropical de <i>Eugenia</i> com Angiosperms353.</p></div></article>
+            <article class="interest"><span class="num">2020–</span><div><h3>Professor e curador — UFGD</h3><p>Professor efetivo da FCBA/UFGD desde 03/2020 e curador do Herbário DDMS desde 11/2020.</p></div></article>
+            <article class="interest"><span class="num">2025–26</span><div><h3>Pós-doutorado — UFV</h3><p>Universidade Federal de Viçosa. Continuidade da agenda em evolução reticulada, poliploidização e filogenômica de <i>Eugenia</i>.</p></div></article>
           </div>
         </div>
       </section>
@@ -493,16 +494,6 @@
                 <img src="assets/flor.webp" alt="Ilustração botânica de flores de Myrtaceae com centenas de estames brancos e rosados, folhas verdes e frutos jovens" />
               </div>
             </div>
-            <div class="flow" aria-label="Fluxo de métodos do projeto">
-              <span class="flow-label">Fluxo de trabalho</span>
-              <span class="step">Coleta e herbário</span><span class="arrow">→</span>
-              <span class="step">Angiosperms353</span><span class="arrow">→</span>
-              <span class="step">HybPiper</span><span class="arrow">→</span>
-              <span class="step">ASTRAL</span><span class="arrow">→</span>
-              <span class="step">PhyloNet · HybPhaser</span><span class="arrow">→</span>
-              <span class="step">Citometria de fluxo</span><span class="arrow">→</span>
-              <span class="step">Modelos de diversificação</span>
-            </div>
           </article>
 
           <div class="proj-grid">
@@ -516,15 +507,6 @@
                 originais não capturavam.
               </p>
             </article>
-            <article class="mini-proj">
-              <span class="when">ROTINA DE ESTUDOS · SEG &amp; QUA</span>
-              <h3>Frente de aprendizagem em genômica evolutiva</h3>
-              <p>
-                Aprofundamento contínuo em hibridização, introgressão e duplicação genômica: leitura
-                comentada de artigos recentes de periódicos de referência, duas vezes por semana, com foco
-                nos métodos aplicáveis aos dados de Angiosperms353 em <i>Eugenia</i>.
-              </p>
-            </article>
           </div>
         </div>
       </section>
@@ -535,55 +517,55 @@
           <div class="sec-head">
             <div class="rule"></div>
             <h2>Publicações</h2>
-            <p>Trabalhos selecionados e atividade editorial. A lista completa entra aqui assim que os links de ORCID e Google Scholar forem ligados ao site.</p>
+            <p>36 artigos listados no Currículo Lattes (2013–2026). Abaixo, a relação com periódico e DOI quando disponível — clique no DOI para abrir o artigo. Lista completa e atualizada nos perfis ao final da seção.</p>
           </div>
 
           <div class="pub-list">
-            <article class="pub">
-              <span class="year">2022</span>
-              <div>
-                <h3>Estudo filogenômico de <i>Eugenia</i> com dados nucleares e de plastoma</h3>
-                <p>
-                  Análise com 54 terminais combinando marcadores nucleares e o plastoma, estabelecendo a
-                  base filogenética hoje usada para testar hibridização e poliploidização no gênero.
-                  <span class="venue">Título completo, periódico e DOI serão inseridos a partir da lista oficial de publicações.</span>
-                </p>
-              </div>
-              <span class="badge">Filogenômica</span>
-            </article>
-            <article class="pub">
-              <span class="year">—</span>
-              <div>
-                <h3>Taxonomia e sistemática de Myrtaceae neotropicais</h3>
-                <p>
-                  Conjunto de trabalhos de descrição, revisão e classificação de <i>Eugenia</i> e gêneros
-                  afins, publicados ao longo da trajetória — a relação completa, com links para cada artigo,
-                  ocupa esta seção na próxima atualização.
-                </p>
-              </div>
-              <span class="badge soon">Lista em montagem</span>
-            </article>
-            <article class="pub">
-              <span class="year">—</span>
-              <div>
-                <h3>Revisão por pares</h3>
-                <p>
-                  Pareceres para <span class="venue">Kew Bulletin</span>, <span class="venue">Phytotaxa</span>,
-                  <span class="venue">AoB PLANTS</span> e <span class="venue">Feddes Repertorium</span>,
-                  em manuscritos de taxonomia e sistemática vegetal.
-                </p>
-              </div>
-              <span class="badge">Serviço acadêmico</span>
-            </article>
+            <article class="pub"><span class="year">2026</span><div><h3>Espécies Arbóreas do Jardim Botânico Palmarum, Espírito Santo</h3><p>Tressmann, L.K., Alyson, V., Silva, L.P., Giaretta, A., Menezes, L.F.T. &amp; Antar, G.M. <span class="venue">Paubrasilia</span> 9: e232. DOI: <a href="https://doi.org/10.33447/paubrasilia.2026.e0232" target="_blank" rel="noopener">10.33447/paubrasilia.2026.e0232</a></p></div></article>
+            <article class="pub"><span class="year">2026</span><div><h3>Inflorescence architecture and development in the megadiverse <i>Eugenia</i> (Myrteae, Myrtaceae): an evolutionary perspective</h3><p>Giaretta, A. et al. <span class="venue">AoB PLANTS</span> 18(5): plag037. DOI: <a href="https://doi.org/10.1093/aobpla/plag037" target="_blank" rel="noopener">10.1093/aobpla/plag037</a></p></div></article>
+            <article class="pub"><span class="year">2026</span><div><h3>Typification of and nomenclatural notes on <i>Eugenia</i> L. (Myrtaceae) from the Amazon</h3><p>Amorim, G., Lucas, E., Giaretta, A., Barbosa, M.R.V. &amp; Thomas, W.W. <span class="venue">Botany Letters</span>. DOI: <a href="https://doi.org/10.1080/23818107.2026.2660203" target="_blank" rel="noopener">10.1080/23818107.2026.2660203</a></p></div></article>
+            <article class="pub"><span class="year">2025</span><div><h3>A taxonomic treatment of Alismataceae (Alismatales) in the Brazilian Pantanal</h3><p>Pestana, M.C.A., Lehtonen, S., Falck, D., Silva, F.H.B., Silva, E.P. &amp; Giaretta, A. <span class="venue">Phytotaxa</span> 721: 1–49. DOI: <a href="https://doi.org/10.11646/phytotaxa.721.1.1" target="_blank" rel="noopener">10.11646/phytotaxa.721.1.1</a></p></div></article>
+            <article class="pub"><span class="year">2024</span><div><h3>Phylogenomics and the rise of the angiosperms</h3><p>Coautoria. <span class="venue">Nature</span> 629: 843–850.</p></div></article>
+            <article class="pub"><span class="year">2024</span><div><h3>Polysporangiate anthers described in <i>Eugenia</i> (Myrtaceae) with notes on evolutionary patterns</h3><p>Giaretta, A., Souza, M.A.D., Amorim, B.S., Sano, P.T. &amp; Lucas, E. <span class="venue">Phytotaxa</span> 642: 21–36. DOI: <a href="https://doi.org/10.11646/phytotaxa.642.1.2" target="_blank" rel="noopener">10.11646/phytotaxa.642.1.2</a></p></div></article>
+            <article class="pub"><span class="year">2024</span><div><h3>Stem adaptation in <i>Heteranthera zosterifolia</i> Mart. (Pontederiaceae) across distinct water depths</h3><p>Monteiro, M.M., Giaretta, A., Nascimento, J.C.T.C., Pestana, M.C.A. &amp; Mussury, R.M. <span class="venue">Acta Botanica Brasilica</span> 38: e20240065.</p></div></article>
+            <article class="pub"><span class="year">2024</span><div><h3>Towards a species-level phylogeny for Neotropical Myrtaceae: notes on topology and resources for future studies</h3><p><span class="venue">American Journal of Botany</span> 111.</p></div></article>
+            <article class="pub"><span class="year">2023</span><div><h3><i>Eugenia aeterna</i>, a new species of <i>Eugenia</i> sect. <i>Eugenia</i> (Myrtaceae) from Atlantic Forest in São Paulo, Brazil</h3><p>Mazine, F.F., Valdemarin, K.S., Giaretta, A. &amp; Sobral, M. <span class="venue">Phytotaxa</span> 585: 233–238. DOI: <a href="https://doi.org/10.11646/phytotaxa.585.3.5" target="_blank" rel="noopener">10.11646/phytotaxa.585.3.5</a></p></div></article>
+            <article class="pub"><span class="year">2023</span><div><h3>Reestablishment of Amazonian species <i>Eugenia pisonis</i> (Myrtaceae)</h3><p>Giaretta, A. &amp; Morais, L.C. de. <span class="venue">Phytotaxa</span> 595: 286–290. DOI: <a href="https://doi.org/10.11646/phytotaxa.595.3.2" target="_blank" rel="noopener">10.11646/phytotaxa.595.3.2</a></p></div></article>
+            <article class="pub"><span class="year">2022</span><div><h3>Phylogenetic relationships within the hyper-diverse genus <i>Eugenia</i> (Myrtaceae: Myrteae) based on target enrichment sequencing</h3><p>Giaretta, A., Murphy, B., Maurin, O., Mazine, F.F., Sano, P. &amp; Lucas, E. <span class="venue">Frontiers in Plant Science</span> 12: 759460. DOI: <a href="https://doi.org/10.3389/fpls.2021.759460" target="_blank" rel="noopener">10.3389/fpls.2021.759460</a> — base com 54 terminais, dados nucleares e plastoma.</p></div></article>
+            <article class="pub"><span class="year">2022</span><div><h3>Three new species of <i>Eugenia</i> (Myrtaceae) from the Atlantic Forest of southeastern Brazil</h3><p>Fernandes, T., Giaretta, A., Sobral, M., Souza, M.C. &amp; Braga, J.M.A. <span class="venue">Phytotaxa</span> 552: 51–62. DOI: <a href="https://doi.org/10.11646/phytotaxa.552.1.4" target="_blank" rel="noopener">10.11646/phytotaxa.552.1.4</a></p></div></article>
+            <article class="pub"><span class="year">2022</span><div><h3>A tribute to resistance: <i>Eugenia quilombola</i> (Myrtaceae), a new species with multilocular anthers from the Atlantic Forest of northeastern Brazil</h3><p>Amorim, B.S. et al. &amp; Giaretta, A. <span class="venue">Phytotaxa</span> 543: 31–40. DOI: <a href="https://doi.org/10.11646/phytotaxa.543.1.3" target="_blank" rel="noopener">10.11646/phytotaxa.543.1.3</a></p></div></article>
+            <article class="pub"><span class="year">2022</span><div><h3>Brazilian Flora 2020: Leveraging the power of a collaborative scientific network</h3><p>Coautoria. <span class="venue">Taxon</span> 71: 178–198.</p></div></article>
+            <article class="pub"><span class="year">2021</span><div><h3>Taxonomic monograph of <i>Eugenia</i> sect. <i>Schizocalomyrtus</i> (Myrtaceae: Myrteae), a group within <i>Eugenia</i> with unusual flowers</h3><p>Giaretta, A., Lucas, E. &amp; Sano, P.T. <span class="venue">Phytotaxa</span> 524: 135–177. DOI: <a href="https://doi.org/10.11646/phytotaxa.524.3.1" target="_blank" rel="noopener">10.11646/phytotaxa.524.3.1</a></p></div></article>
+            <article class="pub"><span class="year">2021</span><div><h3>A nuclear phylogenomic study of the angiosperm order Myrtales, exploring the potential and limitations of the universal Angiosperms353 probe set</h3><p>Maurin, O. et al. &amp; Giaretta, A. <span class="venue">American Journal of Botany</span> 108: 1087–1111. DOI: <a href="https://doi.org/10.1002/ajb2.1699" target="_blank" rel="noopener">10.1002/ajb2.1699</a></p></div></article>
+            <article class="pub"><span class="year">2020</span><div><h3>A new <i>Eugenia</i> (Myrtaceae) from Suriname with “six petals” display</h3><p>Giaretta, A. &amp; Sano, P.T. <span class="venue">Phytotaxa</span> 461: 125–130. DOI: <a href="https://doi.org/10.11646/phytotaxa.461.2.4" target="_blank" rel="noopener">10.11646/phytotaxa.461.2.4</a></p></div></article>
+            <article class="pub"><span class="year">2020</span><div><h3>Convergent evolution in calyptrate flowers of Syzygieae (Myrtaceae)</h3><p>Vasconcelos, T.N.C., Lucas, E., Conejero, M., Giaretta, A. &amp; Prenner, G. <span class="venue">Botanical Journal of the Linnean Society</span> 192: 498–509. DOI: <a href="https://doi.org/10.1093/botlinnean/boz105" target="_blank" rel="noopener">10.1093/botlinnean/boz105</a></p></div></article>
+            <article class="pub"><span class="year">2020</span><div><h3>Nomenclatural and taxonomic changes in tribe Myrteae (Myrtaceae) spurred by molecular phylogenies</h3><p>Proença, C.E.B., Faria, J.E.Q., Giaretta, A. et al. <span class="venue">Heringeriana</span> 14: 49–61. DOI: <a href="https://doi.org/10.17648/heringeriana.v14i1.917914" target="_blank" rel="noopener">10.17648/heringeriana.v14i1.917914</a></p></div></article>
+            <article class="pub"><span class="year">2019</span><div><h3>A new <i>Eugenia</i> (Myrtaceae) from Amazonian Brazil: an unusual combination of features reveals more variability than previously thought</h3><p>Giaretta, A. &amp; Sano, P.T. <span class="venue">Phytotaxa</span> 415: 264–270. DOI: <a href="https://doi.org/10.11646/phytotaxa.415.5.2" target="_blank" rel="noopener">10.11646/phytotaxa.415.5.2</a></p></div></article>
+            <article class="pub"><span class="year">2019</span><div><h3>Calyx (con)fusion in a hyper-diverse genus: Parallel evolution of unusual flower patterns in <i>Eugenia</i> (Myrtaceae)</h3><p>Giaretta, A. et al. <span class="venue">Molecular Phylogenetics and Evolution</span> 139: 106553. DOI: <a href="https://doi.org/10.1016/j.ympev.2019.106553" target="_blank" rel="noopener">10.1016/j.ympev.2019.106553</a></p></div></article>
+            <article class="pub"><span class="year">2019</span><div><h3>Phylogenetic placement of new species with fused calyx reveals homoplastic character in <i>Eugenia</i> (Myrtaceae)</h3><p><span class="venue">Systematic Botany</span> 44: 66–73.</p></div></article>
+            <article class="pub"><span class="year">2019</span><div><h3>Two new species of <i>Eugenia</i> (Myrtaceae, Myrteae) with fused calyx from the Atlantic coastal forest, Brazil</h3><p>Valdemarin, K.S., Giaretta, A., Sobral, M., Souza, V.C. &amp; Mazine, F.F. <span class="venue">Phytotaxa</span> 403: 99–110. DOI: <a href="https://doi.org/10.11646/phytotaxa.403.2.3" target="_blank" rel="noopener">10.11646/phytotaxa.403.2.3</a></p></div></article>
+            <article class="pub"><span class="year">2018</span><div><h3>Phylogeny and biogeography of the hyper-diverse genus <i>Eugenia</i> (Myrtaceae: Myrteae), with emphasis on <i>E.</i> sect. <i>Umbellatae</i>, the most unmanageable clade</h3><p><span class="venue">Taxon</span> 67: 752–769.</p></div></article>
+            <article class="pub"><span class="year">2018</span><div><h3>Brazilian Flora 2020: Innovation and collaboration to meet Target 1 of the Global Strategy for Plant Conservation (GSPC)</h3><p>Coautoria. <span class="venue">Rodriguésia</span> 69: 1513–1527.</p></div></article>
+            <article class="pub"><span class="year">2018</span><div><h3>Nomenclatural notes on <i>Eugenia</i> with closed calyces: <i>Calycorectes</i> O.Berg and <i>Mitranthes</i> O.Berg (Myrtaceae)</h3><p>Giaretta, A., Lucas, E., Souza, M.C., Mazine, F.F. &amp; Sano, P.T. <span class="venue">Phytotaxa</span> 362: 282–286. DOI: <a href="https://doi.org/10.11646/phytotaxa.362.3.4" target="_blank" rel="noopener">10.11646/phytotaxa.362.3.4</a></p></div></article>
+            <article class="pub"><span class="year">2018</span><div><h3>Two new species of <i>Eugenia</i> (Myrtaceae) from the Atlantic forest of Espírito Santo, Brazil</h3><p>Giaretta, A., Souza, M.C., Menezes, L.F.T. &amp; Peixoto, A.L. <span class="venue">Phytotaxa</span> 336: 181–189. DOI: <a href="https://doi.org/10.11646/phytotaxa.336.2.5" target="_blank" rel="noopener">10.11646/phytotaxa.336.2.5</a></p></div></article>
+            <article class="pub"><span class="year">2017</span><div><h3>Myrteae phylogeny, calibration, biogeography and diversification patterns: Increased understanding in the most species rich tribe of Myrtaceae</h3><p><span class="venue">Molecular Phylogenetics and Evolution</span> 109: 113–137.</p></div></article>
+            <article class="pub"><span class="year">2016</span><div><h3>Processos históricos influenciando a elevada riqueza arbórea na Floresta Atlântica do sul da Bahia</h3><p>Lopes, L.C.M., Giaretta, A., Araújo, T.F., Rocha, D.S.B. &amp; Mariano-Neto, E. <span class="venue">Agrotrópica</span> 28: 169–178. DOI: <a href="https://doi.org/10.21757/0103-3816.2016v28n2p169-178" target="_blank" rel="noopener">10.21757/0103-3816.2016v28n2p169-178</a></p></div></article>
+            <article class="pub"><span class="year">2015</span><div><h3>Diversity of Myrtaceae in the southeastern Atlantic forest of Brazil as a tool for conservation</h3><p><span class="venue">Revista Brasileira de Botânica</span> 38: 175–185.</p></div></article>
+            <article class="pub"><span class="year">2015</span><div><h3>Myrtaceae da restinga no norte do Espírito Santo, Brasil</h3><p>Giaretta, A. &amp; Peixoto, A.L. <span class="venue">Boletim do Museu de Biologia Mello Leitão</span>.</p></div></article>
+            <article class="pub"><span class="year">2015</span><div><h3>Nomenclatural note on <i>Eugenia maritima</i> and <i>Myrcia polyantha</i> (Myrtaceae)</h3><p>Sobral, M., Mazine, F.F. &amp; Giaretta, A. <span class="venue">Phytoneuron</span> 2015-30: 1–3.</p></div></article>
+            <article class="pub"><span class="year">2014</span><div><h3>Composição e estrutura de uma restinga arbustiva aberta no norte do Espírito Santo e relações florísticas com formações similares no sudeste do Brasil</h3><p>Monteiro, M.M., Giaretta, A., Pereira, O.J. &amp; Menezes, L.F.T. <span class="venue">Rodriguésia</span> 65: 61–72. DOI: <a href="https://doi.org/10.1590/s2175-78602014000100005" target="_blank" rel="noopener">10.1590/s2175-78602014000100005</a></p></div></article>
+            <article class="pub"><span class="year">2014</span><div><h3>New records of <i>Eugenia brejoensis</i> Mazine (Myrtaceae) and complementary description</h3><p>Giaretta, A. &amp; Peixoto, A.L. <span class="venue">Check List</span> 10: 1176–1178. DOI: <a href="https://doi.org/10.15560/10.5.1176" target="_blank" rel="noopener">10.15560/10.5.1176</a></p></div></article>
+            <article class="pub"><span class="year">2014</span><div><h3>Two new <i>Eugenia</i> species (Myrtaceae) from the Brazilian Atlantic forest</h3><p>Giaretta, A. &amp; Fraga, C.N. <span class="venue">Phytotaxa</span> 163: 113–120. DOI: <a href="https://doi.org/10.11646/phytotaxa.163.2.5" target="_blank" rel="noopener">10.11646/phytotaxa.163.2.5</a></p></div></article>
+            <article class="pub"><span class="year">2013</span><div><h3>Structure and floristic pattern of coastal dunes in southeastern Brazil</h3><p>Giaretta, A., Menezes, L.F.T. &amp; Pereira, O.J. <span class="venue">Acta Botanica Brasilica</span> 27: 87–107.</p></div></article>
           </div>
 
           <div class="profiles">
             <h3>Perfis acadêmicos</h3>
-            <p>Estes são os canais oficiais para a produção completa. Basta enviar os links uma única vez para eles ficarem ligados aqui:</p>
-            <div class="profile-row"><b>ORCID</b><span>link a adicionar</span></div>
-            <div class="profile-row"><b>Google Scholar</b><span>link a adicionar</span></div>
-            <div class="profile-row"><b>Currículo Lattes</b><span>link a adicionar</span></div>
-            <div class="profile-row"><b>ResearchGate</b><span>link a adicionar</span></div>
+            <p>Produção completa, identificadores e métricas nos canais oficiais:</p>
+            <div class="profile-row"><b>ORCID</b><a href="https://orcid.org/0000-0002-8263-9806" target="_blank" rel="noopener">0000-0002-8263-9806 ↗</a></div>
+            <div class="profile-row"><b>Currículo Lattes</b><a href="http://lattes.cnpq.br/4456135763235062" target="_blank" rel="noopener">4456135763235062 ↗</a></div>
+            <div class="profile-row"><b>ResearchGate</b><a href="https://www.researchgate.net/profile/Augusto-Giaretta" target="_blank" rel="noopener">Augusto Giaretta ↗</a></div>
+            <div class="profile-row"><b>Google Scholar</b><span>58 trabalhos · 2.252 citações</span></div>
           </div>
         </div>
       </section>
@@ -611,7 +593,7 @@
             </figure>
           </div>
           <div class="note">
-            <b>Suas fotos reais entram aqui.</b> As imagens acima são ilustrações botânicas que seguram o
+            Suas fotos reais entram aqui. As imagens acima são ilustrações botânicas que seguram o
             lugar da galeria. Envie suas fotos de campo — coletas, expedições, herbários visitados, plantas
             fotografadas — que elas substituem as ilustrações, cada uma com legenda, local e data.
           </div>
@@ -623,58 +605,38 @@
         <div class="wrap">
           <div class="sec-head">
             <div class="rule"></div>
-            <h2>Contato &amp; próximos passos</h2>
-            <p>Este site foi montado para crescer aos poucos: você envia o material, eu organizo e publico.</p>
+            <h2>Contato</h2>
+            <p>Identificadores, vínculos e canais para colaboração.</p>
           </div>
           <div class="steps-grid">
             <div class="panel">
-              <h3>O que enviar para completar o site</h3>
-              <p>Pode mandar aos poucos, por texto, foto ou áudio — não precisa estar organizado.</p>
+              <h3>Vínculos atuais</h3>
+              <p>Cargos e funções a partir do Currículo Lattes (atualizado em 02/12/2026).</p>
               <ul class="send-list">
-                <li>
-                  <span class="check done" aria-hidden="true">✓</span>
-                  <div><b>Nome, área e projeto principal</b><span>Já estão no site: <i>Eugenia</i>/Myrtaceae e o projeto CNPq Universal.</span></div>
-                </li>
-                <li>
-                  <span class="check" aria-hidden="true"></span>
-                  <div><b>Uma foto sua</b><span>De preferência em campo ou no herbário — entra no topo da página, ao lado do nome.</span></div>
-                </li>
-                <li>
-                  <span class="check" aria-hidden="true"></span>
-                  <div><b>Bio curta e instituição atual</b><span>Duas ou três linhas: cargo, instituição e cidade. Se preferir, eu rascunho e você corrige.</span></div>
-                </li>
-                <li>
-                  <span class="check" aria-hidden="true"></span>
-                  <div><b>Links de ORCID, Lattes e Google Scholar</b><span>Com eles, a lista completa de publicações é montada e ligada aos perfis.</span></div>
-                </li>
-                <li>
-                  <span class="check" aria-hidden="true"></span>
-                  <div><b>Publicações principais</b><span>Lista, PDF da lista do Lattes ou só os títulos — eu formato com periódico, ano e DOI.</span></div>
-                </li>
-                <li>
-                  <span class="check" aria-hidden="true"></span>
-                  <div><b>Fotos de campo</b><span>Com local e data aproximados, se lembrar. Entram na galeria com legenda.</span></div>
-                </li>
-                <li>
-                  <span class="check" aria-hidden="true"></span>
-                  <div><b>Outros projetos</b><span>Colaborações, orientações, bancas e projetos além do CNPq ganham cartões próprios.</span></div>
-                </li>
+                <li><span class="check done" aria-hidden="true">✓</span><div><b>Professor efetivo — FCBA/UFGD</b><span>Desde março de 2020, em Dourados, MS.</span></div></li>
+                <li><span class="check done" aria-hidden="true">✓</span><div><b>Curador — Herbário DDMS</b><span>Desde novembro de 2020.</span></div></li>
+                <li><span class="check done" aria-hidden="true">✓</span><div><b>Pós-doutorado — UFV</b><span>2025–2026, concluído em Viçosa, MG.</span></div></li>
+                <li><span class="check done" aria-hidden="true">✓</span><div><b>ORCID e Lattes ligados</b><span>ORCID 0000-0002-8263-9806 e Lattes 4456135763235062 na seção de publicações.</span></div></li>
               </ul>
             </div>
             <div>
               <div class="panel" style="margin-bottom:24px">
-                <h3>Publicação no GitHub Pages</h3>
-                <p>O site foi desenhado para o GitHub Pages — gratuito, como o do Thiago Vasconcelos. Falta só a conta, e ela precisa ser criada por você (é a sua identidade e exige sua senha e confirmação de e-mail):</p>
-                <ol class="gh">
-                  <li><b>Crie a conta</b> em <code>github.com/signup</code> — leva poucos minutos, com seu e-mail e uma senha.</li>
-                  <li><b>Escolha o nome de usuário</b> pensando no endereço final: <code>seu-usuario.github.io</code>. Algo como <code>augusto-giaretta</code> funciona bem.</li>
-                  <li><b>Me passe só o nome de usuário</b> — nunca a senha. Com ele, eu preparo o repositório com este site pronto para publicar.</li>
-                </ol>
+                <h3>Identificadores</h3>
+                <p>Use estes IDs ao citar, buscar ou vincular a produção:</p>
+                <div class="contact-rows">
+                  <div class="contact-row"><span class="lbl">ORCID</span><a href="https://orcid.org/0000-0002-8263-9806" target="_blank" rel="noopener">0000-0002-8263-9806</a></div>
+                  <div class="contact-row"><span class="lbl">Lattes</span><a href="http://lattes.cnpq.br/4456135763235062" target="_blank" rel="noopener">4456135763235062</a></div>
+                  <div class="contact-row"><span class="lbl">Site</span><a href="https://giaretta.github.io" target="_blank" rel="noopener">giaretta.github.io</a></div>
+                </div>
               </div>
               <div class="panel">
                 <h3>Contato</h3>
-                <p>Para colaborações, bancas, pareceres e conversas sobre <i>Eugenia</i>:</p>
+                <p>Para colaborações, bancas e conversas sobre <i>Eugenia</i>:</p>
                 <div class="contact-rows">
+                  <div class="contact-row">
+                    <span class="lbl">Instituição</span>
+                    <span style="font-weight:600;text-align:right">FCBA · UFGD — Dourados, MS<br />Herbário DDMS</span>
+                  </div>
                   <div class="contact-row">
                     <span class="lbl">E-mail UFV</span>
                     <a href="mailto:augusto.giaretta@ufv.br">augusto.giaretta@ufv.br</a>
@@ -724,7 +686,7 @@
         });
 
         // Scroll-spy: highlight current section in nav
-        var sections = ['sobre','pesquisa','projetos','publicacoes','campo','contato'];
+        var sections = ['sobre','formacao','pesquisa','projetos','publicacoes','campo','contato'];
         var navMap = {};
         links.querySelectorAll('a').forEach(function(a){
           navMap[a.getAttribute('href').slice(1)] = a;
