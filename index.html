@@ -180,8 +180,8 @@
         background:var(--surface);border:1px solid var(--line);border-radius:18px;
         box-shadow:var(--shadow);overflow:hidden;
       }
-      .project-top{display:grid;grid-template-columns:1.25fr .75fr;}
-      @media (max-width:860px){ .project-top{grid-template-columns:1fr} }
+      .project-top{display:block}
+      #projetos .project-body{max-width:880px}
       .project-body{padding:32px 34px}
       @media (max-width:560px){ .project-body{padding:24px 20px} }
       .tag{
@@ -193,8 +193,10 @@
       .project h3{font-size:1.55rem;line-height:1.3;margin:16px 0 12px;font-weight:600}
       .project h3 i{color:var(--green)}
       .project-body p{color:var(--ink-2);margin:0 0 14px}
-      .project-img{min-height:280px}
-      .project-img img{width:100%;height:100%;object-fit:cover}
+      .project-img{margin:0;padding:6px 34px 30px}
+      @media (max-width:560px){ .project-img{padding:0 20px 24px} }
+      .project-img a{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#ffffff}
+      .project-img img{width:100%;height:auto}
 
       /* extension projects */
       .ext-photos{
@@ -515,9 +517,12 @@
                   dependentes de estado.
                 </p>
               </div>
-              <div class="project-img">
-                <img src="assets/flor.webp" alt="Ilustração botânica de flores de Myrtaceae com centenas de estames brancos e rosados, folhas verdes e frutos jovens" />
-              </div>
+              <figure class="project-img">
+                <a href="assets/projeto-diversificacao-neotropical.webp" target="_blank" rel="noopener" aria-label="Abrir o infográfico do projeto em tamanho maior">
+                  <img src="assets/projeto-diversificacao-neotropical.webp" width="1334" height="710" alt="Infográfico do Projeto Diversificação Neotropical, que usa o gênero Eugenia como grupo modelo para investigar os processos que geram a hiperdiversidade neotropical, organizado em quatro abordagens: A, Filogenômica e Reticulação, com sequenciamento Angiosperms353 e redes filogenéticas; B, Variação Genômica, com citometria de fluxo e análise de frequência alélica para detectar duplicação genômica; C, Dinâmica Macroevolutiva, com mapeamento georreferenciado e modelos BiSSE, MuSSE e HiSSE; e D, Taxonomia e Classificação, com revisão nomenclatural e integração de dados na World Flora Online e na Flora e Funga do Brasil" loading="lazy" decoding="async" />
+                </a>
+                <figcaption>Esquema do projeto: quatro abordagens integradas — filogenômica e reticulação, variação genômica, dinâmica macroevolutiva e taxonomia e classificação.</figcaption>
+              </figure>
             </div>
           </article>
         </div>
