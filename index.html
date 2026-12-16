@@ -251,6 +251,72 @@
       }
 
       /* publications */
+      /* Google Scholar citation chart: narrow dark-green card,
+         about half the page width on desktop, full width on phones.
+         Bars are green; only the last year (2026) is light green.
+         Years are whole and inclined (-45deg) to fit the narrow card. */
+      .scholar-card{
+        max-width:400px;margin:0 auto 36px;padding:24px 22px 18px;
+        border-radius:18px;color:#f4f1de;
+        background:linear-gradient(160deg,#1b4332 0%,#081c15 100%);
+        border:1px solid rgba(149,213,178,.28);
+        box-shadow:0 14px 34px rgba(8,28,21,.28);
+      }
+      .scholar-eyebrow{
+        margin:0 0 4px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;
+        letter-spacing:.18em;text-transform:uppercase;color:#95d5b2;
+      }
+      .scholar-card h3{margin:0 0 16px;font-size:1.45rem;font-weight:600;line-height:1.2;color:#f4f1de}
+      .scholar-metrics{
+        display:flex;gap:0;margin:0 0 20px;padding:12px 0;
+        border-top:1px solid rgba(207,227,212,.22);
+        border-bottom:1px solid rgba(207,227,212,.22);
+      }
+      .scholar-metric{flex:1;text-align:center;padding:0 6px}
+      .scholar-metric + .scholar-metric{border-left:1px solid rgba(207,227,212,.22)}
+      .scholar-metric b{
+        display:block;font-family:"Lora",serif;font-size:1.4rem;font-weight:600;
+        line-height:1.15;color:#f4f1de;
+      }
+      .scholar-metric span{font-size:.82rem;color:#cfe3d4}
+      .scholar-plot{
+        display:grid;grid-template-columns:repeat(13,minmax(0,1fr));
+        height:228px;border-bottom:1px solid rgba(207,227,212,.45);
+        background-image:linear-gradient(to top,rgba(244,241,222,.07) 1px,transparent 1px);
+        background-size:100% 25%;
+      }
+      .scholar-col{
+        display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+        height:100%;min-width:0;
+      }
+      .scholar-value{
+        font-size:.68rem;font-weight:600;line-height:1.2;color:#cfe3d4;
+        margin-bottom:4px;white-space:nowrap;
+      }
+      .scholar-bar{
+        width:min(17px,70%);border-radius:4px 4px 0 0;
+        background:linear-gradient(to top,#2d6a4f,#74c69d);
+      }
+      .scholar-col.last .scholar-bar{background:linear-gradient(to top,#95d5b2,#d8f3dc)}
+      .scholar-col.last .scholar-value{color:#d8f3dc;font-weight:700}
+      .scholar-years{
+        display:grid;grid-template-columns:repeat(13,minmax(0,1fr));
+        height:44px;margin-top:12px;
+      }
+      .scholar-years span{
+        justify-self:center;align-self:start;white-space:nowrap;
+        font-size:.72rem;line-height:1.2;color:rgba(207,227,212,.78);
+        transform:rotate(-45deg);transform-origin:50% 0;
+      }
+      .scholar-years span.last{color:#d8f3dc;font-weight:700}
+      .scholar-source{margin:2px 0 0;font-size:.82rem;color:rgba(207,227,212,.85);text-align:center}
+      .scholar-source a{color:#b7e4c7;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+      .scholar-source a:hover{color:#d8f3dc}
+      .scholar-source a:focus-visible{outline:3px solid #95d5b2;outline-offset:3px;border-radius:4px}
+      @media (max-width:480px){
+        .scholar-card{padding:22px 16px 16px}
+        .scholar-plot{height:208px}
+      }
       .pub-list{display:flex;flex-direction:column}
       .pub{
         display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:baseline;
@@ -404,7 +470,7 @@
           <div class="facts" role="list" aria-label="Destaques">
             <div class="facts-in">
               <div class="fact" role="listitem"><b>36 artigos</b><span>publicados em periódicos, 2013–2026 (Currículo Lattes)</span></div>
-              <div class="fact" role="listitem"><b>2.252 citações</b><span>58 trabalhos no Google Scholar</span></div>
+              <div class="fact" role="listitem"><b>2.281 citações</b><span>58 trabalhos no Google Scholar</span></div>
               <div class="fact" role="listitem"><b>UFGD desde 2020</b><span>professor efetivo da FCBA e curador do Herbário DDMS</span></div>
               <div class="fact" role="listitem"><b>Angiosperms353</b><span>enriquecimento de alvos para filogenômica em larga escala</span></div>
             </div>
@@ -669,6 +735,37 @@
             <p>36 artigos listados no Currículo Lattes (2013–2026). Abaixo, a relação com periódico e DOI quando disponível — clique no DOI para abrir o artigo. Lista completa e atualizada nos perfis ao final da seção.</p>
           </div>
 
+          <div class="scholar-card">
+            <p class="scholar-eyebrow">Google Scholar</p>
+            <h3>Citações por ano</h3>
+            <div class="scholar-metrics">
+              <div class="scholar-metric"><b>2.281</b><span>Citações</span></div>
+              <div class="scholar-metric"><b>20</b><span>Índice h</span></div>
+              <div class="scholar-metric"><b>27</b><span>Índice i10</span></div>
+            </div>
+            <div role="img" aria-label="Gráfico de barras das citações por ano no Google Scholar: 2014, 8 citações; 2015, 15; 2016, 17; 2017, 28; 2018, 46; 2019, 131; 2020, 206; 2021, 167; 2022, 251; 2023, 183; 2024, 264; 2025, 457; 2026, 476 citações.">
+              <div class="scholar-plot" aria-hidden="true">
+                <div class="scholar-col"><span class="scholar-value">8</span><span class="scholar-bar" style="height:1.38%"></span></div>
+                <div class="scholar-col"><span class="scholar-value">15</span><span class="scholar-bar" style="height:2.58%"></span></div>
+                <div class="scholar-col"><span class="scholar-value">17</span><span class="scholar-bar" style="height:2.93%"></span></div>
+                <div class="scholar-col"><span class="scholar-value">28</span><span class="scholar-bar" style="height:4.82%"></span></div>
+                <div class="scholar-col"><span class="scholar-value">46</span><span class="scholar-bar" style="height:7.92%"></span></div>
+                <div class="scholar-col"><span class="scholar-value">131</span><span class="scholar-bar" style="height:22.57%"></span></div>
+                <div class="scholar-col"><span class="scholar-value">206</span><span class="scholar-bar" style="height:35.49%"></span></div>
+                <div class="scholar-col"><span class="scholar-value">167</span><span class="scholar-bar" style="height:28.77%"></span></div>
+                <div class="scholar-col"><span class="scholar-value">251</span><span class="scholar-bar" style="height:43.24%"></span></div>
+                <div class="scholar-col"><span class="scholar-value">183</span><span class="scholar-bar" style="height:31.53%"></span></div>
+                <div class="scholar-col"><span class="scholar-value">264</span><span class="scholar-bar" style="height:45.48%"></span></div>
+                <div class="scholar-col"><span class="scholar-value">457</span><span class="scholar-bar" style="height:78.73%"></span></div>
+                <div class="scholar-col last"><span class="scholar-value">476</span><span class="scholar-bar" style="height:82%"></span></div>
+              </div>
+              <div class="scholar-years" aria-hidden="true">
+                <span>2014</span><span>2015</span><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span class="last">2026</span>
+              </div>
+            </div>
+            <p class="scholar-source">Fonte: <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=64dE5PAAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · Atualizado em 16 de dezembro de 2026</p>
+          </div>
+
           <div class="pub-list">
             <article class="pub"><span class="year">2026</span><div><h3>Espécies Arbóreas do Jardim Botânico Palmarum, Espírito Santo</h3><p>Tressmann, L.K., Alyson, V., Silva, L.P., Giaretta, A., Menezes, L.F.T. &amp; Antar, G.M. <span class="venue">Paubrasilia</span> 9: e232. DOI: <a href="https://doi.org/10.33447/paubrasilia.2026.e0232" target="_blank" rel="noopener">10.33447/paubrasilia.2026.e0232</a></p></div></article>
             <article class="pub"><span class="year">2026</span><div><h3>Inflorescence architecture and development in the megadiverse <i>Eugenia</i> (Myrteae, Myrtaceae): an evolutionary perspective</h3><p>Giaretta, A. et al. <span class="venue">AoB PLANTS</span> 18(5): plag037. DOI: <a href="https://doi.org/10.1093/aobpla/plag037" target="_blank" rel="noopener">10.1093/aobpla/plag037</a></p></div></article>
@@ -714,7 +811,7 @@
             <div class="profile-row"><b>ORCID</b><a href="https://orcid.org/0000-0002-8263-9806" target="_blank" rel="noopener">0000-0002-8263-9806 ↗</a></div>
             <div class="profile-row"><b>Currículo Lattes</b><a href="http://lattes.cnpq.br/4456135763235062" target="_blank" rel="noopener">4456135763235062 ↗</a></div>
             <div class="profile-row"><b>ResearchGate</b><a href="https://www.researchgate.net/profile/Augusto-Giaretta" target="_blank" rel="noopener">Augusto Giaretta ↗</a></div>
-            <div class="profile-row"><b>Google Scholar</b><span>58 trabalhos · 2.252 citações</span></div>
+            <div class="profile-row"><b>Google Scholar</b><span>58 trabalhos · 2.281 citações</span></div>
           </div>
         </div>
       </section>
