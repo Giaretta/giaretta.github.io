@@ -196,6 +196,25 @@
       .project-img{min-height:280px}
       .project-img img{width:100%;height:100%;object-fit:cover}
 
+      /* extension projects */
+      .ext-photos{
+        display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;
+        padding:0 34px 30px;
+      }
+      @media (max-width:860px){ .ext-photos{grid-template-columns:1fr;padding:0 20px 24px} }
+      .ext-photos figure{margin:0}
+      .ext-photos .g-frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+      .ext-photos img{width:100%;height:auto}
+      .ext-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:start}
+      @media (max-width:860px){ .ext-grid{grid-template-columns:1fr} }
+      .ext-card{
+        background:var(--surface);border:1px solid var(--line);border-radius:18px;
+        box-shadow:var(--shadow);padding:28px;
+      }
+      @media (max-width:560px){ .ext-card{padding:22px 18px} }
+      .ext-card h3{font-size:1.3rem;line-height:1.35;margin:16px 0 12px;font-weight:600}
+      .ext-card p{color:var(--ink-2);margin:0}
+
       /* publications */
       .pub-list{display:flex;flex-direction:column}
       .pub{
@@ -311,6 +330,7 @@
           <a href="#formacao">Formação</a>
           <a href="#pesquisa">Pesquisa</a>
           <a href="#projetos">Projetos de pesquisa</a>
+          <a href="#extensao">Extensão</a>
           <a href="#publicacoes">Publicações</a>
           <a href="#campo">Campo</a>
           <a href="#pranchas">Pranchas</a>
@@ -500,6 +520,74 @@
               </div>
             </div>
           </article>
+        </div>
+      </section>
+
+      <!-- PROJETOS DE EXTENSÃO -->
+      <section id="extensao">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="rule"></div>
+            <h2>Projetos de extensão</h2>
+            <p>Extensão universitária contra a impercepção botânica: arte, alimentação e museu.</p>
+          </div>
+
+          <article class="project">
+            <div class="project-body">
+              <span class="tag"><span class="dot"></span> Em implementação · Hall da FCBA</span>
+              <h3>Ilustre botânica: uma perspectiva artística combinada ao rigor científico como forma de combater a impercepção botânica</h3>
+              <p>
+                Ilustrações botânicas em aquarela como ferramenta de divulgação científica e de
+                valorização da flora regional. O projeto produziu 28 ilustrações em aquarela
+                (tamanho A3) de espécies nativas — entre elas araticum-do-cerrado, cagaitera, guaco,
+                pau-brasil e mangabeira — e realizou 25 ações de extensão em escolas, eventos e
+                instituições de Dourados e região, alcançando cerca de 8.686 participações. Agora as
+                aquarelas originais estão sendo instaladas como exposição permanente no hall da
+                FCBA/UFGD, com placas sobre as autoras e QR codes ligando cada espécie à plataforma
+                Flora e Funga do Brasil.
+              </p>
+            </div>
+            <div class="ext-photos">
+              <figure>
+                <div class="g-frame"><img src="assets/extensao/ilustre-botanica-exposicao-fcba.webp" width="1022" height="718" alt="Prancha da exposição Ilustre Botânica: identidade visual da mostra e montagem das aquarelas emolduradas na parede do hall da FCBA, junto à escada" loading="lazy" /></div>
+                <figcaption>Montagem da exposição permanente Ilustre Botânica no hall da FCBA/UFGD.</figcaption>
+              </figure>
+              <figure>
+                <div class="g-frame"><img src="assets/extensao/ilustre-botanica-gabriela-dure.webp" width="1139" height="1199" alt="Seis aquarelas botânicas de Gabriela Duré: discocacto, flor de papo-de-peru, fruto de araticum-do-cerrado, orquídea-catassetum, jatobá e jenipapo em flor" loading="lazy" /></div>
+                <figcaption>Aquarelas de Gabriela Duré: discocactos, papo-de-peru, araticum-do-cerrado, orquídea-catassetum, jatobá e jenipapo.</figcaption>
+              </figure>
+              <figure>
+                <div class="g-frame"><img src="assets/extensao/ilustre-botanica-anna-clara-brito.webp" width="1220" height="1333" alt="Aquarelas botânicas de Anna Clara Brito: guaco, cagaitera em flor, alecrim-do-campo e figueirilha, incluindo uma obra em produção sobre a mesa de trabalho" loading="lazy" /></div>
+                <figcaption>Aquarelas de Anna Clara Brito: guaco, cagaitera, alecrim-do-campo e figueirilha.</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <div class="ext-grid">
+            <article class="ext-card">
+              <span class="tag"><span class="dot"></span> Início em 2027</span>
+              <h3>Os CRAS também são PANCs: capacitação e intercâmbio de receitas com plantas alimentícias não convencionais nos territórios de Dourados – MS</h3>
+              <p>
+                Identificação e valorização das plantas alimentícias não convencionais já conhecidas,
+                cultivadas e utilizadas pelas famílias atendidas por cinco CRAS de Dourados (Água Boa,
+                Cachoeirinha, Canaã I, Parque do Lago II e Jóquei Clube). Ao longo de 2027, visitas
+                mensais a hortas comunitárias e quintais, encontros formativos, oficinas culinárias e
+                intercâmbio de receitas vão sistematizar os conhecimentos locais em uma cartilha de
+                receitas com PANCs, fortalecendo a agrobiodiversidade e a segurança alimentar nos
+                territórios.
+              </p>
+            </article>
+            <article class="ext-card">
+              <span class="tag"><span class="dot"></span> Implementado · Hall da FCBA</span>
+              <h3>Museu da Biodiversidade (MuBio): exposição permanente de botânica</h3>
+              <p>
+                Exposição permanente de botânica no hall de entrada da FCBA, integrada ao Museu da
+                Biodiversidade da UFGD e aberta à visitação de escolas e da comunidade. A cada
+                visitação, montamos materiais e mostras temáticas para compor a exposição e aproximar
+                o público da diversidade vegetal.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -701,6 +789,7 @@
         <nav class="foot-links" aria-label="Rodapé">
           <a href="#sobre">Sobre</a>
           <a href="#projetos">Projetos de pesquisa</a>
+          <a href="#extensao">Extensão</a>
           <a href="#publicacoes">Publicações</a>
           <a href="#contato">Contato</a>
         </nav>
@@ -720,7 +809,7 @@
         });
 
         // Scroll-spy: highlight current section in nav
-        var sections = ['sobre','formacao','pesquisa','projetos','publicacoes','campo','pranchas','contato'];
+        var sections = ['sobre','formacao','pesquisa','projetos','extensao','publicacoes','campo','pranchas','contato'];
         var navMap = {};
         links.querySelectorAll('a').forEach(function(a){
           navMap[a.getAttribute('href').slice(1)] = a;
