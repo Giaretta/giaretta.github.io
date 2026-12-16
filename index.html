@@ -215,6 +215,19 @@
       @media (max-width:560px){ .ext-card{padding:22px 18px} }
       .ext-card h3{font-size:1.3rem;line-height:1.35;margin:16px 0 12px;font-weight:600}
       .ext-card p{color:var(--ink-2);margin:0}
+      .ext-card-wide{grid-column:1/-1}
+      .ext-card-wide>p{max-width:78ch}
+      .mubio-photos{
+        display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start;
+        margin-top:26px;
+      }
+      @media (max-width:860px){ .mubio-photos{grid-template-columns:repeat(2,1fr);gap:14px} }
+      .mubio-photos figure{margin:0}
+      .mubio-photos a{display:block;border-radius:14px}
+      .mubio-photos a:focus-visible{outline:3px solid var(--green-2);outline-offset:3px}
+      .mubio-photos .g-frame{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+      .mubio-photos img{width:100%;height:auto}
+      .mubio-photos figcaption{margin-top:8px;font-size:.85rem;line-height:1.45}
 
       /* publications */
       .pub-list{display:flex;flex-direction:column}
@@ -565,7 +578,7 @@
           </article>
 
           <div class="ext-grid">
-            <article class="ext-card">
+            <article class="ext-card ext-card-wide">
               <span class="tag"><span class="dot"></span> Início em 2027</span>
               <h3>Os CRAS também são PANCs: capacitação e intercâmbio de receitas com plantas alimentícias não convencionais nos territórios de Dourados – MS</h3>
               <p>
@@ -578,7 +591,7 @@
                 territórios.
               </p>
             </article>
-            <article class="ext-card">
+            <article class="ext-card ext-card-wide">
               <span class="tag"><span class="dot"></span> Implementado · Hall da FCBA</span>
               <h3>Museu da Biodiversidade (MuBio): exposição permanente de botânica</h3>
               <p>
@@ -587,6 +600,40 @@
                 visitação, montamos materiais e mostras temáticas para compor a exposição e aproximar
                 o público da diversidade vegetal.
               </p>
+              <div class="mubio-photos">
+                <figure>
+                  <a href="assets/extensao/mubio-hall-visitacao.webp" target="_blank" rel="noopener" aria-label="Abrir foto maior: vista geral do hall da FCBA durante visitação escolar"><span class="g-frame"><img src="assets/extensao/mubio-hall-visitacao.webp" width="960" height="1280" alt="Vista geral do hall da FCBA durante visitação escolar, com estudantes ao redor das mesas de mostra e as vitrines do MuBio ao fundo" /></span></a>
+                  <figcaption>Vista geral do hall da FCBA durante visitação escolar, com mesas de mostra e vitrines do MuBio.</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/extensao/mubio-herbario-estereomicroscopio.webp" target="_blank" rel="noopener" aria-label="Abrir foto maior: estudantes observando material botânico em estereomicroscópio na mesa do Herbário"><span class="g-frame"><img src="assets/extensao/mubio-herbario-estereomicroscopio.webp" width="960" height="1280" alt="Estudantes observando material botânico em estereomicroscópio na mesa do Herbário, acompanhadas por monitor do MuBio" /></span></a>
+                  <figcaption>Estudantes observando material botânico em estereomicroscópio na mesa do Herbário, com monitor do MuBio.</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/extensao/mubio-flor-estereomicroscopio.webp" target="_blank" rel="noopener" aria-label="Abrir foto maior: visitante observando uma flor em estereomicroscópio"><span class="g-frame"><img src="assets/extensao/mubio-flor-estereomicroscopio.webp" width="749" height="806" alt="Visitante observando uma flor clara em estereomicroscópio durante a mostra" /></span></a>
+                  <figcaption>Visitante observando uma flor em estereomicroscópio.</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/extensao/mubio-equipe-mesa-mostra.webp" target="_blank" rel="noopener" aria-label="Abrir foto maior: equipe atrás da mesa de mostra com frutos, sementes e materiais botânicos"><span class="g-frame"><img src="assets/extensao/mubio-equipe-mesa-mostra.webp" width="749" height="481" alt="Equipe da mostra atrás de mesa com frutos, sementes e materiais botânicos, com quadros de coleções ao fundo" /></span></a>
+                  <figcaption>Equipe atrás da mesa de mostra, com frutos, sementes e materiais botânicos.</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/extensao/mubio-visita-guiada-corredor.webp" target="_blank" rel="noopener" aria-label="Abrir foto maior: visita guiada no corredor de exposições do MuBio"><span class="g-frame"><img src="assets/extensao/mubio-visita-guiada-corredor.webp" width="960" height="1280" alt="Visita guiada no corredor de exposições do MuBio, com monitora apresentando as vitrines a dois visitantes" /></span></a>
+                  <figcaption>Visita guiada no corredor de exposições do MuBio.</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/extensao/mubio-mesa-fosseis.webp" target="_blank" rel="noopener" aria-label="Abrir foto maior: mesa de mostra com fósseis e materiais durante a visitação"><span class="g-frame"><img src="assets/extensao/mubio-mesa-fosseis.webp" width="960" height="1280" alt="Mesa de mostra com fósseis e materiais sendo apresentada a visitantes durante a visitação no hall" /></span></a>
+                  <figcaption>Mesa de mostra com fósseis e materiais durante a visitação.</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/extensao/mubio-vitrines-visitantes.webp" target="_blank" rel="noopener" aria-label="Abrir foto maior: visitantes diante das vitrines da exposição no hall"><span class="g-frame"><img src="assets/extensao/mubio-vitrines-visitantes.webp" width="960" height="1280" alt="Visitantes diante das vitrines iluminadas da exposição do MuBio no hall da FCBA" /></span></a>
+                  <figcaption>Visitantes diante das vitrines da exposição no hall.</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/extensao/mubio-herbario-ddms-exsicata.webp" target="_blank" rel="noopener" aria-label="Abrir foto maior: Augusto apresentando uma exsicata a estudantes no Herbário DDMS"><span class="g-frame"><img src="assets/extensao/mubio-herbario-ddms-exsicata.webp" width="1600" height="1200" alt="Augusto apresentando uma exsicata a um grupo de estudantes dentro do Herbário DDMS, diante das prateleiras de coleção" /></span></a>
+                  <figcaption>Augusto apresentando uma exsicata a estudantes no Herbário DDMS.</figcaption>
+                </figure>
+              </div>
             </article>
           </div>
         </div>
