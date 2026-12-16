@@ -251,6 +251,18 @@
       }
 
       /* publications */
+      /* Intro text beside the citation chart on desktop,
+         stacked (text first, chart after) on narrow screens. */
+      .pub-intro{
+        display:grid;grid-template-columns:minmax(0,1fr) 400px;
+        gap:48px;align-items:start;margin-bottom:36px;
+      }
+      .pub-intro-text p{color:var(--ink-2);margin:0;font-size:1.05rem;max-width:56ch}
+      .pub-intro .scholar-card{margin:0;width:100%}
+      @media (max-width:860px){
+        .pub-intro{grid-template-columns:1fr;gap:28px}
+        .pub-intro .scholar-card{margin:0 auto}
+      }
       /* Google Scholar citation chart: narrow dark-green card,
          about half the page width on desktop, full width on phones.
          Bars are green; only the last year (2026) is light green.
@@ -732,8 +744,12 @@
           <div class="sec-head">
             <div class="rule"></div>
             <h2>Publicações</h2>
-            <p>36 artigos listados no Currículo Lattes (2013–2026). Abaixo, a relação com periódico e DOI quando disponível — clique no DOI para abrir o artigo. Lista completa e atualizada nos perfis ao final da seção.</p>
           </div>
+
+          <div class="pub-intro">
+            <div class="pub-intro-text">
+              <p>36 artigos listados no Currículo Lattes (2013–2026). Abaixo, a relação com periódico e DOI quando disponível — clique no DOI para abrir o artigo. Lista completa e atualizada nos perfis ao final da seção.</p>
+            </div>
 
           <div class="scholar-card">
             <p class="scholar-eyebrow">Google Scholar</p>
@@ -764,6 +780,7 @@
               </div>
             </div>
             <p class="scholar-source">Fonte: <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=64dE5PAAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · Atualizado em 16 de dezembro de 2026</p>
+          </div>
           </div>
 
           <div class="pub-list">
