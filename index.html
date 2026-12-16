@@ -252,7 +252,7 @@
       .profile-row span{color:var(--ink-3);font-size:.9rem;text-align:right}
 
       /* field gallery */
-      .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
       @media (max-width:860px){ .gallery{grid-template-columns:1fr} }
       .gallery figure{margin:0}
       .gallery .g-frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -260,23 +260,10 @@
       @media (max-width:860px){ .gallery img{height:230px} }
       .gallery figure.wide{grid-column:1/-1;width:100%;max-width:680px;margin:0 auto}
       .gallery figure.wide img{height:auto}
-      .note{
-        margin-top:22px;border:1px dashed var(--green-2);border-radius:var(--radius);
-        padding:20px 22px;color:var(--ink-2);background:var(--green-soft);font-size:.99rem;
-      }
 
-      /* botanical plates */
-      .plates{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-      @media (max-width:860px){ .plates{grid-template-columns:repeat(2,1fr)} }
-      @media (max-width:520px){ .plates{grid-template-columns:1fr} }
-      .plates figure{margin:0}
-      .plates .p-frame{
-        border-radius:14px;overflow:hidden;border:1px solid var(--line);
-        box-shadow:var(--shadow);background:#ffffff;
-      }
-      .plates img{width:100%;height:auto}
-      .plates figcaption{text-align:center}
-      .plates figcaption i{color:var(--ink-2)}
+      /* botanical plates inside the gallery: shown whole, never cropped */
+      .gallery figure.plate .g-frame{display:block;background:#ffffff}
+      .gallery figure.plate img{width:100%;height:auto;object-fit:contain}
 
       /* next steps + contact */
       .steps-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
@@ -347,7 +334,6 @@
           <a href="#extensao">Extensão</a>
           <a href="#publicacoes">Publicações</a>
           <a href="#campo">Campo</a>
-          <a href="#pranchas">Pranchas</a>
           <a href="#contato">Contato</a>
         </nav>
       </div>
@@ -711,60 +697,17 @@
               <div class="g-frame"><img src="assets/fotos/eugenia-pisonis.jpg" alt="Foto de campo de Eugenia pisonis em flor: flores brancas de estames numerosos entre folhas verdes, na Amazônia" /></div>
               <figcaption><i>Eugenia pisonis</i> O.Berg. Foto: Thais Vasconcelos — Amazonas (BR).</figcaption>
             </figure>
-            <figure>
-              <div class="g-frame"><img src="assets/campo.webp" alt="Ilustração em aquarela de trabalho de campo no Cerrado: pesquisador com prensa botânica examinando um ramo de Myrtaceae com lupa" /></div>
-              <figcaption>Coleta no Cerrado — exame do ramo com lupa de mão antes da prensagem, ainda em campo.</figcaption>
+            <figure class="plate">
+              <a class="g-frame" href="assets/pranchas/eugenia-excelsa.jpg" target="_blank" rel="noopener" aria-label="Abrir prancha maior: Eugenia excelsa O.Berg, ilustração em nanquim de Raul Garcia"><img src="assets/pranchas/eugenia-excelsa.jpg" width="1400" height="1860" alt="Ilustração científica em nanquim de Eugenia excelsa, por Raul Garcia: ramo florido, botões, flor aberta e fruto" loading="lazy" /></a>
+              <figcaption><i>Eugenia excelsa</i> O.Berg — espécie presente nas restingas do norte do Espírito Santo. Ilustração em nanquim de Raul Garcia.</figcaption>
             </figure>
-            <figure>
-              <div class="g-frame"><img src="assets/herbario.webp" alt="Ilustração de mesa de herbário com exsicatas, microscópio e frutos de Eugenia em frascos" /></div>
-              <figcaption>No herbário: exsicatas, frutos em conserva e o caderno onde cada coleta vira registro permanente.</figcaption>
+            <figure class="plate">
+              <a class="g-frame" href="assets/pranchas/eugenia-bahiensis.jpg" target="_blank" rel="noopener" aria-label="Abrir prancha maior: Eugenia bahiensis DC., ilustração em nanquim de Raul Garcia"><img src="assets/pranchas/eugenia-bahiensis.jpg" width="1400" height="1826" alt="Ilustração científica em nanquim de Eugenia bahiensis, por Raul Garcia: ramo e detalhe da flor" loading="lazy" /></a>
+              <figcaption><i>Eugenia bahiensis</i> DC. — espécie presente nas restingas do norte do Espírito Santo. Ilustração em nanquim de Raul Garcia.</figcaption>
             </figure>
             <figure class="wide">
               <div class="g-frame"><img src="assets/fotos/eugenia-petaloidea-prancha.jpg" alt="Prancha fotográfica de Eugenia petaloidea em quatro painéis: a, flor; b, flor aberta; c, fruto; d, antera polisporangiada em microscopia eletrônica de varredura, com escala de 500 µm" /></div>
               <figcaption><i>Eugenia petaloidea</i> — a–b: flores; c: fruto; d: antera polisporangiada em microscopia eletrônica de varredura (MEV). Fotos a–c: Bruno Amorim. MEV: Augusto Giaretta.</figcaption>
-            </figure>
-          </div>
-          <div class="note">
-            A foto de <i>Eugenia pisonis</i> e a prancha de <i>Eugenia petaloidea</i> são fotos reais;
-            as demais imagens são ilustrações botânicas que seguram o lugar. Envie mais fotos de campo — coletas, expedições,
-            herbários visitados, plantas fotografadas — que elas substituem as ilustrações, cada uma
-            com legenda, local e data.
-          </div>
-        </div>
-      </section>
-
-      <!-- PRANCHAS BOTÂNICAS -->
-      <section id="pranchas">
-        <div class="wrap">
-          <div class="sec-head">
-            <div class="rule"></div>
-            <h2>Pranchas botânicas</h2>
-            <p>Ilustrações científicas de espécies de <i>Eugenia</i>, em nanquim, por R. Garcia. Mais pranchas serão acrescentadas a esta seção.</p>
-          </div>
-          <div class="plates">
-            <figure>
-              <div class="p-frame"><img src="assets/pranchas/eugenia-brasiliensis.jpg" alt="Prancha botânica de Eugenia brasiliensis: ramo florido, botão floral ampliado e fruto" loading="lazy" /></div>
-              <figcaption><i>Eugenia brasiliensis</i> L.</figcaption>
-            </figure>
-            <figure>
-              <div class="p-frame"><img src="assets/pranchas/eugenia-excelsa.jpg" alt="Prancha botânica de Eugenia excelsa: ramo florido, botões, flor aberta e fruto" loading="lazy" /></div>
-              <figcaption><i>Eugenia excelsa</i> L.</figcaption>
-            </figure>
-            <figure>
-              <div class="p-frame"><img src="assets/pranchas/eugenia-squamiflora.jpg" alt="Prancha botânica de Eugenia squamiflora: ramo e detalhe da flor" loading="lazy" /></div>
-              <figcaption><i>Eugenia squamiflora</i> L.</figcaption>
-            </figure>
-            <figure>
-              <div class="p-frame"><img src="assets/pranchas/eugenia-bimarginata.jpg" alt="Prancha botânica de Eugenia bimarginata: ramo com flores pequenas, botão e fruto" loading="lazy" /></div>
-              <figcaption><i>Eugenia bimarginata</i> L.</figcaption>
-            </figure>
-            <figure>
-              <div class="p-frame"><img src="assets/pranchas/eugenia-adstringens.jpg" alt="Prancha botânica de Eugenia adstringens: ramo com botões, botão ampliado e fruto" loading="lazy" /></div>
-              <figcaption><i>Eugenia adstringens</i> L.</figcaption>
-            </figure>
-            <figure>
-              <div class="p-frame"><img src="assets/pranchas/eugenia-bahiensis.jpg" alt="Prancha botânica de Eugenia bahiensis: ramo e detalhe da flor" loading="lazy" /></div>
-              <figcaption><i>Eugenia bahiensis</i> L.</figcaption>
             </figure>
           </div>
         </div>
@@ -857,7 +800,7 @@
         });
 
         // Scroll-spy: highlight current section in nav
-        var sections = ['sobre','formacao','pesquisa','projetos','extensao','publicacoes','campo','pranchas','contato'];
+        var sections = ['sobre','formacao','pesquisa','projetos','extensao','publicacoes','campo','contato'];
         var navMap = {};
         links.querySelectorAll('a').forEach(function(a){
           navMap[a.getAttribute('href').slice(1)] = a;
