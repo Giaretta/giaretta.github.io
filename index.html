@@ -151,35 +151,38 @@
 
       .about-grid{
         display:grid;grid-template-columns:.9fr 1.1fr;column-gap:40px;row-gap:30px;align-items:start;
-        grid-template-areas:"img txt" "family txt";
+        grid-template-areas:"img txt";
       }
       @media (max-width:860px){
-        .about-grid{grid-template-columns:1fr;grid-template-areas:"img" "txt" "family"}
+        /* text (with the family photo floating at its start) opens the
+           section on phones; the main composition follows it */
+        .about-grid{grid-template-columns:1fr;grid-template-areas:"txt" "img"}
       }
       .about-grid figure{margin:0}
       .about-grid>figure{grid-area:img}
       .about-txt{grid-area:txt}
       .about-grid figure img{border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);width:100%;height:100%;max-height:430px;object-fit:cover}
       .about-grid figure img.composicao{height:auto;max-height:none;object-fit:contain}
-      /* family photo: small, discreet card closing the Sobre section,
-         under the main composition on desktop, after the text on phones */
-      .about-grid figure.family-photo{
-        grid-area:family;display:flex;align-items:center;gap:22px;
+      /* family photo (option B): smaller, floating at the top right of
+         the opening text, paragraphs wrapping around it, caption below */
+      .about-txt figure.family-photo{
+        float:right;width:200px;margin:4px 0 14px 24px;
       }
-      .about-grid figure.family-photo img{
-        width:190px;height:auto;max-height:none;flex:none;
+      .about-txt figure.family-photo img{
+        width:100%;height:auto;max-height:none;
         aspect-ratio:4/5;object-fit:cover;object-position:center;
       }
       .family-photo figcaption{
-        margin:0;font-family:"Lora",Georgia,serif;font-style:italic;
-        font-size:1.05rem;line-height:1.5;color:var(--ink-2);
+        margin-top:9px;font-family:"Lora",Georgia,serif;font-style:italic;
+        font-size:.98rem;line-height:1.45;color:var(--ink-2);
       }
-      @media (max-width:420px){
-        .about-grid figure.family-photo{gap:16px}
-        .about-grid figure.family-photo img{width:150px}
+      @media (max-width:860px){
+        .about-txt figure.family-photo{
+          width:42%;max-width:175px;margin:2px 0 12px 16px;
+        }
       }
       .about-txt p{margin:0 0 16px;color:var(--ink-2)}
-      .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;clear:both}
       .chip{
         font-size:.88rem;font-weight:600;padding:8px 13px;border-radius:999px;
         background:var(--green-soft);color:var(--green);border:1px solid var(--line);
@@ -522,11 +525,11 @@
             <h2>Sobre</h2>
           </div>
           <div class="about-grid">
-            <figure>
-              <img class="composicao" src="assets/campo-e-herbario.webp" width="1800" height="1050" alt="Composição de três fotos de Augusto Giaretta: à esquerda, retrato no herbário, diante das prateleiras de exsicatas; à direita, no campo segurando um cacho de frutos de palmeira e, abaixo, em uma trilha na mata" />
-              <figcaption>Do campo ao herbário: coletar, identificar e cuidar das coleções que sustentam o estudo das Myrtaceae neotropicais.</figcaption>
-            </figure>
             <div class="about-txt">
+              <figure class="family-photo">
+                <img src="assets/lena-e-mariana.webp" width="760" height="950" alt="Lena, criança de blusa rosa, ao lado da mãe, Mariana, as duas sorrindo para a câmera sob céu nublado" decoding="async" />
+                <figcaption>Pai da Lena e esposo da Mariana.</figcaption>
+              </figure>
               <p>
                 Sou botânico e taxonomista, especialista na sistemática, classificação e evolução de
                 <i>Eugenia</i> (Myrtaceae). Sou professor efetivo da Faculdade de Ciências
@@ -554,9 +557,9 @@
                 <span class="chip">Trabalho de campo e herbário</span>
               </div>
             </div>
-            <figure class="family-photo">
-              <img src="assets/lena-e-mariana.webp" width="760" height="950" alt="Lena, criança de blusa rosa, ao lado da mãe, Mariana, as duas sorrindo para a câmera sob céu nublado" loading="lazy" decoding="async" />
-              <figcaption>Pai da Lena e esposo da Mariana.</figcaption>
+            <figure>
+              <img class="composicao" src="assets/campo-e-herbario.webp" width="1800" height="1050" alt="Composição de três fotos de Augusto Giaretta: à esquerda, retrato no herbário, diante das prateleiras de exsicatas; à direita, no campo segurando um cacho de frutos de palmeira e, abaixo, em uma trilha na mata" />
+              <figcaption>Do campo ao herbário: coletar, identificar e cuidar das coleções que sustentam o estudo das Myrtaceae neotropicais.</figcaption>
             </figure>
           </div>
         </div>
