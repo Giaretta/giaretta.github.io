@@ -436,11 +436,11 @@
       .contact-row .lbl{font-size:.85rem;color:var(--ink-3);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
       .contact-row a{font-weight:700;text-decoration:none;word-break:break-all;text-align:right}
       .contact-row a:hover{text-decoration:underline}
-      .copy-btn{
-        border:1px solid var(--line);background:var(--bg-soft);color:var(--ink);
-        border-radius:8px;padding:9px 14px;min-height:40px;font-weight:600;cursor:pointer;font-size:.9rem;flex:none;
+      @media (max-width:560px){
+        .contact-row{gap:10px}
+        .contact-row .lbl{font-size:.8rem;flex:0 1 80px;line-height:1.35}
+        .contact-row a{font-size:.92rem}
       }
-      .copy-btn:hover{border-color:var(--green-2);color:var(--green)}
 
       footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0 40px;background:var(--bg-soft)}
       .foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
@@ -915,18 +915,14 @@
                   <a href="mailto:augustooliveira@ufgd.edu.br">augustooliveira@ufgd.edu.br</a>
                 </div>
                 <div class="contact-row">
-                  <span class="lbl">E-mail</span>
-                  <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
-                    <a href="mailto:augustogiaretta@gmail.com">augustogiaretta@gmail.com</a>
-                    <button class="copy-btn" id="copyMail" type="button">Copiar</button>
-                  </span>
+                  <span class="lbl">E-mail pessoal</span>
+                  <a href="mailto:augustogiaretta@gmail.com">augustogiaretta@gmail.com</a>
                 </div>
                 <div class="contact-row">
                   <span class="lbl">Tema</span>
                   <span style="font-weight:600;text-align:right">Sistemática de <i>Eugenia</i> · Myrtaceae · Filogenômica</span>
                 </div>
               </div>
-              <p id="copyMsg" style="margin:12px 0 0;font-size:.92rem;color:var(--green-2);min-height:1.2em" aria-live="polite"></p>
             </div>
             <div class="panel">
               <h3>Identificadores</h3>
@@ -989,22 +985,6 @@
             if (el) obs.observe(el);
           });
         }
-
-        // Copy email
-        var btn = document.getElementById('copyMail');
-        var msg = document.getElementById('copyMsg');
-        btn.addEventListener('click', function(){
-          var email = 'augustogiaretta@gmail.com';
-          function done(){ msg.textContent = 'E-mail copiado: ' + email; }
-          if (navigator.clipboard && navigator.clipboard.writeText){
-            navigator.clipboard.writeText(email).then(done, function(){ msg.textContent = email; });
-          } else {
-            var ta = document.createElement('textarea');
-            ta.value = email; document.body.appendChild(ta); ta.select();
-            try { document.execCommand('copy'); done(); } catch(e){ msg.textContent = email; }
-            document.body.removeChild(ta);
-          }
-        });
       })();
     </script>
   </body>
