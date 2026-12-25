@@ -471,6 +471,7 @@
       .map-toggle.herbarios .swatch{background:#9c3d2e}
       .map-toggle.congressos .swatch{background:#b07d2b}
       .map-frame{
+        position:relative;
         height:480px;border:1px solid var(--line);border-radius:18px;
         overflow:hidden;background:var(--bg-soft);box-shadow:var(--shadow);
       }
@@ -483,6 +484,36 @@
       .map-dot.herbarios{background:#9c3d2e}
       .map-dot.congressos{background:#b07d2b}
       .map-dot.on{width:22px;height:22px;box-shadow:0 0 0 3px rgba(28,36,32,.55),0 2px 8px rgba(0,0,0,.5)}
+      /* leque (spiderfy): pontos sobrepostos/próximos abrem afastados
+         em volta do ponto original, ligados por linhas na cor da camada */
+      .spider-overlay{position:absolute;inset:0;z-index:5;pointer-events:none}
+      .spider-overlay svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .18s ease;pointer-events:none}
+      .spider-overlay.open svg{opacity:1}
+      .spider-leg{
+        position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;
+        padding:0;border:0;background:transparent;cursor:pointer;
+        display:grid;place-items:center;pointer-events:auto;border-radius:50%;
+        opacity:0;transform:translate(0,0) scale(.35);
+        transition:transform .22s ease,opacity .18s ease;
+      }
+      .spider-overlay.open .spider-leg{
+        opacity:1;transform:translate(var(--dx),var(--dy)) scale(1);
+      }
+      .spider-leg .map-dot{width:20px;height:20px}
+      .spider-leg .map-dot.on{width:26px;height:26px}
+      .spider-leg:focus-visible{outline:3px solid var(--green-2);outline-offset:1px}
+      .spider-hub{
+        position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;
+        padding:0;border-radius:50%;cursor:pointer;pointer-events:auto;
+        background:var(--surface);color:var(--ink);
+        border:2px solid var(--ink-2);box-shadow:0 2px 8px rgba(0,0,0,.45);
+        font:700 .92rem "Source Sans 3",system-ui,sans-serif;
+        display:grid;place-items:center;
+      }
+      .spider-hub:focus-visible{outline:3px solid var(--green-2);outline-offset:2px}
+      @media (prefers-reduced-motion: reduce){
+        .spider-overlay svg,.spider-leg{transition:none}
+      }
       .map-detail{
         margin-top:14px;border:1px solid var(--line);border-radius:14px;
         background:var(--surface);padding:16px 20px;min-height:74px;
@@ -1087,12 +1118,13 @@
               O mapa reúne os lugares dessa trajetória em três camadas: os <strong>campos</strong> de coleta,
               os <strong>herbários</strong> visitados para estudar exsicatas e os <strong>congressos</strong>.
               Ligue ou desligue cada camada e toque em um ponto para ver o lugar, o ano e, quando houver, uma foto.
+              Quando houver lugares sobrepostos, o toque abre um leque com um ponto para cada visita.
             </p>
             <div class="map-controls" role="group" aria-label="Camadas do mapa">
               <label class="map-toggle campo">
                 <input type="checkbox" id="toggle-campo" checked aria-label="Mostrar camada Campo" />
                 <span class="swatch" aria-hidden="true"></span>
-                Campo <span class="count">16 lugares</span>
+                Campo <span class="count">18 lugares</span>
               </label>
               <label class="map-toggle herbarios">
                 <input type="checkbox" id="toggle-herbarios" checked aria-label="Mostrar camada Herbários" />
@@ -1234,8 +1266,10 @@
                 caption: '<i>Eugenia pisonis</i> O.Berg. Foto: Thais Vasconcelos — Amazonas (BR).' }],
             [-2.85,-54.95,'FLONA do Tapajós, PA','Expedição 2015'],
             [-1.76,-56.10,'Oriximiná / Saracá-Taquera, PA','RB Rio Trombetas, 2015'],
-            [-3.10,-60.02,'Manaus, AM','INPA/LBA, 2015'],
+            [-3.10,-60.02,'Manaus, AM','Campos em 2015 e 2016'],
             [4.92,-52.31,'Caiena, Guiana Francesa','Campo, 2015'],
+            [6.24,-75.58,'Medellín, Colômbia','Viagem de campo, 2016'],
+            [6.22,-77.40,'Bahía Solano, Chocó, Colômbia','Costa do Pacífico — viagem de campo, 2016'],
             [-21.20,-41.89,'Itaperuna, RJ','Coletas 2015'],
             [-22.95,-43.21,'Rio de Janeiro, RJ','PN da Tijuca, 2015'],
             [-22.73,-44.62,'PARNA Serra da Bocaina, RJ/SP','Pesquisa 2018'],
@@ -1251,7 +1285,7 @@
             [46.20,6.15,'Genebra, Suíça','G — 2017'],
             [48.20,16.36,'Viena, Áustria','W — 2017'],
             [59.97,30.32,'São Petersburgo, Rússia','LE — 2017'],
-            [4.64,-74.08,'Bogotá, Colômbia','COL (Herbário Nacional), COAH, JBB — 2015'],
+            [4.64,-74.08,'Bogotá, Colômbia','COL (Herbário Nacional), COAH, JBB — 2016'],
             [5.69,-76.66,'Quibdó, Colômbia','CHOCO — 2015'],
             [4.92,-52.31,'Caiena, Guiana Francesa','CAY — 2015'],
             [-18.72,-39.86,'São Mateus, ES','SAMES — 2013–2014'],
@@ -1365,9 +1399,150 @@
             '<p>O mapa interativo não carregou neste aparelho; abaixo estão todos os lugares, camada por camada.</p>';
         }
 
+        /* ---- Leque (spiderfy) para pontos sobrepostos/próximos ----
+           Ao tocar num ponto com vizinhos a até 28px na tela (só nas
+           camadas ligadas, pois só elas têm marcadores), os pontos do
+           aglomerado abrem afastados em volta do ponto original,
+           ligados por linhas e cada um na cor da sua camada. Tocar
+           num ponto do leque mostra o detalhe daquela visita; tocar
+           no centro numerado, fora do leque ou dar zoom fecha. */
+        var LAYER_COLORS = { campo: '#2d6a4f', herbarios: '#9c3d2e', congressos: '#b07d2b' };
+        var spider = null;
+        function closeSpider(){
+          if (!spider) return;
+          if (spider.raf) cancelAnimationFrame(spider.raf);
+          if (spider.overlay.parentNode) spider.overlay.parentNode.removeChild(spider.overlay);
+          spider = null;
+        }
+        function markerDot(index){
+          return frame.querySelector('.maplibregl-marker .map-dot[data-place-index="' + index + '"]');
+        }
+        function dotCenter(dot, frameRect){
+          var r = dot.getBoundingClientRect();
+          return { x: r.left + r.width / 2 - frameRect.left, y: r.top + r.height / 2 - frameRect.top };
+        }
+        function showSpiderHint(indices){
+          var cats = [];
+          indices.forEach(function(i){
+            var label = currentPlaces[i].categoryLabel;
+            if (cats.indexOf(label) === -1) cats.push(label);
+          });
+          detail.innerHTML = '<span class="swatch" aria-hidden="true"></span>' +
+            '<div class="map-detail-txt"><p><b>' + indices.length + ' lugares neste ponto</b> (' +
+            esc(cats.join(' · ')) + ') — toque em um ponto do leque para ver cada visita.</p></div>';
+        }
+        function spiderFollow(){
+          if (!spider) return;
+          var dot = markerDot(spider.anchorIndex);
+          if (!dot){ closeSpider(); return; }
+          var c = dotCenter(dot, frame.getBoundingClientRect());
+          spider.overlay.style.transform =
+            'translate(' + (c.x - spider.cx) + 'px,' + (c.y - spider.cy) + 'px)';
+          spider.raf = requestAnimationFrame(spiderFollow);
+        }
+        function openSpider(indices, anchorIndex, cx, cy){
+          closeSpider();
+          var w = frame.clientWidth, h = frame.clientHeight, n = indices.length;
+          var radius = n <= 3 ? 54 : n <= 5 ? 64 : n <= 8 ? 80 : 98;
+          radius = Math.max(44, Math.min(radius, Math.min(w, h) / 2 - 26));
+          var fanX = Math.max(radius + 24, Math.min(w - radius - 24, cx));
+          var fanY = Math.max(radius + 24, Math.min(h - radius - 24, cy));
+          var overlay = document.createElement('div');
+          overlay.className = 'spider-overlay';
+          var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('aria-hidden', 'true');
+          overlay.appendChild(svg);
+          indices.forEach(function(index, i){
+            var place = currentPlaces[index];
+            var angle = -Math.PI / 2 - Math.PI / n + i * 2 * Math.PI / n;
+            var lx = fanX + radius * Math.cos(angle);
+            var ly = fanY + radius * Math.sin(angle);
+            [['#ffffff', 4.5, .75], [LAYER_COLORS[place.category] || '#46524b', 2.2, .95]]
+              .forEach(function(style){
+                var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', cx); line.setAttribute('y1', cy);
+                line.setAttribute('x2', lx); line.setAttribute('y2', ly);
+                line.setAttribute('stroke', style[0]);
+                line.setAttribute('stroke-width', style[1]);
+                line.setAttribute('stroke-opacity', style[2]);
+                line.setAttribute('stroke-linecap', 'round');
+                svg.appendChild(line);
+              });
+            var leg = document.createElement('button');
+            leg.type = 'button';
+            leg.className = 'spider-leg';
+            leg.style.left = fanX + 'px';
+            leg.style.top = fanY + 'px';
+            leg.style.setProperty('--dx', (lx - fanX) + 'px');
+            leg.style.setProperty('--dy', (ly - fanY) + 'px');
+            leg.setAttribute('aria-label',
+              place.categoryLabel + ': ' + place.label + ' — ' + place.detail);
+            leg.title = place.label + ' — ' + place.detail;
+            leg.innerHTML = '<span class="map-dot ' + place.category + '" aria-hidden="true"></span>';
+            leg.addEventListener('click', function(){
+              overlay.querySelectorAll('.spider-leg .map-dot').forEach(function(d){
+                d.classList.remove('on');
+              });
+              leg.querySelector('.map-dot').classList.add('on');
+              if (current && current.selectPlace) current.selectPlace(index);
+              showPlace(place);
+            });
+            overlay.appendChild(leg);
+          });
+          var hub = document.createElement('button');
+          hub.type = 'button';
+          hub.className = 'spider-hub';
+          hub.style.left = cx + 'px';
+          hub.style.top = cy + 'px';
+          hub.textContent = String(n);
+          hub.setAttribute('aria-label', 'Fechar o leque de ' + n + ' lugares');
+          hub.title = 'Fechar leque';
+          hub.addEventListener('click', closeSpider);
+          overlay.appendChild(hub);
+          frame.appendChild(overlay);
+          spider = { overlay: overlay, anchorIndex: anchorIndex, cx: cx, cy: cy, raf: null };
+          var mine = spider;
+          showSpiderHint(indices);
+          requestAnimationFrame(function(){
+            if (spider !== mine) return;
+            overlay.classList.add('open');
+            spiderFollow();
+          });
+        }
+        frame.addEventListener('click', function(e){
+          if (e.target.closest && e.target.closest('.spider-overlay')) return;
+          var dot = e.target.closest
+            ? e.target.closest('.maplibregl-marker .map-dot[data-place-index]') : null;
+          if (!dot){ closeSpider(); return; }
+          var frameRect = frame.getBoundingClientRect();
+          var center = dotCenter(dot, frameRect);
+          var indices = [];
+          frame.querySelectorAll('.maplibregl-marker .map-dot[data-place-index]')
+            .forEach(function(other){
+              var c = dotCenter(other, frameRect);
+              var dx = c.x - center.x, dy = c.y - center.y;
+              if (dx * dx + dy * dy <= 28 * 28)
+                indices.push(Number(other.getAttribute('data-place-index')));
+            });
+          if (indices.length < 2){ closeSpider(); return; }
+          /* aglomerado: abre o leque em vez de selecionar um ponto só */
+          e.preventDefault();
+          e.stopPropagation();
+          indices.sort(function(a, b){ return a - b; });
+          openSpider(indices, Number(dot.getAttribute('data-place-index')), center.x, center.y);
+        }, true);
+        frame.addEventListener('wheel', closeSpider, { passive: true });
+        frame.addEventListener('touchstart', function(e){
+          if (e.touches && e.touches.length > 1) closeSpider();
+        }, { passive: true });
+        document.addEventListener('keydown', function(e){
+          if (e.key === 'Escape') closeSpider();
+        });
+
         var current = null;
         var currentPlaces = [];
         function mount(){
+          closeSpider();
           var places = visiblePlaces();
           currentPlaces = places;
           showHint();
@@ -1386,7 +1561,8 @@
               baseStyle: dark ? 'dark' : 'light',
               marker: function(place, index, selected){
                 return '<span class="map-dot ' + place.category + (selected ? ' on' : '') +
-                  '" title="' + esc(place.label) + '"></span>';
+                  '" data-place-index="' + index +
+                  '" title="' + esc(place.label) + ' — ' + esc(place.detail) + '"></span>';
               },
               onSelectPlace: function(index){
                 showPlace(index === null ? null : currentPlaces[index]);
