@@ -26,6 +26,9 @@
         --berry:#9c3d2e;
         --berry-soft:#f6e8e3;
         --gold:#b07d2b;
+        --gold-soft:#f6ecd9;
+        --orange:#c25e10;
+        --orange-soft:#fae8d8;
         --nav-bg:rgba(251,250,247,.92);
         --shadow:0 10px 30px rgba(27,67,50,.10);
         --radius:14px;
@@ -45,6 +48,9 @@
           --berry:#e08a76;
           --berry-soft:#33231f;
           --gold:#d9a94f;
+          --gold-soft:#332a18;
+          --orange:#f0a35e;
+          --orange-soft:#38271a;
           --nav-bg:rgba(15,23,18,.92);
           --shadow:0 10px 30px rgba(0,0,0,.35);
         }
@@ -269,7 +275,11 @@
         border-radius:999px;background:var(--green-soft);color:var(--green);
         font-size:.82rem;font-weight:700;letter-spacing:.03em;margin-bottom:9px;
       }
-      .advisee-role.co{background:var(--berry-soft);color:var(--berry)}
+      /* doutorado: laranja; mestrado: verde (padrão acima);
+         iniciação científica: dourado — três tons distintos,
+         sem vermelho (cor aposemática) nas etiquetas */
+      .advisee-role.co{background:var(--orange-soft);color:var(--orange)}
+      .advisee-role.ic{background:var(--gold-soft);color:var(--gold)}
       .advisee-meta{margin:0 0 10px;color:var(--ink-2);font-size:.95rem;line-height:1.55}
       .advisee-project{margin:0;color:var(--ink-2);font-size:.98rem;line-height:1.6}
       .advisee-project i{color:var(--ink)}
@@ -427,33 +437,18 @@
       .profile-row b{font-weight:700}
       .profile-row span{color:var(--ink-3);font-size:.9rem;text-align:right}
 
-      /* field gallery: first row = three equal 4:5 frames (field photo
-         cropped to fill, ink plates whole on white); second row = the
-         square photo plate, centred and larger, shown whole. */
-      .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
-      .gallery figure{margin:0}
-      .gallery a{display:block;border-radius:14px}
-      .gallery a:focus-visible{outline:3px solid var(--green-2);outline-offset:3px}
-      .gallery .g-frame{
+      /* photographic plate beside interest 05 (campo, herbário e
+         morfologia), filling the second cell of the last grid row */
+      .interest-figure{margin:0;padding:22px 0;border-top:1px solid var(--line)}
+      .interest-figure .plate-wrap{max-width:440px;margin:0 auto}
+      .interest-figure a{display:block;border-radius:14px}
+      .interest-figure a:focus-visible{outline:3px solid var(--green-2);outline-offset:3px}
+      .interest-figure .g-frame{
         display:block;border-radius:14px;overflow:hidden;
-        border:1px solid var(--line);box-shadow:var(--shadow);
-        background:var(--surface);aspect-ratio:4/5;
+        border:1px solid var(--line);box-shadow:var(--shadow);background:#ffffff;
       }
-      .gallery img{width:100%;height:100%;object-fit:cover;object-position:30% center}
-      /* botanical plates: shown whole, never cropped, centred on white */
-      .gallery figure.plate .g-frame{background:#ffffff}
-      .gallery figure.plate img{object-fit:contain;object-position:center}
-      .gallery figcaption{margin-top:10px;line-height:1.45}
-      .gallery figure:not(.wide) figcaption{min-height:calc(3 * 1.45em)}
-      .gallery figure.wide{grid-column:1/-1;width:100%;max-width:720px;margin:6px auto 0}
-      .gallery figure.wide .g-frame{aspect-ratio:auto}
-      .gallery figure.wide img{height:auto;object-fit:contain;object-position:center}
-      @media (max-width:760px){
-        .gallery{grid-template-columns:1fr;gap:26px}
-        .gallery figure{width:100%;max-width:420px;margin:0 auto}
-        .gallery figure.wide{max-width:420px}
-        .gallery figure:not(.wide) figcaption{min-height:0}
-      }
+      .interest-figure img{width:100%;height:auto}
+      .interest-figure figcaption{margin-top:10px;line-height:1.45}
 
       /* mapa de campo, herbários e congressos */
       .map-block{margin:0 0 42px}
@@ -491,7 +486,7 @@
       .map-detail{
         margin-top:14px;border:1px solid var(--line);border-radius:14px;
         background:var(--surface);padding:16px 20px;min-height:74px;
-        display:flex;align-items:center;gap:14px;
+        display:flex;align-items:center;gap:14px;flex-wrap:wrap;
       }
       .map-detail .swatch{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);background:var(--ink-3)}
       .map-detail .swatch.campo{background:#2d6a4f}
@@ -500,6 +495,18 @@
       .map-detail p{margin:0;color:var(--ink-2)}
       .map-detail b{color:var(--ink);font-family:"Lora",Georgia,serif;font-size:1.08rem}
       .map-detail .cat{font-weight:700;font-size:.85rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3)}
+      .map-detail-txt{flex:1 1 260px;min-width:0}
+      .map-detail-photo{margin:0;flex:0 1 300px}
+      .map-detail-photo a{display:block;border-radius:12px}
+      .map-detail-photo a:focus-visible{outline:3px solid var(--green-2);outline-offset:3px}
+      .map-detail-photo img{
+        width:100%;aspect-ratio:3/2;object-fit:cover;
+        border-radius:12px;border:1px solid var(--line);
+      }
+      .map-detail-photo figcaption{margin-top:8px;line-height:1.45}
+      @media (max-width:640px){
+        .map-detail-photo{flex-basis:100%;max-width:440px}
+      }
       .map-fallback{margin-top:14px}
       .map-fallback img{width:100%;height:auto;border:1px solid var(--line);border-radius:18px}
       .map-fallback .attrib{font-size:.85rem;margin:8px 0 0}
@@ -737,6 +744,12 @@
                 <p>A base empírica de tudo: coleta, documentação e estudo comparado de material de herbário, sem o qual nenhuma filogenia se sustenta.</p>
               </div>
             </article>
+            <figure class="interest-figure">
+              <div class="plate-wrap">
+                <a class="g-frame" href="assets/fotos/eugenia-petaloidea-prancha.jpg" target="_blank" rel="noopener" aria-label="Abrir prancha maior: Eugenia petaloidea, flores, fruto e antera polisporangiada em microscopia eletrônica de varredura"><img src="assets/fotos/eugenia-petaloidea-prancha.jpg" width="1830" height="1830" alt="Prancha fotográfica de Eugenia petaloidea em quatro painéis: a, flor; b, flor aberta; c, fruto; d, antera polisporangiada em microscopia eletrônica de varredura, com escala de 500 µm" loading="lazy" /></a>
+                <figcaption><i>Eugenia petaloidea</i> — a–b: flores; c: fruto; d: antera polisporangiada em microscopia eletrônica de varredura (MEV). Fotos a–c: Bruno Amorim. MEV: Augusto Giaretta.</figcaption>
+              </div>
+            </figure>
           </div>
         </div>
       </section>
@@ -841,7 +854,7 @@
                 </div>
                 <div class="advisee-txt">
                   <h4><a href="http://lattes.cnpq.br/1864836558656997" target="_blank" rel="noopener" aria-label="Currículo Lattes de João Victor Moura de Oliveira (abre em nova aba)">João Victor Moura de Oliveira</a></h4>
-                  <span class="advisee-role">Iniciação científica · Orientação</span>
+                  <span class="advisee-role ic">Iniciação científica · Orientação</span>
                   <p class="advisee-meta">UFGD · CNPq · desde 2026</p>
                   <p class="advisee-project">“Contribuição para a flora do Mato Grosso do Sul: Asteraceae do Herbário DDMS”</p>
                 </div>
@@ -853,7 +866,7 @@
                 </div>
                 <div class="advisee-txt">
                   <h4><a href="http://lattes.cnpq.br/8266769709587921" target="_blank" rel="noopener" aria-label="Currículo Lattes de Zi Cheng Chen (abre em nova aba)">Zi Cheng Chen</a></h4>
-                  <span class="advisee-role">Iniciação científica · Orientação</span>
+                  <span class="advisee-role ic">Iniciação científica · Orientação</span>
                   <p class="advisee-meta">UFGD — Ciências Biológicas · desde 2026</p>
                   <p class="advisee-project">“Mapeamento, vulnerabilidade, distribuição geográfica e risco de extinção de <i>Eugenia</i> (Angiospermae, Myrtaceae) na região Neotropical”</p>
                 </div>
@@ -1073,7 +1086,7 @@
             <p class="map-intro">
               O mapa reúne os lugares dessa trajetória em três camadas: os <strong>campos</strong> de coleta,
               os <strong>herbários</strong> visitados para estudar exsicatas e os <strong>congressos</strong>.
-              Ligue ou desligue cada camada e toque em um ponto para ver o lugar e o ano.
+              Ligue ou desligue cada camada e toque em um ponto para ver o lugar, o ano e, quando houver, uma foto.
             </p>
             <div class="map-controls" role="group" aria-label="Camadas do mapa">
               <label class="map-toggle campo">
@@ -1104,24 +1117,6 @@
             </div>
           </div>
 
-          <div class="gallery">
-            <figure>
-              <a class="g-frame" href="assets/fotos/eugenia-pisonis.jpg" target="_blank" rel="noopener" aria-label="Abrir foto maior: Eugenia pisonis O.Berg em flor, foto de Thais Vasconcelos"><img src="assets/fotos/eugenia-pisonis.jpg" width="1600" height="1063" alt="Foto de campo de Eugenia pisonis em flor: flores brancas de estames numerosos entre folhas verdes, na Amazônia" /></a>
-              <figcaption><i>Eugenia pisonis</i> O.Berg. Foto: Thais Vasconcelos — Amazonas (BR).</figcaption>
-            </figure>
-            <figure class="plate">
-              <a class="g-frame" href="assets/pranchas/eugenia-excelsa.jpg" target="_blank" rel="noopener" aria-label="Abrir prancha maior: Eugenia excelsa O.Berg, ilustração em nanquim de Raul Garcia"><img src="assets/pranchas/eugenia-excelsa.jpg" width="1400" height="1860" alt="Ilustração científica em nanquim de Eugenia excelsa, por Raul Garcia: ramo florido, botões, flor aberta e fruto" loading="lazy" /></a>
-              <figcaption><i>Eugenia excelsa</i> O.Berg — espécie presente nas restingas do norte do Espírito Santo. Ilustração em nanquim de Raul Garcia.</figcaption>
-            </figure>
-            <figure class="plate">
-              <a class="g-frame" href="assets/pranchas/eugenia-bahiensis.jpg" target="_blank" rel="noopener" aria-label="Abrir prancha maior: Eugenia bahiensis DC., ilustração em nanquim de Raul Garcia"><img src="assets/pranchas/eugenia-bahiensis.jpg" width="1400" height="1826" alt="Ilustração científica em nanquim de Eugenia bahiensis, por Raul Garcia: ramo e detalhe da flor" loading="lazy" /></a>
-              <figcaption><i>Eugenia bahiensis</i> DC. — espécie presente nas restingas do norte do Espírito Santo. Ilustração em nanquim de Raul Garcia.</figcaption>
-            </figure>
-            <figure class="wide">
-              <a class="g-frame" href="assets/fotos/eugenia-petaloidea-prancha.jpg" target="_blank" rel="noopener" aria-label="Abrir prancha maior: Eugenia petaloidea, flores, fruto e antera polisporangiada em microscopia eletrônica de varredura"><img src="assets/fotos/eugenia-petaloidea-prancha.jpg" width="1830" height="1830" alt="Prancha fotográfica de Eugenia petaloidea em quatro painéis: a, flor; b, flor aberta; c, fruto; d, antera polisporangiada em microscopia eletrônica de varredura, com escala de 500 µm" loading="lazy" /></a>
-              <figcaption><i>Eugenia petaloidea</i> — a–b: flores; c: fruto; d: antera polisporangiada em microscopia eletrônica de varredura (MEV). Fotos a–c: Bruno Amorim. MEV: Augusto Giaretta.</figcaption>
-            </figure>
-          </div>
         </div>
       </section>
 
@@ -1223,13 +1218,20 @@
     <script src="assets/map_helpers.js"></script>
     <script>
       (function(){
+        /* Each point: [lat, lng, label, detail, photo?]. The optional
+           photo is {src, alt, caption} (caption may carry simple
+           markup such as <i>); it shows in the detail panel below
+           the map when the point is selected. */
         var LAYERS = [
           { id: 'campo', label: 'Campo', points: [
             [-18.59,-39.73,'Conceição da Barra / Itaúnas, ES','Restinga — graduação e mestrado, 2008–2012'],
             [-18.72,-39.86,'São Mateus / Guriri, ES','Restinga e CEUNES, 2008–2016'],
             [-20.26,-40.42,'Cariacica, ES','RB Duas Bocas'],
             [-18.71,-40.40,'Nova Venécia, ES','APA Pedra do Elefante'],
-            [-2.40,-60.60,'PN de Anavilhanas, AM','Campo confirmado'],
+            [-2.40,-60.60,'PN de Anavilhanas, AM','Campo confirmado',
+              { src: 'assets/fotos/eugenia-pisonis.jpg',
+                alt: 'Foto de campo de Eugenia pisonis em flor: flores brancas de estames numerosos entre folhas verdes, na Amazônia',
+                caption: '<i>Eugenia pisonis</i> O.Berg. Foto: Thais Vasconcelos — Amazonas (BR).' }],
             [-2.85,-54.95,'FLONA do Tapajós, PA','Expedição 2015'],
             [-1.76,-56.10,'Oriximiná / Saracá-Taquera, PA','RB Rio Trombetas, 2015'],
             [-3.10,-60.02,'Manaus, AM','INPA/LBA, 2015'],
@@ -1313,7 +1315,7 @@
             layer.points.forEach(function(p){
               places.push({
                 lat: p[0], lng: p[1], label: p[2],
-                category: layer.id, categoryLabel: layer.label, detail: p[3]
+                category: layer.id, categoryLabel: layer.label, detail: p[3], photo: p[4] || null
               });
             });
           });
@@ -1325,9 +1327,17 @@
         }
         function showPlace(place){
           if (!place){ showHint(); return; }
-          detail.innerHTML = '<span class="swatch ' + place.category + '" aria-hidden="true"></span>' +
-            '<p><span class="cat">' + esc(place.categoryLabel) + '</span><br>' +
-            '<b>' + esc(place.label) + '</b> — ' + esc(place.detail) + '</p>';
+          var html = '<span class="swatch ' + place.category + '" aria-hidden="true"></span>' +
+            '<div class="map-detail-txt"><p><span class="cat">' + esc(place.categoryLabel) + '</span><br>' +
+            '<b>' + esc(place.label) + '</b> — ' + esc(place.detail) + '</p></div>';
+          if (place.photo){
+            html += '<figure class="map-detail-photo">' +
+              '<a href="' + esc(place.photo.src) + '" target="_blank" rel="noopener">' +
+              '<img src="' + esc(place.photo.src) + '" alt="' + esc(place.photo.alt || '') + '" loading="lazy" /></a>' +
+              (place.photo.caption ? '<figcaption>' + place.photo.caption + '</figcaption>' : '') +
+              '</figure>';
+          }
+          detail.innerHTML = html;
         }
         function buildList(){
           if (!list) return;
@@ -1338,7 +1348,10 @@
             var html = '<h3><span class="swatch ' + layer.id + '" aria-hidden="true"></span>' +
               esc(layer.label) + '</h3><ul>';
             layer.points.forEach(function(p){
-              html += '<li><b>' + esc(p[2]) + '</b> — ' + esc(p[3]) + '</li>';
+              html += '<li><b>' + esc(p[2]) + '</b> — ' + esc(p[3]);
+              if (p[4]) html += '<br><a href="' + esc(p[4].src) + '" target="_blank" rel="noopener">Ver foto</a>' +
+                (p[4].caption ? ' — ' + p[4].caption : '');
+              html += '</li>';
             });
             col.innerHTML = html + '</ul>';
             list.appendChild(col);
