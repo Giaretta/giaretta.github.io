@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/hatch-maps.css" />
     <style>
       :root{
         --bg:#fbfaf7;
@@ -453,6 +454,65 @@
         .gallery figure.wide{max-width:420px}
         .gallery figure:not(.wide) figcaption{min-height:0}
       }
+
+      /* mapa de campo, herbários e congressos */
+      .map-block{margin:0 0 42px}
+      .map-intro{color:var(--ink-2);margin:0 0 18px;max-width:72ch}
+      .map-controls{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+      .map-toggle{
+        display:inline-flex;align-items:center;gap:9px;min-height:48px;
+        padding:10px 16px;border:1px solid var(--line);border-radius:999px;
+        background:var(--surface);font-weight:700;font-size:.98rem;cursor:pointer;
+        box-shadow:var(--shadow);
+      }
+      .map-toggle input{width:20px;height:20px;margin:0;cursor:pointer;flex:none}
+      .map-toggle input:focus-visible{outline:3px solid var(--green-2);outline-offset:3px}
+      .map-toggle .swatch{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+      .map-toggle .count{color:var(--ink-3);font-weight:600;font-size:.9rem}
+      .map-toggle.campo input{accent-color:#2d6a4f}
+      .map-toggle.herbarios input{accent-color:#9c3d2e}
+      .map-toggle.congressos input{accent-color:#b07d2b}
+      .map-toggle.campo .swatch{background:#2d6a4f}
+      .map-toggle.herbarios .swatch{background:#9c3d2e}
+      .map-toggle.congressos .swatch{background:#b07d2b}
+      .map-frame{
+        height:480px;border:1px solid var(--line);border-radius:18px;
+        overflow:hidden;background:var(--bg-soft);box-shadow:var(--shadow);
+      }
+      @media (max-width:640px){ .map-frame{height:380px} }
+      .map-dot{
+        display:block;width:16px;height:16px;border-radius:50%;
+        border:2.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);cursor:pointer;
+      }
+      .map-dot.campo{background:#2d6a4f}
+      .map-dot.herbarios{background:#9c3d2e}
+      .map-dot.congressos{background:#b07d2b}
+      .map-dot.on{width:22px;height:22px;box-shadow:0 0 0 3px rgba(28,36,32,.55),0 2px 8px rgba(0,0,0,.5)}
+      .map-detail{
+        margin-top:14px;border:1px solid var(--line);border-radius:14px;
+        background:var(--surface);padding:16px 20px;min-height:74px;
+        display:flex;align-items:center;gap:14px;
+      }
+      .map-detail .swatch{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);background:var(--ink-3)}
+      .map-detail .swatch.campo{background:#2d6a4f}
+      .map-detail .swatch.herbarios{background:#9c3d2e}
+      .map-detail .swatch.congressos{background:#b07d2b}
+      .map-detail p{margin:0;color:var(--ink-2)}
+      .map-detail b{color:var(--ink);font-family:"Lora",Georgia,serif;font-size:1.08rem}
+      .map-detail .cat{font-weight:700;font-size:.85rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3)}
+      .map-fallback{margin-top:14px}
+      .map-fallback img{width:100%;height:auto;border:1px solid var(--line);border-radius:18px}
+      .map-fallback .attrib{font-size:.85rem;margin:8px 0 0}
+      .map-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 36px;margin-top:20px}
+      @media (max-width:860px){ .map-list{grid-template-columns:1fr} }
+      .map-list h3{font-size:1.12rem;margin:0 0 8px;display:flex;align-items:center;gap:9px}
+      .map-list h3 .swatch{width:13px;height:13px;border-radius:50%;flex:none}
+      .map-list h3 .swatch.campo{background:#2d6a4f}
+      .map-list h3 .swatch.herbarios{background:#9c3d2e}
+      .map-list h3 .swatch.congressos{background:#b07d2b}
+      .map-list ul{list-style:none;margin:0;padding:0}
+      .map-list li{padding:7px 0;border-top:1px solid var(--line);color:var(--ink-2);font-size:.95rem;line-height:1.5}
+      .map-list li b{color:var(--ink)}
 
       /* next steps + contact */
       .steps-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
@@ -1008,6 +1068,42 @@
             <h2>Campo &amp; herbário</h2>
             <p>Onde a pesquisa começa: coleta, prensagem, documentação e o estudo do material.</p>
           </div>
+
+          <div class="map-block">
+            <p class="map-intro">
+              O mapa reúne os lugares dessa trajetória em três camadas: os <strong>campos</strong> de coleta,
+              os <strong>herbários</strong> visitados para estudar exsicatas e os <strong>congressos</strong>.
+              Ligue ou desligue cada camada e toque em um ponto para ver o lugar e o ano.
+            </p>
+            <div class="map-controls" role="group" aria-label="Camadas do mapa">
+              <label class="map-toggle campo">
+                <input type="checkbox" id="toggle-campo" checked aria-label="Mostrar camada Campo" />
+                <span class="swatch" aria-hidden="true"></span>
+                Campo <span class="count">16 lugares</span>
+              </label>
+              <label class="map-toggle herbarios">
+                <input type="checkbox" id="toggle-herbarios" checked aria-label="Mostrar camada Herbários" />
+                <span class="swatch" aria-hidden="true"></span>
+                Herbários <span class="count">28 lugares</span>
+              </label>
+              <label class="map-toggle congressos">
+                <input type="checkbox" id="toggle-congressos" checked aria-label="Mostrar camada Congressos" />
+                <span class="swatch" aria-hidden="true"></span>
+                Congressos <span class="count">15 lugares</span>
+              </label>
+            </div>
+            <div class="map-frame" id="mapaTrajetoria" role="region" aria-label="Mapa interativo dos lugares de campo, herbários visitados e congressos"></div>
+            <div class="map-detail" id="mapaDetalhe" aria-live="polite">
+              <span class="swatch" aria-hidden="true"></span>
+              <p>Toque em um ponto do mapa para ver o lugar, o ano e o motivo da visita.</p>
+            </div>
+            <div class="map-fallback" id="mapaFallback" hidden>
+              <img src="assets/mapa-campo-herbarios-congressos.png" width="1000" height="700" alt="Mapa estático com os lugares de campo, herbários visitados e congressos, do Brasil e da América do Sul à Europa" onerror="this.style.display='none'" />
+              <p class="attrib"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
+              <div class="map-list" id="mapaLista"></div>
+            </div>
+          </div>
+
           <div class="gallery">
             <figure>
               <a class="g-frame" href="assets/fotos/eugenia-pisonis.jpg" target="_blank" rel="noopener" aria-label="Abrir foto maior: Eugenia pisonis O.Berg em flor, foto de Thais Vasconcelos"><img src="assets/fotos/eugenia-pisonis.jpg" width="1600" height="1063" alt="Foto de campo de Eugenia pisonis em flor: flores brancas de estames numerosos entre folhas verdes, na Amazônia" /></a>
@@ -1121,6 +1217,182 @@
             if (el) obs.observe(el);
           });
         }
+      })();
+    </script>
+    <script src="assets/hatch-maps.js"></script>
+    <script src="assets/map_helpers.js"></script>
+    <script>
+      (function(){
+        var LAYERS = [
+          { id: 'campo', label: 'Campo', points: [
+            [-18.59,-39.73,'Conceição da Barra / Itaúnas, ES','Restinga — graduação e mestrado, 2008–2012'],
+            [-18.72,-39.86,'São Mateus / Guriri, ES','Restinga e CEUNES, 2008–2016'],
+            [-20.26,-40.42,'Cariacica, ES','RB Duas Bocas'],
+            [-18.71,-40.40,'Nova Venécia, ES','APA Pedra do Elefante'],
+            [-2.40,-60.60,'PN de Anavilhanas, AM','Campo confirmado'],
+            [-2.85,-54.95,'FLONA do Tapajós, PA','Expedição 2015'],
+            [-1.76,-56.10,'Oriximiná / Saracá-Taquera, PA','RB Rio Trombetas, 2015'],
+            [-3.10,-60.02,'Manaus, AM','INPA/LBA, 2015'],
+            [4.92,-52.31,'Caiena, Guiana Francesa','Campo, 2015'],
+            [-21.20,-41.89,'Itaperuna, RJ','Coletas 2015'],
+            [-22.95,-43.21,'Rio de Janeiro, RJ','PN da Tijuca, 2015'],
+            [-22.73,-44.62,'PARNA Serra da Bocaina, RJ/SP','Pesquisa 2018'],
+            [-17.34,-39.22,'Prado / Cumuruxatiba, BA','Coleta 2016'],
+            [-22.22,-54.81,'Dourados, MS','Parque do Paragem e região, desde 2020'],
+            [-21.12,-56.48,'Bonito / Jardim, MS','Rio da Prata e Lagoa Misteriosa, 2021–2025'],
+            [-19.01,-57.65,'Pantanal, MS','PROTAX Flora e Funga do Pantanal, desde 2025']
+          ]},
+          { id: 'herbarios', label: 'Herbários', points: [
+            [51.48,-0.29,'Londres, Reino Unido','K, BM, LINN — 2016; Kew, sanduíche 2016–2017'],
+            [51.75,-1.25,'Oxford, Reino Unido','OXF — 2017'],
+            [48.84,2.36,'Paris, França','P — 2017'],
+            [46.20,6.15,'Genebra, Suíça','G — 2017'],
+            [48.20,16.36,'Viena, Áustria','W — 2017'],
+            [59.97,30.32,'São Petersburgo, Rússia','LE — 2017'],
+            [4.64,-74.08,'Bogotá, Colômbia','COL (Herbário Nacional), COAH, JBB — 2015'],
+            [5.69,-76.66,'Quibdó, Colômbia','CHOCO — 2015'],
+            [4.92,-52.31,'Caiena, Guiana Francesa','CAY — 2015'],
+            [-18.72,-39.86,'São Mateus, ES','SAMES — 2013–2014'],
+            [-20.28,-40.30,'Vitória, ES','VIES — 2014'],
+            [-19.39,-40.07,'Sooretama / Linhares, ES','CVRD — 2015'],
+            [-19.94,-40.51,'Santa Teresa, ES','MBML — 2017'],
+            [-22.97,-43.22,'Rio de Janeiro, RJ','RB, R, RFA, GUA — 2014'],
+            [-23.56,-46.73,'São Paulo, SP','SPF, SPSF, SP — 2014–2018'],
+            [-22.82,-47.07,'Campinas, SP','UEC — 2018'],
+            [-22.71,-47.63,'Piracicaba, SP','ESA — 2018'],
+            [-23.50,-47.53,'Sorocaba, SP','SORO — 2019'],
+            [-23.96,-46.33,'Santos, SP','HUSC — 2017'],
+            [-25.43,-49.27,'Curitiba, PR','MBM — 2017'],
+            [-12.97,-38.50,'Salvador, BA','HRB 2017, ALCB 2019'],
+            [-14.79,-39.28,'Itabuna, BA','CEPEC — 2017'],
+            [-15.79,-47.88,'Brasília, DF','CEN, IBGE, UB — 2016 e 2026'],
+            [-2.44,-54.71,'Santarém, PA','HSTM — 2015'],
+            [-1.46,-48.49,'Belém, PA','IAN, MG, MFS — 2015'],
+            [-3.10,-60.02,'Manaus, AM','INPA — 2015'],
+            [-22.22,-54.81,'Dourados, MS','DDMS — curador desde 2020'],
+            [-20.76,-42.87,'Viçosa, MG','VIC — 2026']
+          ]},
+          { id: 'congressos', label: 'Congressos', points: [
+            [-5.79,-35.21,'Natal, RN','59º CNBot, 2008'],
+            [-22.12,-45.05,'São Lourenço, MG','Congresso de Ecologia, 2009'],
+            [-3.10,-60.02,'Manaus, AM','61º CNBot, 2010'],
+            [-20.28,-40.30,'Vitória, ES','Encontros regionais, 2010–2016'],
+            [-3.73,-38.52,'Fortaleza, CE','62º CNBot, 2011'],
+            [-19.94,-40.51,'Santa Teresa, ES','SIMBIOMA, 2012'],
+            [-19.92,-43.94,'Belo Horizonte, MG','64º CNBot, 2013'],
+            [-12.97,-38.50,'Salvador, BA','Latino-Americano + CNBot, 2014'],
+            [-23.96,-46.33,'Santos, SP','66º CNBot, 2015'],
+            [51.50,-0.13,'Londres, Reino Unido','Young Systematists Forum, 2016'],
+            [-22.91,-43.17,'Rio de Janeiro, RJ','68º CNBot 2017; Jornada Rio-SP 2023'],
+            [-9.67,-35.74,'Maceió, AL','70º CNBot, 2019'],
+            [-15.79,-47.88,'Brasília, DF','74º CNBot, 2024'],
+            [-20.44,-54.65,'Campo Grande, MS','76º CNBot, 2026'],
+            [-20.76,-42.87,'Viçosa, MG','Encontro Regional de Botânica, 2026']
+          ]}
+        ];
+
+        var frame = document.getElementById('mapaTrajetoria');
+        var detail = document.getElementById('mapaDetalhe');
+        var fallback = document.getElementById('mapaFallback');
+        var list = document.getElementById('mapaLista');
+        if (!frame || !detail) return;
+
+        function esc(s){
+          return String(s).replace(/[&<>"']/g, function(c){
+            return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+          });
+        }
+        function isOn(id){
+          var box = document.getElementById('toggle-' + id);
+          return !box || box.checked;
+        }
+        function visiblePlaces(){
+          var places = [];
+          LAYERS.forEach(function(layer){
+            if (!isOn(layer.id)) return;
+            layer.points.forEach(function(p){
+              places.push({
+                lat: p[0], lng: p[1], label: p[2],
+                category: layer.id, categoryLabel: layer.label, detail: p[3]
+              });
+            });
+          });
+          return places;
+        }
+        function showHint(){
+          detail.innerHTML = '<span class="swatch" aria-hidden="true"></span>' +
+            '<p>Toque em um ponto do mapa para ver o lugar, o ano e o motivo da visita.</p>';
+        }
+        function showPlace(place){
+          if (!place){ showHint(); return; }
+          detail.innerHTML = '<span class="swatch ' + place.category + '" aria-hidden="true"></span>' +
+            '<p><span class="cat">' + esc(place.categoryLabel) + '</span><br>' +
+            '<b>' + esc(place.label) + '</b> — ' + esc(place.detail) + '</p>';
+        }
+        function buildList(){
+          if (!list) return;
+          list.innerHTML = '';
+          LAYERS.forEach(function(layer){
+            if (!isOn(layer.id)) return;
+            var col = document.createElement('div');
+            var html = '<h3><span class="swatch ' + layer.id + '" aria-hidden="true"></span>' +
+              esc(layer.label) + '</h3><ul>';
+            layer.points.forEach(function(p){
+              html += '<li><b>' + esc(p[2]) + '</b> — ' + esc(p[3]) + '</li>';
+            });
+            col.innerHTML = html + '</ul>';
+            list.appendChild(col);
+          });
+        }
+        function showFallback(){
+          buildList();
+          frame.hidden = true;
+          if (fallback) fallback.hidden = false;
+          detail.innerHTML = '<span class="swatch" aria-hidden="true"></span>' +
+            '<p>O mapa interativo não carregou neste aparelho; abaixo estão todos os lugares, camada por camada.</p>';
+        }
+
+        var current = null;
+        var currentPlaces = [];
+        function mount(){
+          var places = visiblePlaces();
+          currentPlaces = places;
+          showHint();
+          if (current && current.destroy) current.destroy();
+          current = null;
+          frame.hidden = false;
+          if (fallback) fallback.hidden = true;
+          frame.innerHTML = '';
+          if (!window.MapHelpers || !window.HatchMaps){ showFallback(); return; }
+          var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          try {
+            current = window.MapHelpers.mountMap(frame, {
+              places: places,
+              center: places.length ? undefined : { lat: -12, lng: -45 },
+              zoom: places.length ? undefined : 3,
+              baseStyle: dark ? 'dark' : 'light',
+              marker: function(place, index, selected){
+                return '<span class="map-dot ' + place.category + (selected ? ' on' : '') +
+                  '" title="' + esc(place.label) + '"></span>';
+              },
+              onSelectPlace: function(index){
+                showPlace(index === null ? null : currentPlaces[index]);
+              }
+            }, showFallback);
+            if (!places.length){
+              detail.innerHTML = '<span class="swatch" aria-hidden="true"></span>' +
+                '<p>Nenhuma camada ligada. Ligue Campo, Herbários ou Congressos para ver os pontos.</p>';
+            }
+          } catch (e) {
+            showFallback();
+          }
+        }
+
+        LAYERS.forEach(function(layer){
+          var box = document.getElementById('toggle-' + layer.id);
+          if (box) box.addEventListener('change', mount);
+        });
+        mount();
       })();
     </script>
   </body>
