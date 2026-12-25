@@ -1251,9 +1251,10 @@
     <script>
       (function(){
         /* Each point: [lat, lng, label, detail, photo?]. The optional
-           photo is {src, alt, caption} (caption may carry simple
-           markup such as <i>); it shows in the detail panel below
-           the map when the point is selected. */
+           photo is {src, alt, caption, pos?} or an array of them
+           (caption may carry simple markup such as <i>); photos show
+           in the detail panel below the map when the point is
+           selected, side by side on wide screens, stacked on phones. */
         var LAYERS = [
           { id: 'campo', label: 'Campo', points: [
             [-18.59,-39.73,'Conceição da Barra / Itaúnas, ES','Restinga — graduação e mestrado, 2008–2012'],
@@ -1296,9 +1297,13 @@
           ]},
           { id: 'herbarios', label: 'Herbários', points: [
             [51.48,-0.29,'Londres, Reino Unido','K, BM, LINN — 2016; Kew, sanduíche 2016–2017',
-              { src: 'assets/mapa/kew-palm-house.webp',
-                alt: 'Vista panorâmica da Palm House, a grande estufa de vidro do Royal Botanic Gardens, Kew, com gramado, canteiro de flores vermelhas e lago ao fundo',
-                caption: 'Palm House, Royal Botanic Gardens, Kew — Londres, 2016.' }],
+              [{ src: 'assets/mapa/kew-herbario.webp',
+                 alt: 'Interior do Herbário de Kew visto de uma galeria: escada em espiral e colunas de ferro pintadas de vermelho entre três andares de armários brancos de exsicatas, com caixas verdes de espécimes no térreo',
+                 caption: 'Interior do Herbário do Royal Botanic Gardens, Kew — Londres, 2016.',
+                 pos: 'center 42%' },
+               { src: 'assets/mapa/kew-palm-house.webp',
+                 alt: 'Vista panorâmica da Palm House, a grande estufa de vidro do Royal Botanic Gardens, Kew, com gramado, canteiro de flores vermelhas e lago ao fundo',
+                 caption: 'Palm House, Royal Botanic Gardens, Kew — Londres, 2016.' }]],
             [51.75,-1.25,'Oxford, Reino Unido','OXF — 2017'],
             [48.84,2.36,'Paris, França','P — 2017'],
             [46.20,6.15,'Genebra, Suíça','G — 2017'],
@@ -1390,14 +1395,17 @@
           var html = '<span class="swatch ' + place.category + '" aria-hidden="true"></span>' +
             '<div class="map-detail-txt"><p><span class="cat">' + esc(place.categoryLabel) + '</span><br>' +
             '<b>' + esc(place.label) + '</b> — ' + esc(place.detail) + '</p></div>';
-          if (place.photo){
+          /* um ponto pode ter uma foto ou várias (ex.: Kew) */
+          var photos = !place.photo ? [] :
+            (Array.isArray(place.photo) ? place.photo : [place.photo]);
+          photos.forEach(function(photo){
             html += '<figure class="map-detail-photo">' +
-              '<a href="' + esc(place.photo.src) + '" target="_blank" rel="noopener">' +
-              '<img src="' + esc(place.photo.src) + '" alt="' + esc(place.photo.alt || '') + '" loading="lazy"' +
-              (place.photo.pos ? ' style="object-position:' + esc(place.photo.pos) + '"' : '') + ' /></a>' +
-              (place.photo.caption ? '<figcaption>' + place.photo.caption + '</figcaption>' : '') +
+              '<a href="' + esc(photo.src) + '" target="_blank" rel="noopener">' +
+              '<img src="' + esc(photo.src) + '" alt="' + esc(photo.alt || '') + '" loading="lazy"' +
+              (photo.pos ? ' style="object-position:' + esc(photo.pos) + '"' : '') + ' /></a>' +
+              (photo.caption ? '<figcaption>' + photo.caption + '</figcaption>' : '') +
               '</figure>';
-          }
+          });
           detail.innerHTML = html;
         }
         function buildList(){
@@ -1410,8 +1418,11 @@
               esc(layer.label) + '</h3><ul>';
             layer.points.forEach(function(p){
               html += '<li><b>' + esc(p[2]) + '</b> — ' + esc(p[3]);
-              if (p[4]) html += '<br><a href="' + esc(p[4].src) + '" target="_blank" rel="noopener">Ver foto</a>' +
-                (p[4].caption ? ' — ' + p[4].caption : '');
+              var photos = !p[4] ? [] : (Array.isArray(p[4]) ? p[4] : [p[4]]);
+              photos.forEach(function(photo){
+                html += '<br><a href="' + esc(photo.src) + '" target="_blank" rel="noopener">Ver foto</a>' +
+                  (photo.caption ? ' — ' + photo.caption : '');
+              });
               html += '</li>';
             });
             col.innerHTML = html + '</ul>';
