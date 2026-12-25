@@ -1266,16 +1266,27 @@
                 caption: '<i>Eugenia pisonis</i> O.Berg. Foto: Thais Vasconcelos — Amazonas (BR).' }],
             [-2.85,-54.95,'FLONA do Tapajós, PA','Expedição 2015'],
             [-1.76,-56.10,'Oriximiná / Saracá-Taquera, PA','RB Rio Trombetas, 2015'],
-            [-3.10,-60.02,'Manaus, AM','Campos em 2015 e 2016'],
+            [-3.10,-60.02,'Manaus, AM','Campos em 2015 e 2016',
+              { src: 'assets/mapa/manaus-floresta.webp',
+                alt: 'Floresta amazônica em Manaus: árvore de tronco fino e folhas grandes sob o dossel fechado',
+                caption: 'Floresta amazônica — Manaus (AM), campo 2016.',
+                pos: 'center 32%' }],
             [4.92,-52.31,'Caiena, Guiana Francesa','Campo, 2015'],
-            [6.24,-75.58,'Medellín, Colômbia','Viagem de campo, 2016'],
+            [6.24,-75.58,'Medellín, Colômbia','Viagem de campo, 2016',
+              { src: 'assets/mapa/medellin-herbario.webp',
+                alt: 'Prédio envidraçado do herbário do Jardín Botánico de Medellín, com a palavra HERBARIO na fachada e passarela amarela de acesso',
+                caption: 'Herbário do Jardín Botánico de Medellín, Colômbia — 2016.' }],
             [6.22,-77.40,'Bahía Solano, Chocó, Colômbia','Costa do Pacífico — viagem de campo, 2016'],
             [-21.20,-41.89,'Itaperuna, RJ','Coletas 2015'],
             [-22.95,-43.21,'Rio de Janeiro, RJ','PN da Tijuca, 2015'],
             [-22.73,-44.62,'PARNA Serra da Bocaina, RJ/SP','Pesquisa 2018'],
             [-17.34,-39.22,'Prado / Cumuruxatiba, BA','Coleta 2016'],
             [-22.22,-54.81,'Dourados, MS','Parque do Paragem e região, desde 2020'],
-            [-21.12,-56.48,'Bonito / Jardim, MS','Rio da Prata e Lagoa Misteriosa, 2021–2025'],
+            [-21.12,-56.48,'Bonito / Jardim, MS','Rio da Prata e Lagoa Misteriosa, 2021–2025',
+              { src: 'assets/mapa/jardim-fervedouro.webp',
+                alt: 'Pôr do sol sobre as águas calmas do Fervedouro Rio Olho D’Água, entre árvores da mata ciliar',
+                caption: 'Fervedouro Rio Olho D’Água — Jardim (MS), 2023.',
+                pos: 'center 42%' }],
             [-19.01,-57.65,'Pantanal, MS','PROTAX Flora e Funga do Pantanal, desde 2025']
           ]},
           { id: 'herbarios', label: 'Herbários', points: [
@@ -1285,7 +1296,10 @@
             [46.20,6.15,'Genebra, Suíça','G — 2017'],
             [48.20,16.36,'Viena, Áustria','W — 2017'],
             [59.97,30.32,'São Petersburgo, Rússia','LE — 2017'],
-            [4.64,-74.08,'Bogotá, Colômbia','COL (Herbário Nacional), COAH, JBB — 2016'],
+            [4.64,-74.08,'Bogotá, Colômbia','COL (Herbário Nacional), COAH, JBB — 2016',
+              { src: 'assets/mapa/bogota-unal.webp',
+                alt: 'Foto panorâmica do campus da Universidad Nacional de Colombia, em Bogotá: gramados, árvores, estudantes e prédios brancos ao fundo',
+                caption: 'Campus da Universidad Nacional de Colombia, onde fica o Herbario Nacional Colombiano (COL) — Bogotá, 2016.' }],
             [5.69,-76.66,'Quibdó, Colômbia','CHOCO — 2016'],
             [4.92,-52.31,'Caiena, Guiana Francesa','CAY — 2015'],
             [-18.72,-39.86,'São Mateus, ES','SAMES — 2013–2014'],
@@ -1305,7 +1319,11 @@
             [-2.44,-54.71,'Santarém, PA','HSTM — 2015'],
             [-1.46,-48.49,'Belém, PA','IAN, MG, MFS — 2015'],
             [-3.10,-60.02,'Manaus, AM','INPA — 2015'],
-            [-22.22,-54.81,'Dourados, MS','DDMS — curador desde 2020'],
+            [-22.22,-54.81,'Dourados, MS','DDMS — curador desde 2020',
+              { src: 'assets/mapa/dourados-ddms.webp',
+                alt: 'Augusto Giaretta sorrindo diante das prateleiras de exsicatas do Herbário DDMS, na UFGD',
+                caption: 'Herbário DDMS, UFGD — Dourados (MS), 2024.',
+                pos: 'center 26%' }],
             [-20.76,-42.87,'Viçosa, MG','VIC — 2026']
           ]},
           { id: 'congressos', label: 'Congressos', points: [
@@ -1367,7 +1385,8 @@
           if (place.photo){
             html += '<figure class="map-detail-photo">' +
               '<a href="' + esc(place.photo.src) + '" target="_blank" rel="noopener">' +
-              '<img src="' + esc(place.photo.src) + '" alt="' + esc(place.photo.alt || '') + '" loading="lazy" /></a>' +
+              '<img src="' + esc(place.photo.src) + '" alt="' + esc(place.photo.alt || '') + '" loading="lazy"' +
+              (place.photo.pos ? ' style="object-position:' + esc(place.photo.pos) + '"' : '') + ' /></a>' +
               (place.photo.caption ? '<figcaption>' + place.photo.caption + '</figcaption>' : '') +
               '</figure>';
           }
