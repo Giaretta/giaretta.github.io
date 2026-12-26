@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Site acadêmico de Augusto Giaretta — sistemática, taxonomia e evolução de Eugenia e Myrtaceae. Publicações, projetos, interesses de pesquisa e trabalho de campo." />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/webp" href="assets/logo-giaretta.webp" />
+    <link rel="apple-touch-icon" href="assets/logo-giaretta.webp" />
     <title>Augusto Giaretta — Eugenia &amp; Myrtaceae</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -79,10 +80,11 @@
       .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);min-height:44px;padding:4px 0;flex:none}
       .brand b,.brand span span{white-space:nowrap}
       .brand-mark{
-        width:38px;height:38px;flex:none;border-radius:50%;
-        background:var(--green);color:#fff;display:grid;place-items:center;
+        width:46px;height:46px;flex:none;border-radius:50%;overflow:hidden;
+        background:#f6f1e5;border:1px solid var(--line);
       }
-      @media (prefers-color-scheme: dark){ .brand-mark{background:var(--green-soft);color:var(--green)} }
+      /* a arte tem margem larga; amplia para a flor e a árvore circular preencherem o círculo */
+      .brand-mark img{width:100%;height:100%;object-fit:cover;transform:scale(1.66)}
       .brand b{font-family:"Lora",serif;font-weight:600;font-size:1.06rem;line-height:1.15;display:block}
       .brand span{font-size:.78rem;color:var(--ink-3);letter-spacing:.02em;display:block}
       nav.links{display:flex;gap:2px;align-items:center;margin-left:auto}
@@ -115,7 +117,7 @@
       @media (max-width:640px){
         .nav-in{gap:8px}
         .brand{gap:9px;min-width:0}
-        .brand-mark{width:32px;height:32px}
+        .brand-mark{width:38px;height:38px}
         .brand b{font-size:.95rem;white-space:nowrap}
         .brand span span{display:none}
         .lang-switch{margin-left:auto}
@@ -124,7 +126,7 @@
       }
       @media (max-width:400px){
         .brand{gap:7px}
-        .brand-mark{width:28px;height:28px}
+        .brand-mark{width:34px;height:34px}
         .brand b{font-size:.88rem}
         .lang-switch button{min-width:32px;padding:6px 5px}
         .nav-toggle{min-width:40px;min-height:40px}
@@ -635,7 +637,7 @@
       <div class="wrap nav-in">
         <a class="brand" href="#topo" aria-label="Augusto Giaretta — início">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 9 9 6 4 6c0 5 3 7 8 7Z"/><path d="M12 11c0-4 3-6 8-6 0 5-3 6-8 6Z"/></svg>
+            <img src="assets/logo-giaretta.webp" width="512" height="512" alt="" />
           </span>
           <span>
             <b>Augusto Giaretta</b>
