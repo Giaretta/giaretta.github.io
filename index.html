@@ -76,7 +76,8 @@
         border-bottom:1px solid var(--line);
       }
       .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
-      .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);min-height:44px;padding:4px 0}
+      .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);min-height:44px;padding:4px 0;flex:none}
+      .brand b,.brand span span{white-space:nowrap}
       .brand-mark{
         width:38px;height:38px;flex:none;border-radius:50%;
         background:var(--green);color:#fff;display:grid;place-items:center;
@@ -84,7 +85,7 @@
       @media (prefers-color-scheme: dark){ .brand-mark{background:var(--green-soft);color:var(--green)} }
       .brand b{font-family:"Lora",serif;font-weight:600;font-size:1.06rem;line-height:1.15;display:block}
       .brand span{font-size:.78rem;color:var(--ink-3);letter-spacing:.02em;display:block}
-      nav.links{display:flex;gap:2px;align-items:center}
+      nav.links{display:flex;gap:2px;align-items:center;margin-left:auto}
       nav.links a{
         color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.95rem;
         padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;
@@ -92,12 +93,43 @@
       nav.links a:hover,nav.links a.active{color:var(--green);background:var(--green-soft)}
       .nav-toggle{
         display:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
-        border-radius:9px;min-width:44px;min-height:44px;cursor:pointer;align-items:center;justify-content:center;
+        border-radius:9px;min-width:44px;min-height:44px;cursor:pointer;align-items:center;justify-content:center;flex:none;
       }
+      /* seletor de idioma PT | EN | ES */
+      .lang-switch{
+        display:inline-flex;align-items:center;gap:2px;flex:none;
+        border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px;
+      }
+      .lang-switch button{
+        border:0;background:transparent;color:var(--ink-2);cursor:pointer;
+        font:600 .82rem "IBM Plex Mono",monospace;letter-spacing:.04em;
+        padding:7px 10px;min-height:36px;min-width:42px;border-radius:999px;
+      }
+      .lang-switch button:hover{color:var(--green);background:var(--green-soft)}
+      .lang-switch button[aria-pressed="true"]{background:var(--green);color:#fff}
+      @media (prefers-color-scheme: dark){ .lang-switch button[aria-pressed="true"]{color:#0f1712} }
+      .lang-switch button:focus-visible{outline:3px solid var(--green-2);outline-offset:2px}
       @media (max-width:1180px){
         nav.links a{padding:10px 8px;font-size:.92rem}
       }
-      @media (max-width:1020px){
+      @media (max-width:640px){
+        .nav-in{gap:8px}
+        .brand{gap:9px;min-width:0}
+        .brand-mark{width:32px;height:32px}
+        .brand b{font-size:.95rem;white-space:nowrap}
+        .brand span span{display:none}
+        .lang-switch{margin-left:auto}
+        .lang-switch button{min-width:34px;min-height:38px;padding:6px 7px;font-size:.8rem}
+        .nav-toggle{min-width:42px;min-height:42px}
+      }
+      @media (max-width:400px){
+        .brand{gap:7px}
+        .brand-mark{width:28px;height:28px}
+        .brand b{font-size:.88rem}
+        .lang-switch button{min-width:32px;padding:6px 5px}
+        .nav-toggle{min-width:40px;min-height:40px}
+      }
+      @media (max-width:1100px){
         .nav-toggle{display:inline-flex}
         nav.links{
           display:none;position:absolute;left:0;right:0;top:100%;
@@ -610,9 +642,6 @@
             <span>Eugenia · Myrtaceae</span>
           </span>
         </a>
-        <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
         <nav class="links" id="navLinks" aria-label="Seções do site">
           <a href="#sobre">Sobre</a>
           <a href="#formacao">Formação</a>
@@ -624,6 +653,14 @@
           <a href="#campo">Campo</a>
           <a href="#contato">Contato</a>
         </nav>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" lang="pt" title="Português" aria-pressed="true">PT</button>
+          <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+          <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </header>
 
@@ -1218,6 +1255,8 @@
         toggle.addEventListener('click', function(){
           var open = links.classList.toggle('open');
           toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (window.SiteI18n) toggle.setAttribute('aria-label',
+            window.SiteI18n.t(open ? 'Fechar menu' : 'Abrir menu'));
         });
         links.addEventListener('click', function(e){
           if (e.target.tagName === 'A') links.classList.remove('open');
@@ -1244,6 +1283,1211 @@
             if (el) obs.observe(el);
           });
         }
+      })();
+    </script>
+<script>
+      /* Idiomas PT | EN | ES — dicionário chaveado pelo texto em
+         português; a escolha fica guardada no aparelho (localStorage)
+         e o padrão é português. Títulos de artigos e de projetos de
+         orientandos, nomes próprios, siglas de herbários e nomes
+         científicos permanecem no original. */
+      (function(){
+        var DICT = {
+  "Sobre": [
+    "About",
+    "Sobre"
+  ],
+  "Formação": [
+    "Education",
+    "Formación"
+  ],
+  "Interesses": [
+    "Interests",
+    "Intereses"
+  ],
+  "Pesquisa": [
+    "Research",
+    "Investigación"
+  ],
+  "Orientações": [
+    "Supervision",
+    "Direcciones"
+  ],
+  "Extensão": [
+    "Outreach",
+    "Extensión"
+  ],
+  "Publicações": [
+    "Publications",
+    "Publicaciones"
+  ],
+  "Campo": [
+    "Field",
+    "Campo"
+  ],
+  "Contato": [
+    "Contact",
+    "Contacto"
+  ],
+  "Idioma": [
+    "Language",
+    "Idioma"
+  ],
+  "Abrir menu": [
+    "Open menu",
+    "Abrir menú"
+  ],
+  "Fechar menu": [
+    "Close menu",
+    "Cerrar menú"
+  ],
+  "Seções do site": [
+    "Site sections",
+    "Secciones del sitio"
+  ],
+  "Augusto Giaretta — início": [
+    "Augusto Giaretta — home",
+    "Augusto Giaretta — inicio"
+  ],
+  "Rodapé": [
+    "Footer",
+    "Pie de página"
+  ],
+  "Destaques": [
+    "Highlights",
+    "Destacados"
+  ],
+  "Áreas de atuação": [
+    "Areas of work",
+    "Áreas de actuación"
+  ],
+  "Sistemática vegetal · Taxonomia · Filogenômica": [
+    "Plant systematics · Taxonomy · Phylogenomics",
+    "Sistemática vegetal · Taxonomía · Filogenómica"
+  ],
+  "Nomes de citação: A.G. Oliveira · A. Giaretta": [
+    "Citation names: A.G. Oliveira · A. Giaretta",
+    "Nombres de citación: A.G. Oliveira · A. Giaretta"
+  ],
+  "Professor da FCBA/UFGD · Curador do Herbário DDMS": [
+    "Professor at FCBA/UFGD · Curator of the DDMS Herbarium",
+    "Profesor de la FCBA/UFGD · Curador del Herbario DDMS"
+  ],
+  "Trabalho com a classificação e a história evolutiva da tribo Myrteae (Myrtaceae), com foco em": [
+    "I work on the classification and evolutionary history of tribe Myrteae (Myrtaceae), focusing on",
+    "Trabajo con la clasificación y la historia evolutiva de la tribu Myrteae (Myrtaceae), con énfasis en"
+  ],
+  ", um dos gêneros de plantas mais diversos dos Neotrópicos. Combino taxonomia clássica, trabalho de campo e herbário e dados genômicos para entender por que existem tantas espécies na região Neotropical e qual o papel da hibridização e da duplicação do genoma nessa diversidade.": [
+    ", one of the most diverse plant genera in the Neotropics. I combine classical taxonomy, field and herbarium work, and genomic data to understand why there are so many species in the Neotropical region and what role hybridisation and genome duplication play in that diversity.",
+    ", uno de los géneros de plantas más diversos de los Neotrópicos. Combino taxonomía clásica, trabajo de campo y de herbario y datos genómicos para entender por qué existen tantas especies en la región neotropical y cuál es el papel de la hibridación y de la duplicación del genoma en esa diversidad."
+  ],
+  "Sou docente da Universidade Federal da Grande Dourados (UFGD) e, além da pesquisa, atuo combatendo a impercepção botânica por meio de ações de extensão cujo o objetivo é aproximar a comunidade externa ao conhecimento formal de botânica gerado na Universidade, bem como trocar saberes e valorizar os conhecimentos populares.": [
+    "I am a faculty member at the Universidade Federal da Grande Dourados (UFGD) and, beyond research, I work to counter plant awareness disparity through outreach activities that bring the wider community closer to the formal botanical knowledge produced at the University, while exchanging knowledge and valuing popular wisdom.",
+    "Soy docente de la Universidade Federal da Grande Dourados (UFGD) y, además de la investigación, actúo combatiendo la impercepción botánica mediante acciones de extensión cuyo objetivo es acercar a la comunidad externa al conocimiento formal de botánica generado en la Universidad, así como intercambiar saberes y valorar los conocimientos populares."
+  ],
+  "O sonho que me move é criar oportunidades, inspirar percepções e mudar realidades por meio do conhecimento botânico.": [
+    "The dream that drives me is to create opportunities, inspire new ways of seeing, and change realities through botanical knowledge.",
+    "El sueño que me mueve es crear oportunidades, inspirar percepciones y cambiar realidades por medio del conocimiento botánico."
+  ],
+  "Projeto em destaque": [
+    "Featured project",
+    "Proyecto destacado"
+  ],
+  ", grupo irmão de Myrtaceae Neotropical, e espécies de": [
+    ", sister group to Neotropical Myrtaceae, and species of",
+    ", grupo hermano de las Myrtaceae neotropicales, y especies de"
+  ],
+  ". (a, b) flores axilares em": [
+    ". (a, b) axillary flowers in",
+    ". (a, b) flores axilares en"
+  ],
+  ", com reiteração floral indicada pelas pontas de seta; (c) inflorescência auxotélica com catafilos em": [
+    ", with floral reiteration indicated by arrowheads; (c) auxotelic inflorescence with cataphylls in",
+    ", con reiteración floral indicada por las puntas de flecha; (c) inflorescencia auxotélica con catafilos en"
+  ],
+  "; (d) inflorescência auxotélica em": [
+    "; (d) auxotelic inflorescence in",
+    "; (d) inflorescencia auxotélica en"
+  ],
+  "; (e) inflorescências fasciculiformes, eixos indicados pelas pontas de seta, em": [
+    "; (e) fasciculiform inflorescences, axes indicated by arrowheads, in",
+    "; (e) inflorescencias fasciculiformes, ejes indicados por las puntas de flecha, en"
+  ],
+  "; (f) inflorescência glomeruliforme em": [
+    "; (f) glomeruliform inflorescence in",
+    "; (f) inflorescencia glomeruliforme en"
+  ],
+  "; (g) inflorescência tirsoide com arranjo dicasial indicado por ponta de seta em": [
+    "; (g) thyrsoid inflorescence with dichasial arrangement indicated by an arrowhead in",
+    "; (g) inflorescencia tirsoide con arreglo dicasial indicado por una punta de flecha en"
+  ],
+  "; (h) inflorescência racemiforme em": [
+    "; (h) racemiform inflorescence in",
+    "; (h) inflorescencia racemiforme en"
+  ],
+  "36 artigos": [
+    "36 papers",
+    "36 artículos"
+  ],
+  "publicados em periódicos, 2013–2026 (Currículo Lattes)": [
+    "published in journals, 2013–2026 (Lattes CV)",
+    "publicados en revistas, 2013–2026 (Currículum Lattes)"
+  ],
+  "2.281 citações": [
+    "2,281 citations",
+    "2.281 citas"
+  ],
+  "58 trabalhos no Google Scholar": [
+    "58 works on Google Scholar",
+    "58 trabajos en Google Scholar"
+  ],
+  "UFGD desde 2020": [
+    "UFGD since 2020",
+    "UFGD desde 2020"
+  ],
+  "professor efetivo da FCBA e curador do Herbário DDMS": [
+    "tenured professor at FCBA and curator of the DDMS Herbarium",
+    "profesor titular de la FCBA y curador del Herbario DDMS"
+  ],
+  "enriquecimento de alvos para filogenômica em larga escala": [
+    "target enrichment for large-scale phylogenomics",
+    "enriquecimiento de dianas para filogenómica a gran escala"
+  ],
+  "Prancha fotográfica com oito painéis (A–H) de inflorescências de Myrtus communis e de espécies de Eugenia, mostrando flores axilares e inflorescências auxotélicas, fasciculiformes, glomeruliformes, tirsoides e racemiformes": [
+    "Photographic plate with eight panels (A–H) of inflorescences of Myrtus communis and Eugenia species, showing axillary flowers and auxotelic, fasciculiform, glomeruliform, thyrsoid and racemiform inflorescences",
+    "Lámina fotográfica con ocho paneles (A–H) de inflorescencias de Myrtus communis y de especies de Eugenia, que muestra flores axilares e inflorescencias auxotélicas, fasciculiformes, glomeruliformes, tirsoides y racemiformes"
+  ],
+  "Pai da Lena e esposo da Mariana.": [
+    "Lena's father and Mariana's husband.",
+    "Padre de Lena y esposo de Mariana."
+  ],
+  "Lena, criança de blusa rosa, ao lado da mãe, Mariana, as duas sorrindo para a câmera sob céu nublado": [
+    "Lena, a child in a pink top, beside her mother, Mariana, both smiling at the camera under a cloudy sky",
+    "Lena, niña con blusa rosa, junto a su madre, Mariana, ambas sonriendo a la cámara bajo un cielo nublado"
+  ],
+  "Sou botânico e taxonomista, especialista na sistemática, classificação e evolução de": [
+    "I am a botanist and taxonomist, specialising in the systematics, classification and evolution of",
+    "Soy botánico y taxónomo, especialista en la sistemática, la clasificación y la evolución de"
+  ],
+  "(Myrtaceae). Sou professor efetivo da Faculdade de Ciências Biológicas e Ambientais (FCBA) da Universidade Federal da Grande Dourados (UFGD) desde março de 2020 e curador do Herbário DDMS desde novembro de 2020. Em 2025–2026, realizei pós-doutorado na Universidade Federal de Viçosa (UFV), concluído em 2026.": [
+    "(Myrtaceae). I have been a tenured professor at the Faculdade de Ciências Biológicas e Ambientais (FCBA) of the Universidade Federal da Grande Dourados (UFGD) since March 2020 and curator of the DDMS Herbarium since November 2020. In 2025–2026, I held a postdoctoral position at the Universidade Federal de Viçosa (UFV), completed in 2026.",
+    "(Myrtaceae). Soy profesor titular de la Faculdade de Ciências Biológicas e Ambientais (FCBA) de la Universidade Federal da Grande Dourados (UFGD) desde marzo de 2020 y curador del Herbario DDMS desde noviembre de 2020. En 2025–2026 realicé un posdoctorado en la Universidade Federal de Viçosa (UFV), concluido en 2026."
+  ],
+  "Minha pesquisa parte do trabalho clássico de taxonomia — coleta em campo, estudo de exsicatas em herbários e análise morfológica — e chega à filogenômica, usando sequenciamento de nova geração para reconstruir as relações de parentesco dentro do gênero.": [
+    "My research starts from classical taxonomic work — field collecting, studying herbarium specimens and morphological analysis — and reaches phylogenomics, using next-generation sequencing to reconstruct relationships within the genus.",
+    "Mi investigación parte del trabajo clásico de taxonomía — colecta en campo, estudio de pliegos en herbarios y análisis morfológico — y llega a la filogenómica, usando secuenciación de nueva generación para reconstruir las relaciones de parentesco dentro del género."
+  ],
+  "Nos últimos anos, meu foco tem sido testar mecanismos pouco explorados na diversificação de": [
+    "In recent years, my focus has been on testing little-explored mechanisms in the diversification of",
+    "En los últimos años, mi foco ha sido poner a prueba mecanismos poco explorados en la diversificación de"
+  ],
+  ": a evolução reticulada (hibridização e introgressão) e a poliploidização (duplicação completa do genoma). Para isso, trabalho com o conjunto de sondas Angiosperms353, pipelines como o HybPiper e métodos de árvores de espécies e redes filogenéticas, além de citometria de fluxo para estimar ploidia.": [
+    ": reticulate evolution (hybridisation and introgression) and polyploidisation (whole-genome duplication). To do this, I work with the Angiosperms353 probe set, pipelines such as HybPiper, and species-tree and phylogenetic-network methods, as well as flow cytometry to estimate ploidy.",
+    ": la evolución reticulada (hibridación e introgresión) y la poliploidización (duplicación completa del genoma). Para ello trabajo con el conjunto de sondas Angiosperms353, pipelines como HybPiper y métodos de árboles de especies y redes filogenéticas, además de citometría de flujo para estimar la ploidía."
+  ],
+  "Taxonomia de": [
+    "Taxonomy of",
+    "Taxonomía de"
+  ],
+  "Sistemática de Myrtaceae": [
+    "Myrtaceae systematics",
+    "Sistemática de Myrtaceae"
+  ],
+  "Filogenômica": [
+    "Phylogenomics",
+    "Filogenómica"
+  ],
+  "Trabalho de campo e herbário": [
+    "Field and herbarium work",
+    "Trabajo de campo y de herbario"
+  ],
+  "Do campo ao herbário: coletar, identificar e cuidar das coleções que sustentam o estudo das Myrtaceae neotropicais.": [
+    "From field to herbarium: collecting, identifying and caring for the collections that underpin the study of Neotropical Myrtaceae.",
+    "Del campo al herbario: colectar, identificar y cuidar las colecciones que sustentan el estudio de las Myrtaceae neotropicales."
+  ],
+  "Composição de três fotos de Augusto Giaretta: à esquerda, retrato no herbário, diante das prateleiras de exsicatas; à direita, no campo segurando um cacho de frutos de palmeira e, abaixo, em uma trilha na mata": [
+    "Composite of three photos of Augusto Giaretta: on the left, a portrait in the herbarium, in front of the specimen shelves; on the right, in the field holding a cluster of palm fruits and, below, on a forest trail",
+    "Composición de tres fotos de Augusto Giaretta: a la izquierda, retrato en el herbario, frente a los estantes de pliegos; a la derecha, en el campo sosteniendo un racimo de frutos de palmera y, abajo, en un sendero en el bosque"
+  ],
+  "Formação & trajetória": [
+    "Education & trajectory",
+    "Formación y trayectoria"
+  ],
+  "Graduação em Ciências Biológicas — UFES/CEUNES": [
+    "BSc in Biological Sciences — UFES/CEUNES",
+    "Grado en Ciencias Biológicas — UFES/CEUNES"
+  ],
+  "Universidade Federal do Espírito Santo, campus São Mateus. Base em botânica, florística e ecologia de restingas, tema dos primeiros trabalhos publicados.": [
+    "Universidade Federal do Espírito Santo, São Mateus campus. Grounding in botany, floristics and restinga ecology, the subject of my first published works.",
+    "Universidade Federal do Espírito Santo, campus São Mateus. Base en botánica, florística y ecología de restingas, tema de los primeros trabajos publicados."
+  ],
+  "Mestrado em Botânica — Jardim Botânico do Rio de Janeiro": [
+    "MSc in Botany — Rio de Janeiro Botanical Garden",
+    "Maestría en Botánica — Jardín Botánico de Río de Janeiro"
+  ],
+  "Escola Nacional de Botânica Tropical, Instituto de Pesquisas Jardim Botânico do Rio de Janeiro. Tratamento taxonômico de Myrtaceae das restingas do norte do Espírito Santo.": [
+    "Escola Nacional de Botânica Tropical, Instituto de Pesquisas Jardim Botânico do Rio de Janeiro. Taxonomic treatment of Myrtaceae from the restingas of northern Espírito Santo.",
+    "Escola Nacional de Botânica Tropical, Instituto de Pesquisas Jardim Botânico do Rio de Janeiro. Tratamiento taxonómico de Myrtaceae de las restingas del norte de Espírito Santo."
+  ],
+  "Doutorado em Botânica — USP, com sanduíche em Kew": [
+    "PhD in Botany — USP, with a sandwich stay at Kew",
+    "Doctorado en Botánica — USP, con estancia sándwich en Kew"
+  ],
+  "Universidade de São Paulo, com estágio sanduíche (12 meses) no Royal Botanic Gardens, Kew (Reino Unido). Título da tese - Sistemática de": [
+    "Universidade de São Paulo, with a 12-month sandwich stay at the Royal Botanic Gardens, Kew (United Kingdom). Thesis title — Systematics of",
+    "Universidade de São Paulo, con estancia sándwich (12 meses) en el Royal Botanic Gardens, Kew (Reino Unido). Título de la tesis — Sistemática de"
+  ],
+  "(Myrtaceae: Myrteae): evolução da flor e da inflorescência e implicações taxonômicas.": [
+    "(Myrtaceae: Myrteae): flower and inflorescence evolution and taxonomic implications.",
+    "(Myrtaceae: Myrteae): evolución de la flor y de la inflorescencia e implicaciones taxonómicas."
+  ],
+  "Pós-doutorado — USP": [
+    "Postdoctorate — USP",
+    "Posdoctorado — USP"
+  ],
+  "Instituto de Biociências, Universidade de São Paulo. Foco em filogenômica e diversificação neotropical de": [
+    "Instituto de Biociências, Universidade de São Paulo. Focus on phylogenomics and Neotropical diversification of",
+    "Instituto de Biociências, Universidade de São Paulo. Foco en filogenómica y diversificación neotropical de"
+  ],
+  "com Angiosperms353.": [
+    "with Angiosperms353.",
+    "con Angiosperms353."
+  ],
+  "Professor e curador — UFGD": [
+    "Professor and curator — UFGD",
+    "Profesor y curador — UFGD"
+  ],
+  "Professor efetivo da FCBA/UFGD desde 03/2020 e curador do Herbário DDMS desde 11/2020.": [
+    "Tenured professor at FCBA/UFGD since 03/2020 and curator of the DDMS Herbarium since 11/2020.",
+    "Profesor titular de la FCBA/UFGD desde 03/2020 y curador del Herbario DDMS desde 11/2020."
+  ],
+  "Pós-doutorado — UFV": [
+    "Postdoctorate — UFV",
+    "Posdoctorado — UFV"
+  ],
+  "Universidade Federal de Viçosa. Foco na evolução e desenvolvimento da inflorescência de": [
+    "Universidade Federal de Viçosa. Focus on the evolution and development of the inflorescence of",
+    "Universidade Federal de Viçosa. Foco en la evolución y el desarrollo de la inflorescencia de"
+  ],
+  "com implicações para a sistemática e classificação.": [
+    "with implications for systematics and classification.",
+    "con implicaciones para la sistemática y la clasificación."
+  ],
+  "Interesses de pesquisa": [
+    "Research interests",
+    "Intereses de investigación"
+  ],
+  "Cinco frentes que se conectam: da descrição de espécies à genômica evolutiva.": [
+    "Five connected fronts: from species description to evolutionary genomics.",
+    "Cinco frentes que se conectan: de la descripción de especies a la genómica evolutiva."
+  ],
+  "Taxonomia e classificação de Myrtaceae Neotropical com foco em": [
+    "Taxonomy and classification of Neotropical Myrtaceae, focusing on",
+    "Taxonomía y clasificación de Myrtaceae neotropicales, con énfasis en"
+  ],
+  "Delimitação e descrição de espécies, chaves de identificação e a classificação infragenérica de um gênero com mais de mil espécies descritas.": [
+    "Species delimitation and description, identification keys, and the infrageneric classification of a genus with more than a thousand described species.",
+    "Delimitación y descripción de especies, claves de identificación y la clasificación infragenérica de un género con más de mil especies descritas."
+  ],
+  "Evolução reticulada, poliploidização e duplicação genômica (WGD)": [
+    "Reticulate evolution, polyploidisation and whole-genome duplication (WGD)",
+    "Evolución reticulada, poliploidización y duplicación genómica (WGD)"
+  ],
+  "Hibridização e introgressão como processos geradores de diversidade. Duplicações genômicas e suas consequências para a diversificação por meio de inferências com dados genômicos e de citometria de fluxo.": [
+    "Hybridisation and introgression as diversity-generating processes. Genome duplications and their consequences for diversification, inferred from genomic and flow-cytometry data.",
+    "Hibridación e introgresión como procesos generadores de diversidad. Duplicaciones genómicas y sus consecuencias para la diversificación, inferidas con datos genómicos y de citometría de flujo."
+  ],
+  "Filogenômica com Angiosperms353": [
+    "Phylogenomics with Angiosperms353",
+    "Filogenómica con Angiosperms353"
+  ],
+  "Enriquecimento de alvos nucleares para centenas de terminais, com pipelines como HybPiper e inferência de árvores de espécies no ASTRAL.": [
+    "Nuclear target enrichment for hundreds of terminals, with pipelines such as HybPiper and species-tree inference in ASTRAL.",
+    "Enriquecimiento de dianas nucleares para cientos de terminales, con pipelines como HybPiper e inferencia de árboles de especies en ASTRAL."
+  ],
+  "Diversificação neotropical": [
+    "Neotropical diversification",
+    "Diversificación neotropical"
+  ],
+  "Inferências de taxas de especiação e extinção com base em filogenias moleculares": [
+    "Inference of speciation and extinction rates from molecular phylogenies",
+    "Inferencia de tasas de especiación y extinción a partir de filogenias moleculares"
+  ],
+  "Campo, herbário e morfologia": [
+    "Field, herbarium and morphology",
+    "Campo, herbario y morfología"
+  ],
+  "A base empírica de tudo: coleta, documentação e estudo comparado de material de herbário, sem o qual nenhuma filogenia se sustenta.": [
+    "The empirical basis of everything: collecting, documentation and comparative study of herbarium material, without which no phylogeny stands.",
+    "La base empírica de todo: colecta, documentación y estudio comparado de material de herbario, sin lo cual ninguna filogenia se sostiene."
+  ],
+  "— a–b: flores; c: fruto; d: antera polisporangiada em microscopia eletrônica de varredura (MEV). Fotos a–c: Bruno Amorim. MEV: Augusto Giaretta.": [
+    "— a–b: flowers; c: fruit; d: polysporangiate anther under scanning electron microscopy (SEM). Photos a–c: Bruno Amorim. SEM: Augusto Giaretta.",
+    "— a–b: flores; c: fruto; d: antera polisporangiada en microscopía electrónica de barrido (MEB). Fotos a–c: Bruno Amorim. MEB: Augusto Giaretta."
+  ],
+  "Abrir prancha maior: Eugenia petaloidea, flores, fruto e antera polisporangiada em microscopia eletrônica de varredura": [
+    "Open larger plate: Eugenia petaloidea, flowers, fruit and polysporangiate anther under scanning electron microscopy",
+    "Abrir lámina mayor: Eugenia petaloidea, flores, fruto y antera polisporangiada en microscopía electrónica de barrido"
+  ],
+  "Prancha fotográfica de Eugenia petaloidea em quatro painéis: a, flor; b, flor aberta; c, fruto; d, antera polisporangiada em microscopia eletrônica de varredura, com escala de 500 µm": [
+    "Photographic plate of Eugenia petaloidea in four panels: a, flower; b, open flower; c, fruit; d, polysporangiate anther under scanning electron microscopy, with a 500 µm scale",
+    "Lámina fotográfica de Eugenia petaloidea en cuatro paneles: a, flor; b, flor abierta; c, fruto; d, antera polisporangiada en microscopía electrónica de barrido, con escala de 500 µm"
+  ],
+  "Pesquisa em andamento e em avaliação.": [
+    "Ongoing research and research under review.",
+    "Investigación en curso y en evaluación."
+  ],
+  "Projeto em avaliação · CNPq Universal": [
+    "Project under review · CNPq Universal",
+    "Proyecto en evaluación · CNPq Universal"
+  ],
+  "Por que existem tantas espécies de plantas nos Neotrópicos? Evolução reticulada e poliploidização em": [
+    "Why are there so many plant species in the Neotropics? Reticulate evolution and polyploidisation in",
+    "¿Por qué existen tantas especies de plantas en los Neotrópicos? Evolución reticulada y poliploidización en"
+  ],
+  "(Myrtaceae) como propulsores da hiperdiversidade neotropical": [
+    "(Myrtaceae) as drivers of Neotropical hyperdiversity",
+    "(Myrtaceae) como propulsores de la hiperdiversidad neotropical"
+  ],
+  "Coordeno esta proposta, submetida ao edital Universal do CNPq e atualmente em avaliação. A pergunta central é direta:": [
+    "I coordinate this proposal, submitted to the CNPq Universal call and currently under review. The central question is direct:",
+    "Coordino esta propuesta, presentada a la convocatoria Universal del CNPq y actualmente en evaluación. La pregunta central es directa:"
+  ],
+  "reúne centenas de espécies nos Neotrópicos — queremos saber quanto dessa hiperdiversidade se deve à hibridização, à introgressão e às duplicações do genoma, processos que a filogenia tradicional, baseada só em árvores, tende a esconder.": [
+    "brings together hundreds of species in the Neotropics — we want to know how much of this hyperdiversity is due to hybridisation, introgression and genome duplications, processes that traditional, tree-only phylogenetics tends to hide.",
+    "reúne cientos de especies en los Neotrópicos — queremos saber cuánto de esta hiperdiversidad se debe a la hibridación, la introgresión y las duplicaciones del genoma, procesos que la filogenia tradicional, basada solo en árboles, tiende a ocultar."
+  ],
+  "O desenho do projeto combina amostragem ampla (cerca de 500 espécies de": [
+    "The project design combines broad sampling (about 500 species of",
+    "El diseño del proyecto combina un muestreo amplio (cerca de 500 especies de"
+  ],
+  "), filogenias nucleares e plastidiais, redes filogenéticas, citometria de fluxo e inferência de ploidia a partir dos dados genômicos, fechando com modelos de diversificação dependentes de estado.": [
+    "), nuclear and plastid phylogenies, phylogenetic networks, flow cytometry and ploidy inference from genomic data, closing with state-dependent diversification models.",
+    "), filogenias nucleares y plastidiales, redes filogenéticas, citometría de flujo e inferencia de ploidía a partir de los datos genómicos, cerrando con modelos de diversificación dependientes del estado."
+  ],
+  "Ilustração botânica de flores de Myrtaceae com centenas de estames brancos e rosados, folhas verdes e frutos jovens": [
+    "Botanical illustration of Myrtaceae flowers with hundreds of white and pink stamens, green leaves and young fruits",
+    "Ilustración botánica de flores de Myrtaceae con cientos de estambres blancos y rosados, hojas verdes y frutos jóvenes"
+  ],
+  "Orientações em andamento de pós-graduação e iniciação científica.": [
+    "Ongoing postgraduate and undergraduate research supervision.",
+    "Direcciones en curso de posgrado e iniciación científica."
+  ],
+  "Doutorado": [
+    "PhD",
+    "Doctorado"
+  ],
+  "Mestrado": [
+    "Master's",
+    "Maestría"
+  ],
+  "Iniciação científica": [
+    "Undergraduate research",
+    "Iniciación científica"
+  ],
+  "Doutorado · Coorientação": [
+    "PhD · Co-supervision",
+    "Doctorado · Codirección"
+  ],
+  "Mestrado · Orientação": [
+    "Master's · Supervision",
+    "Maestría · Dirección"
+  ],
+  "Iniciação científica · Orientação": [
+    "Undergraduate research · Supervision",
+    "Iniciación científica · Dirección"
+  ],
+  "UFV — Botânica · FAPEMIG · desde 2025": [
+    "UFV — Botany · FAPEMIG · since 2025",
+    "UFV — Botánica · FAPEMIG · desde 2025"
+  ],
+  "UFPE — Biologia Vegetal · CNPq · desde 2024": [
+    "UFPE — Plant Biology · CNPq · since 2024",
+    "UFPE — Biología Vegetal · CNPq · desde 2024"
+  ],
+  "UFGD — Biodiversidade e Meio Ambiente · CAPES · desde 2025": [
+    "UFGD — Biodiversity and Environment · CAPES · since 2025",
+    "UFGD — Biodiversidad y Medio Ambiente · CAPES · desde 2025"
+  ],
+  "UFGD · CNPq · desde 2026": [
+    "UFGD · CNPq · since 2026",
+    "UFGD · CNPq · desde 2026"
+  ],
+  "UFGD — Ciências Biológicas · desde 2026": [
+    "UFGD — Biological Sciences · since 2026",
+    "UFGD — Ciencias Biológicas · desde 2026"
+  ],
+  "Projetos de extensão": [
+    "Outreach projects",
+    "Proyectos de extensión"
+  ],
+  "Extensão universitária contra a impercepção botânica: arte, alimentação e museu.": [
+    "University outreach against plant awareness disparity: art, food and museum.",
+    "Extensión universitaria contra la impercepción botánica: arte, alimentación y museo."
+  ],
+  "Em implementação · Hall da FCBA": [
+    "Being implemented · FCBA hall",
+    "En implementación · Hall de la FCBA"
+  ],
+  "Ilustre botânica: uma perspectiva artística combinada ao rigor científico como forma de combater a impercepção botânica": [
+    "Ilustre Botânica: an artistic perspective combined with scientific rigour as a way to counter plant awareness disparity",
+    "Ilustre Botânica: una perspectiva artística combinada con el rigor científico como forma de combatir la impercepción botánica"
+  ],
+  "Ilustrações botânicas em aquarela como ferramenta de divulgação científica e de valorização da flora regional. O projeto produziu 28 ilustrações em aquarela (tamanho A3) de espécies nativas — entre elas araticum-do-cerrado, cagaitera, guaco, pau-brasil e mangabeira — e realizou 25 ações de extensão em escolas, eventos e instituições de Dourados e região, alcançando cerca de 8.686 participações. Agora as aquarelas originais estão sendo instaladas como exposição permanente no hall da FCBA/UFGD, com placas sobre as autoras e QR codes ligando cada espécie à plataforma Flora e Funga do Brasil.": [
+    "Watercolour botanical illustrations as a tool for science communication and for valuing the regional flora. The project produced 28 watercolour illustrations (A3 size) of native species — including araticum-do-cerrado, cagaitera, guaco, pau-brasil and mangabeira — and carried out 25 outreach activities in schools, events and institutions in Dourados and the surrounding region, reaching about 8,686 participants. The original watercolours are now being installed as a permanent exhibition in the FCBA/UFGD hall, with plaques about the artists and QR codes linking each species to the Flora e Funga do Brasil platform.",
+    "Ilustraciones botánicas en acuarela como herramienta de divulgación científica y de valorización de la flora regional. El proyecto produjo 28 ilustraciones en acuarela (tamaño A3) de especies nativas — entre ellas araticum-do-cerrado, cagaitera, guaco, pau-brasil y mangabeira — y realizó 25 acciones de extensión en escuelas, eventos e instituciones de Dourados y la región, alcanzando cerca de 8.686 participaciones. Ahora las acuarelas originales se están instalando como exposición permanente en el hall de la FCBA/UFGD, con placas sobre las autoras y códigos QR que enlazan cada especie con la plataforma Flora e Funga do Brasil."
+  ],
+  "Montagem da exposição permanente Ilustre Botânica no hall da FCBA/UFGD.": [
+    "Installing the permanent Ilustre Botânica exhibition in the FCBA/UFGD hall.",
+    "Montaje de la exposición permanente Ilustre Botânica en el hall de la FCBA/UFGD."
+  ],
+  "Aquarelas de Gabriela Duré: discocactos, papo-de-peru, araticum-do-cerrado, orquídea-catassetum, jatobá e jenipapo.": [
+    "Watercolours by Gabriela Duré: disc cacti, papo-de-peru, araticum-do-cerrado, Catasetum orchid, jatobá and jenipapo.",
+    "Acuarelas de Gabriela Duré: discocactos, papo-de-peru, araticum-do-cerrado, orquídea Catasetum, jatobá y jenipapo."
+  ],
+  "Aquarelas de Anna Clara Brito: guaco, cagaitera, alecrim-do-campo e figueirilha.": [
+    "Watercolours by Anna Clara Brito: guaco, cagaitera, alecrim-do-campo and figueirilha.",
+    "Acuarelas de Anna Clara Brito: guaco, cagaitera, alecrim-do-campo y figueirilha."
+  ],
+  "Prancha da exposição Ilustre Botânica: identidade visual da mostra e montagem das aquarelas emolduradas na parede do hall da FCBA, junto à escada": [
+    "Plate of the Ilustre Botânica exhibition: the show's visual identity and the framed watercolours being installed on the FCBA hall wall, beside the staircase",
+    "Lámina de la exposición Ilustre Botânica: identidad visual de la muestra y montaje de las acuarelas enmarcadas en la pared del hall de la FCBA, junto a la escalera"
+  ],
+  "Seis aquarelas botânicas de Gabriela Duré: discocacto, flor de papo-de-peru, fruto de araticum-do-cerrado, orquídea-catassetum, jatobá e jenipapo em flor": [
+    "Six botanical watercolours by Gabriela Duré: disc cactus, papo-de-peru flower, araticum-do-cerrado fruit, Catasetum orchid, jatobá and jenipapo in flower",
+    "Seis acuarelas botánicas de Gabriela Duré: discocacto, flor de papo-de-peru, fruto de araticum-do-cerrado, orquídea Catasetum, jatobá y jenipapo en flor"
+  ],
+  "Aquarelas botânicas de Anna Clara Brito: guaco, cagaitera em flor, alecrim-do-campo e figueirilha, incluindo uma obra em produção sobre a mesa de trabalho": [
+    "Botanical watercolours by Anna Clara Brito: guaco, cagaitera in flower, alecrim-do-campo and figueirilha, including a work in progress on the work table",
+    "Acuarelas botánicas de Anna Clara Brito: guaco, cagaitera en flor, alecrim-do-campo y figueirilha, incluyendo una obra en producción sobre la mesa de trabajo"
+  ],
+  "Implementado · Hall da FCBA": [
+    "Implemented · FCBA hall",
+    "Implementado · Hall de la FCBA"
+  ],
+  "Museu da Biodiversidade (MuBio): exposição permanente de botânica": [
+    "Museu da Biodiversidade (MuBio): permanent botany exhibition",
+    "Museu da Biodiversidade (MuBio): exposición permanente de botánica"
+  ],
+  "Exposição permanente de botânica no hall de entrada da FCBA, integrada ao Museu da Biodiversidade da UFGD e aberta à visitação de escolas e da comunidade. A cada visitação, montamos materiais e mostras temáticas para compor a exposição e aproximar o público da diversidade vegetal.": [
+    "A permanent botany exhibition in the FCBA entrance hall, part of UFGD's Museu da Biodiversidade and open to visits from schools and the community. For each visit, we set up materials and themed displays to compose the exhibition and bring the public closer to plant diversity.",
+    "Exposición permanente de botánica en el hall de entrada de la FCBA, integrada al Museu da Biodiversidade de la UFGD y abierta a la visita de escuelas y de la comunidad. En cada visita montamos materiales y muestras temáticas para componer la exposición y acercar al público a la diversidad vegetal."
+  ],
+  "Vista geral do hall da FCBA durante visitação escolar, com mesas de mostra e vitrines do MuBio.": [
+    "General view of the FCBA hall during a school visit, with display tables and MuBio showcases.",
+    "Vista general del hall de la FCBA durante una visita escolar, con mesas de muestra y vitrinas del MuBio."
+  ],
+  "Estudantes observando material botânico em estereomicroscópio na mesa do Herbário, com monitor do MuBio.": [
+    "Students observing botanical material under a stereomicroscope at the Herbarium table, with a MuBio guide.",
+    "Estudiantes observando material botánico en estereomicroscopio en la mesa del Herbario, con un monitor del MuBio."
+  ],
+  "Visitante observando uma flor em estereomicroscópio.": [
+    "Visitor observing a flower under a stereomicroscope.",
+    "Visitante observando una flor en estereomicroscopio."
+  ],
+  "Composição inicial da equipe de monitores das exposições de botânica formada por estudantes de graduação.": [
+    "Initial team of guides for the botany exhibitions, made up of undergraduate students.",
+    "Composición inicial del equipo de monitores de las exposiciones de botánica, formado por estudiantes de grado."
+  ],
+  "Visita guiada no corredor de exposições do MuBio.": [
+    "Guided tour in the MuBio exhibition corridor.",
+    "Visita guiada en el corredor de exposiciones del MuBio."
+  ],
+  "Mesa de mostra com fósseis e materiais durante a visitação.": [
+    "Display table with fossils and materials during the visit.",
+    "Mesa de muestra con fósiles y materiales durante la visita."
+  ],
+  "Visitantes diante das vitrines da exposição no hall.": [
+    "Visitors in front of the exhibition showcases in the hall.",
+    "Visitantes frente a las vitrinas de la exposición en el hall."
+  ],
+  "Augusto apresentando uma exsicata a estudantes no Herbário DDMS.": [
+    "Augusto showing a herbarium specimen to students at the DDMS Herbarium.",
+    "Augusto presentando un pliego de herbario a estudiantes en el Herbario DDMS."
+  ],
+  "Abrir foto maior: vista geral do hall da FCBA durante visitação escolar": [
+    "Open larger photo: general view of the FCBA hall during a school visit",
+    "Abrir foto mayor: vista general del hall de la FCBA durante una visita escolar"
+  ],
+  "Vista geral do hall da FCBA durante visitação escolar, com estudantes ao redor das mesas de mostra e as vitrines do MuBio ao fundo": [
+    "General view of the FCBA hall during a school visit, with students around the display tables and the MuBio showcases in the background",
+    "Vista general del hall de la FCBA durante una visita escolar, con estudiantes alrededor de las mesas de muestra y las vitrinas del MuBio al fondo"
+  ],
+  "Abrir foto maior: estudantes observando material botânico em estereomicroscópio na mesa do Herbário": [
+    "Open larger photo: students observing botanical material under a stereomicroscope at the Herbarium table",
+    "Abrir foto mayor: estudiantes observando material botánico en estereomicroscopio en la mesa del Herbario"
+  ],
+  "Estudantes observando material botânico em estereomicroscópio na mesa do Herbário, acompanhadas por monitor do MuBio": [
+    "Students observing botanical material under a stereomicroscope at the Herbarium table, accompanied by a MuBio guide",
+    "Estudiantes observando material botánico en estereomicroscopio en la mesa del Herbario, acompañadas por un monitor del MuBio"
+  ],
+  "Abrir foto maior: visitante observando uma flor em estereomicroscópio": [
+    "Open larger photo: visitor observing a flower under a stereomicroscope",
+    "Abrir foto mayor: visitante observando una flor en estereomicroscopio"
+  ],
+  "Visitante observando uma flor clara em estereomicroscópio durante a mostra": [
+    "Visitor observing a pale flower under a stereomicroscope during the exhibition",
+    "Visitante observando una flor clara en estereomicroscopio durante la muestra"
+  ],
+  "Abrir foto maior: composição inicial da equipe de monitores das exposições de botânica formada por estudantes de graduação": [
+    "Open larger photo: initial team of guides for the botany exhibitions, made up of undergraduate students",
+    "Abrir foto mayor: composición inicial del equipo de monitores de las exposiciones de botánica, formado por estudiantes de grado"
+  ],
+  "Composição inicial da equipe de monitores das exposições de botânica formada por estudantes de graduação, atrás de mesa com frutos, sementes e materiais botânicos": [
+    "Initial team of guides for the botany exhibitions, made up of undergraduate students, behind a table with fruits, seeds and botanical materials",
+    "Composición inicial del equipo de monitores de las exposiciones de botánica, formado por estudiantes de grado, detrás de una mesa con frutos, semillas y materiales botánicos"
+  ],
+  "Abrir foto maior: visita guiada no corredor de exposições do MuBio": [
+    "Open larger photo: guided tour in the MuBio exhibition corridor",
+    "Abrir foto mayor: visita guiada en el corredor de exposiciones del MuBio"
+  ],
+  "Visita guiada no corredor de exposições do MuBio, com monitora apresentando as vitrines a dois visitantes": [
+    "Guided tour in the MuBio exhibition corridor, with a guide presenting the showcases to two visitors",
+    "Visita guiada en el corredor de exposiciones del MuBio, con una monitora presentando las vitrinas a dos visitantes"
+  ],
+  "Abrir foto maior: mesa de mostra com fósseis e materiais durante a visitação": [
+    "Open larger photo: display table with fossils and materials during the visit",
+    "Abrir foto mayor: mesa de muestra con fósiles y materiales durante la visita"
+  ],
+  "Mesa de mostra com fósseis e materiais sendo apresentada a visitantes durante a visitação no hall": [
+    "Display table with fossils and materials being presented to visitors during the visit in the hall",
+    "Mesa de muestra con fósiles y materiales presentada a visitantes durante la visita en el hall"
+  ],
+  "Abrir foto maior: visitantes diante das vitrines da exposição no hall": [
+    "Open larger photo: visitors in front of the exhibition showcases in the hall",
+    "Abrir foto mayor: visitantes frente a las vitrinas de la exposición en el hall"
+  ],
+  "Visitantes diante das vitrines iluminadas da exposição do MuBio no hall da FCBA": [
+    "Visitors in front of the illuminated MuBio exhibition showcases in the FCBA hall",
+    "Visitantes frente a las vitrinas iluminadas de la exposición del MuBio en el hall de la FCBA"
+  ],
+  "Abrir foto maior: Augusto apresentando uma exsicata a estudantes no Herbário DDMS": [
+    "Open larger photo: Augusto showing a herbarium specimen to students at the DDMS Herbarium",
+    "Abrir foto mayor: Augusto presentando un pliego de herbario a estudiantes en el Herbario DDMS"
+  ],
+  "Augusto apresentando uma exsicata a um grupo de estudantes dentro do Herbário DDMS, diante das prateleiras de coleção": [
+    "Augusto showing a herbarium specimen to a group of students inside the DDMS Herbarium, in front of the collection shelves",
+    "Augusto presentando un pliego de herbario a un grupo de estudiantes dentro del Herbario DDMS, frente a los estantes de la colección"
+  ],
+  "Início em 2027": [
+    "Starting in 2027",
+    "Inicio en 2027"
+  ],
+  "Os CRAS também são PANCs: capacitação e intercâmbio de receitas com plantas alimentícias não convencionais nos territórios de Dourados – MS": [
+    "CRAS centres are PANCs too: training and recipe exchange with unconventional food plants in the territories of Dourados – MS",
+    "Los CRAS también son PANC: capacitación e intercambio de recetas con plantas alimenticias no convencionales en los territorios de Dourados – MS"
+  ],
+  "Identificação e valorização das plantas alimentícias não convencionais já conhecidas, cultivadas e utilizadas pelas famílias atendidas por cinco CRAS de Dourados (Água Boa, Cachoeirinha, Canaã I, Parque do Lago II e Jóquei Clube). Ao longo de 2027, visitas mensais a hortas comunitárias e quintais, encontros formativos, oficinas culinárias e intercâmbio de receitas vão sistematizar os conhecimentos locais em uma cartilha de receitas com PANCs, fortalecendo a agrobiodiversidade e a segurança alimentar nos territórios.": [
+    "Identification and valuing of the unconventional food plants already known, grown and used by families served by five CRAS social-assistance centres in Dourados (Água Boa, Cachoeirinha, Canaã I, Parque do Lago II and Jóquei Clube). Throughout 2027, monthly visits to community gardens and backyards, training meetings, cooking workshops and recipe exchanges will systematise local knowledge in a PANC recipe booklet, strengthening agrobiodiversity and food security in these territories.",
+    "Identificación y valorización de las plantas alimenticias no convencionales ya conocidas, cultivadas y utilizadas por las familias atendidas por cinco CRAS de Dourados (Água Boa, Cachoeirinha, Canaã I, Parque do Lago II y Jóquei Clube). A lo largo de 2027, visitas mensuales a huertas comunitarias y patios, encuentros formativos, talleres culinarios e intercambio de recetas sistematizarán los conocimientos locales en un recetario con PANC, fortaleciendo la agrobiodiversidad y la seguridad alimentaria en los territorios."
+  ],
+  "36 artigos listados no Currículo Lattes (2013–2026). Abaixo, a relação com periódico e DOI quando disponível — clique no DOI para abrir o artigo. Lista completa e atualizada nos perfis ao final da seção.": [
+    "36 papers listed in the Lattes CV (2013–2026). Below is the list with journal and DOI where available — click the DOI to open the paper. A complete, up-to-date list is in the profiles at the end of this section.",
+    "36 artículos listados en el Currículum Lattes (2013–2026). Abajo, la relación con revista y DOI cuando está disponible — haga clic en el DOI para abrir el artículo. Lista completa y actualizada en los perfiles al final de la sección."
+  ],
+  "Citações por ano": [
+    "Citations per year",
+    "Citas por año"
+  ],
+  "2.281": [
+    "2,281",
+    "2.281"
+  ],
+  "Citações": [
+    "Citations",
+    "Citas"
+  ],
+  "Índice h": [
+    "h-index",
+    "Índice h"
+  ],
+  "Índice i10": [
+    "i10-index",
+    "Índice i10"
+  ],
+  "Fonte:": [
+    "Source:",
+    "Fuente:"
+  ],
+  "· Atualizado em 16 de dezembro de 2026": [
+    "· Updated on 16 December 2026",
+    "· Actualizado el 16 de diciembre de 2026"
+  ],
+  "Gráfico de barras das citações por ano no Google Scholar: 2014, 8 citações; 2015, 15; 2016, 17; 2017, 28; 2018, 46; 2019, 131; 2020, 206; 2021, 167; 2022, 251; 2023, 183; 2024, 264; 2025, 457; 2026, 476 citações.": [
+    "Bar chart of citations per year on Google Scholar: 2014, 8 citations; 2015, 15; 2016, 17; 2017, 28; 2018, 46; 2019, 131; 2020, 206; 2021, 167; 2022, 251; 2023, 183; 2024, 264; 2025, 457; 2026, 476 citations.",
+    "Gráfico de barras de las citas por año en Google Scholar: 2014, 8 citas; 2015, 15; 2016, 17; 2017, 28; 2018, 46; 2019, 131; 2020, 206; 2021, 167; 2022, 251; 2023, 183; 2024, 264; 2025, 457; 2026, 476 citas."
+  ],
+  "Coautoria.": [
+    "Co-author.",
+    "Coautoría."
+  ],
+  "— base com 54 terminais, dados nucleares e plastoma.": [
+    "— dataset with 54 terminals, nuclear data and plastome.",
+    "— base con 54 terminales, datos nucleares y plastoma."
+  ],
+  "Perfis acadêmicos": [
+    "Academic profiles",
+    "Perfiles académicos"
+  ],
+  "Produção completa, identificadores e métricas nos canais oficiais:": [
+    "Full output, identifiers and metrics on the official channels:",
+    "Producción completa, identificadores y métricas en los canales oficiales:"
+  ],
+  "Currículo Lattes": [
+    "Lattes CV",
+    "Currículum Lattes"
+  ],
+  "58 trabalhos · 2.281 citações": [
+    "58 works · 2,281 citations",
+    "58 trabajos · 2.281 citas"
+  ],
+  "Campo & herbário": [
+    "Field & herbarium",
+    "Campo y herbario"
+  ],
+  "Onde a pesquisa começa: coleta, prensagem, documentação e o estudo do material.": [
+    "Where research begins: collecting, pressing, documentation and studying the material.",
+    "Donde comienza la investigación: colecta, prensado, documentación y estudio del material."
+  ],
+  "O mapa reúne os lugares dessa trajetória em três camadas: os": [
+    "The map brings together the places of this trajectory in three layers: the",
+    "El mapa reúne los lugares de esta trayectoria en tres capas: los"
+  ],
+  "campos": [
+    "field sites",
+    "campos"
+  ],
+  "de coleta, os": [
+    "where I collected, the",
+    "de colecta, los"
+  ],
+  "herbários": [
+    "herbaria",
+    "herbarios"
+  ],
+  "visitados para estudar exsicatas e os": [
+    "visited to study specimens, and the",
+    "visitados para estudiar pliegos y los"
+  ],
+  "congressos": [
+    "congresses",
+    "congresos"
+  ],
+  ". Ligue ou desligue cada camada e toque em um ponto para ver o lugar, o ano e, quando houver, uma foto. Quando houver lugares sobrepostos, o toque abre um leque com um ponto para cada visita.": [
+    ". Turn each layer on or off and tap a point to see the place, the year and, where available, a photo. Where places overlap, tapping opens a fan with one point for each visit.",
+    ". Active o desactive cada capa y toque un punto para ver el lugar, el año y, cuando la haya, una foto. Cuando haya lugares superpuestos, el toque abre un abanico con un punto para cada visita."
+  ],
+  "18 lugares": [
+    "18 places",
+    "18 lugares"
+  ],
+  "Herbários": [
+    "Herbaria",
+    "Herbarios"
+  ],
+  "28 lugares": [
+    "28 places",
+    "28 lugares"
+  ],
+  "Congressos": [
+    "Congresses",
+    "Congresos"
+  ],
+  "15 lugares": [
+    "15 places",
+    "15 lugares"
+  ],
+  "Camadas do mapa": [
+    "Map layers",
+    "Capas del mapa"
+  ],
+  "Mostrar camada Campo": [
+    "Show Field layer",
+    "Mostrar capa Campo"
+  ],
+  "Mostrar camada Herbários": [
+    "Show Herbaria layer",
+    "Mostrar capa Herbarios"
+  ],
+  "Mostrar camada Congressos": [
+    "Show Congresses layer",
+    "Mostrar capa Congresos"
+  ],
+  "Mapa interativo dos lugares de campo, herbários visitados e congressos": [
+    "Interactive map of field sites, herbaria visited and congresses",
+    "Mapa interactivo de los lugares de campo, herbarios visitados y congresos"
+  ],
+  "Mapa estático com os lugares de campo, herbários visitados e congressos, do Brasil e da América do Sul à Europa": [
+    "Static map with field sites, herbaria visited and congresses, from Brazil and South America to Europe",
+    "Mapa estático con los lugares de campo, herbarios visitados y congresos, de Brasil y América del Sur a Europa"
+  ],
+  "Toque em um ponto do mapa para ver o lugar, o ano e o motivo da visita.": [
+    "Tap a point on the map to see the place, the year and the reason for the visit.",
+    "Toque un punto del mapa para ver el lugar, el año y el motivo de la visita."
+  ],
+  "O mapa interativo não carregou neste aparelho; abaixo estão todos os lugares, camada por camada.": [
+    "The interactive map did not load on this device; below are all the places, layer by layer.",
+    "El mapa interactivo no cargó en este dispositivo; abajo están todos los lugares, capa por capa."
+  ],
+  "Nenhuma camada ligada. Ligue Campo, Herbários ou Congressos para ver os pontos.": [
+    "No layer is on. Turn on Field, Herbaria or Congresses to see the points.",
+    "Ninguna capa activada. Active Campo, Herbarios o Congresos para ver los puntos."
+  ],
+  "Ver foto": [
+    "View photo",
+    "Ver foto"
+  ],
+  "lugares neste ponto": [
+    "places at this point",
+    "lugares en este punto"
+  ],
+  "toque em um ponto do leque para ver cada visita.": [
+    "tap a point in the fan to see each visit.",
+    "toque un punto del abanico para ver cada visita."
+  ],
+  "Fechar o leque de": [
+    "Close the fan of",
+    "Cerrar el abanico de"
+  ],
+  "lugares": [
+    "places",
+    "lugares"
+  ],
+  "Fechar leque": [
+    "Close fan",
+    "Cerrar abanico"
+  ],
+  "Restinga — graduação e mestrado, 2008–2012": [
+    "Restinga — undergraduate and master's studies, 2008–2012",
+    "Restinga — grado y maestría, 2008–2012"
+  ],
+  "Restinga e CEUNES, 2008–2016": [
+    "Restinga and CEUNES, 2008–2016",
+    "Restinga y CEUNES, 2008–2016"
+  ],
+  "PN de Anavilhanas, AM": [
+    "Anavilhanas National Park, AM",
+    "Parque Nacional de Anavilhanas, AM"
+  ],
+  "Campo confirmado": [
+    "Confirmed fieldwork",
+    "Campo confirmado"
+  ],
+  "Expedição 2015": [
+    "2015 expedition",
+    "Expedición 2015"
+  ],
+  "Campos em 2015 e 2016": [
+    "Fieldwork in 2015 and 2016",
+    "Campos en 2015 y 2016"
+  ],
+  "Campo, 2015": [
+    "Fieldwork, 2015",
+    "Campo, 2015"
+  ],
+  "Viagem de campo, 2016": [
+    "Field trip, 2016",
+    "Viaje de campo, 2016"
+  ],
+  "Costa do Pacífico — viagem de campo, 2016": [
+    "Pacific coast — field trip, 2016",
+    "Costa del Pacífico — viaje de campo, 2016"
+  ],
+  "Coletas 2015": [
+    "Collecting, 2015",
+    "Colectas 2015"
+  ],
+  "PN da Tijuca, 2015": [
+    "Tijuca National Park, 2015",
+    "Parque Nacional de Tijuca, 2015"
+  ],
+  "Coleta 2016": [
+    "Collecting, 2016",
+    "Colecta 2016"
+  ],
+  "Parque do Paragem e região, desde 2020": [
+    "Parque do Paragem and surrounding region, since 2020",
+    "Parque do Paragem y región, desde 2020"
+  ],
+  "Parque Nacional da Serra da Bodoquena, 2024": [
+    "Serra da Bodoquena National Park, 2024",
+    "Parque Nacional de la Serra da Bodoquena, 2024"
+  ],
+  "Rio da Prata, Lagoa Misteriosa e Fervedouro, 2021–2025": [
+    "Rio da Prata, Lagoa Misteriosa and Fervedouro, 2021–2025",
+    "Rio da Prata, Lagoa Misteriosa y Fervedouro, 2021–2025"
+  ],
+  "PROTAX Flora e Funga do Pantanal, desde 2025": [
+    "PROTAX Flora and Funga of the Pantanal, since 2025",
+    "PROTAX Flora y Funga del Pantanal, desde 2025"
+  ],
+  "K, BM, LINN — 2016; Kew, sanduíche 2016–2017": [
+    "K, BM, LINN — 2016; Kew, sandwich stay 2016–2017",
+    "K, BM, LINN — 2016; Kew, estancia sándwich 2016–2017"
+  ],
+  "COL (Herbário Nacional), COAH, JBB — 2016": [
+    "COL (National Herbarium), COAH, JBB — 2016",
+    "COL (Herbario Nacional), COAH, JBB — 2016"
+  ],
+  "CEN, IBGE, UB — 2016 e 2026": [
+    "CEN, IBGE, UB — 2016 and 2026",
+    "CEN, IBGE, UB — 2016 y 2026"
+  ],
+  "DDMS — curador desde 2020": [
+    "DDMS — curator since 2020",
+    "DDMS — curador desde 2020"
+  ],
+  "Congresso de Ecologia, 2009": [
+    "Ecology Congress, 2009",
+    "Congreso de Ecología, 2009"
+  ],
+  "Encontros regionais, 2010–2016": [
+    "Regional meetings, 2010–2016",
+    "Encuentros regionales, 2010–2016"
+  ],
+  "Latino-Americano + CNBot, 2014": [
+    "Latin American + CNBot, 2014",
+    "Latinoamericano + CNBot, 2014"
+  ],
+  "Encontro Regional de Botânica, 2026": [
+    "Regional Botany Meeting, 2026",
+    "Encuentro Regional de Botánica, 2026"
+  ],
+  "<i>Eugenia pisonis</i> O.Berg. Foto: Thais Vasconcelos — Amazonas (BR).": [
+    "<i>Eugenia pisonis</i> O.Berg. Photo: Thais Vasconcelos — Amazonas (BR).",
+    "<i>Eugenia pisonis</i> O.Berg. Foto: Thais Vasconcelos — Amazonas (BR)."
+  ],
+  "Foto de campo de Eugenia pisonis em flor: flores brancas de estames numerosos entre folhas verdes, na Amazônia": [
+    "Field photo of Eugenia pisonis in flower: white flowers with numerous stamens among green leaves, in Amazonia",
+    "Foto de campo de Eugenia pisonis en flor: flores blancas de numerosos estambres entre hojas verdes, en la Amazonía"
+  ],
+  "Floresta amazônica — Manaus (AM), campo 2016.": [
+    "Amazon rainforest — Manaus (AM), fieldwork 2016.",
+    "Bosque amazónico — Manaus (AM), campo 2016."
+  ],
+  "Floresta amazônica em Manaus: árvore de tronco fino e folhas grandes sob o dossel fechado": [
+    "Amazon rainforest in Manaus: a slender-trunked tree with large leaves under the closed canopy",
+    "Bosque amazónico en Manaus: árbol de tronco fino y hojas grandes bajo el dosel cerrado"
+  ],
+  "Praia em Caiena, Guiana Francesa — campo, 2015.": [
+    "Beach in Cayenne, French Guiana — fieldwork, 2015.",
+    "Playa en Cayena, Guayana Francesa — campo, 2015."
+  ],
+  "Praia de areia dourada em Caiena, com mar calmo à esquerda, poucas pessoas na faixa de areia e morro coberto de floresta ao fundo": [
+    "Golden-sand beach in Cayenne, with a calm sea on the left, few people on the sand and a forest-covered hill in the background",
+    "Playa de arena dorada en Cayena, con mar calmo a la izquierda, pocas personas en la franja de arena y un cerro cubierto de bosque al fondo"
+  ],
+  "Vista de Caiena, Guiana Francesa — campo, 2015.": [
+    "View of Cayenne, French Guiana — fieldwork, 2015.",
+    "Vista de Cayena, Guayana Francesa — campo, 2015."
+  ],
+  "Vista panorâmica de Caiena: casas de telhados coloridos, rua principal ao centro, palmeiras e morro verde ao fundo, com o mar no horizonte": [
+    "Panoramic view of Cayenne: houses with colourful roofs, the main street in the centre, palm trees and a green hill in the background, with the sea on the horizon",
+    "Vista panorámica de Cayena: casas de techos coloridos, calle principal al centro, palmeras y un cerro verde al fondo, con el mar en el horizonte"
+  ],
+  "Herbário do Jardín Botánico de Medellín, Colômbia — 2016.": [
+    "Herbarium of the Jardín Botánico de Medellín, Colombia — 2016.",
+    "Herbario del Jardín Botánico de Medellín, Colombia — 2016."
+  ],
+  "Prédio envidraçado do herbário do Jardín Botánico de Medellín, com a palavra HERBARIO na fachada e passarela amarela de acesso": [
+    "Glazed building of the Jardín Botánico de Medellín herbarium, with the word HERBARIO on the façade and a yellow access walkway",
+    "Edificio acristalado del herbario del Jardín Botánico de Medellín, con la palabra HERBARIO en la fachada y una pasarela amarilla de acceso"
+  ],
+  "Área florestada da estação — Bahía Solano, Colômbia, campo 2016": [
+    "Forested area of the station — Bahía Solano, Colombia, fieldwork 2016",
+    "Área boscosa de la estación — Bahía Solano, Colombia, campo 2016"
+  ],
+  "Vista panorâmica da estação em Bahía Solano: quiosque com cobertura de palha à esquerda, placa da estação e casa de madeira com telhado azul ao centro, cercados por palmeiras e mata": [
+    "Panoramic view of the station in Bahía Solano: a thatched kiosk on the left, the station sign and a wooden house with a blue roof in the centre, surrounded by palm trees and forest",
+    "Vista panorámica de la estación en Bahía Solano: quiosco con techo de paja a la izquierda, letrero de la estación y casa de madera con techo azul al centro, rodeados de palmeras y bosque"
+  ],
+  "Pórtico de Cumuruxatiba — Prado (BA), campo 2016.": [
+    "Cumuruxatiba gateway — Prado (BA), fieldwork 2016.",
+    "Pórtico de Cumuruxatiba — Prado (BA), campo 2016."
+  ],
+  "Pórtico de madeira com cobertura de palha sobre a estrada de terra, com placa “Bem-vindo a Cumuruxatiba”, ao entardecer": [
+    "Wooden thatched gateway over the dirt road, with a “Bem-vindo a Cumuruxatiba” sign, at dusk",
+    "Pórtico de madera con techo de paja sobre el camino de tierra, con un letrero “Bem-vindo a Cumuruxatiba”, al atardecer"
+  ],
+  "Falésias de Cumuruxatiba — Prado (BA), campo 2016.": [
+    "Cumuruxatiba cliffs — Prado (BA), fieldwork 2016.",
+    "Acantilados de Cumuruxatiba — Prado (BA), campo 2016."
+  ],
+  "Falésias avermelhadas sobre faixa estreita de praia, com o mar calmo à direita e vegetação de restinga no topo": [
+    "Reddish cliffs above a narrow strip of beach, with the calm sea on the right and restinga vegetation on top",
+    "Acantilados rojizos sobre una estrecha franja de playa, con el mar calmo a la derecha y vegetación de restinga en lo alto"
+  ],
+  "Equipe de campo no Parque Nacional da Serra da Bodoquena — Bonito (MS), 2024.": [
+    "Field team in Serra da Bodoquena National Park — Bonito (MS), 2024.",
+    "Equipo de campo en el Parque Nacional de la Serra da Bodoquena — Bonito (MS), 2024."
+  ],
+  "Equipe de campo de mochila e chapéu atravessando um córrego raso em meio à mata, na Serra da Bodoquena": [
+    "Field team with backpacks and hats crossing a shallow stream in the forest, in the Serra da Bodoquena",
+    "Equipo de campo con mochilas y sombreros cruzando un arroyo poco profundo en medio del bosque, en la Serra da Bodoquena"
+  ],
+  "Fervedouro Rio Olho D’Água — Jardim (MS), 2023.": [
+    "Fervedouro Rio Olho D’Água — Jardim (MS), 2023.",
+    "Fervedouro Rio Olho D’Água — Jardim (MS), 2023."
+  ],
+  "Pôr do sol sobre as águas calmas do Fervedouro Rio Olho D’Água, entre árvores da mata ciliar": [
+    "Sunset over the calm waters of Fervedouro Rio Olho D’Água, among riparian forest trees",
+    "Puesta de sol sobre las aguas calmas del Fervedouro Rio Olho D’Água, entre árboles del bosque ribereño"
+  ],
+  "Interior do Herbário do Royal Botanic Gardens, Kew — Londres, 2016.": [
+    "Interior of the Royal Botanic Gardens, Kew Herbarium — London, 2016.",
+    "Interior del Herbario del Royal Botanic Gardens, Kew — Londres, 2016."
+  ],
+  "Interior do Herbário de Kew visto de uma galeria: escada em espiral e colunas de ferro pintadas de vermelho entre três andares de armários brancos de exsicatas, com caixas verdes de espécimes no térreo": [
+    "Interior of the Kew Herbarium seen from a gallery: spiral staircase and red-painted iron columns among three floors of white specimen cabinets, with green specimen boxes on the ground floor",
+    "Interior del Herbario de Kew visto desde una galería: escalera de caracol y columnas de hierro pintadas de rojo entre tres pisos de armarios blancos de pliegos, con cajas verdes de especímenes en la planta baja"
+  ],
+  "Palm House, Royal Botanic Gardens, Kew — Londres, 2016.": [
+    "Palm House, Royal Botanic Gardens, Kew — London, 2016.",
+    "Palm House, Royal Botanic Gardens, Kew — Londres, 2016."
+  ],
+  "Vista panorâmica da Palm House, a grande estufa de vidro do Royal Botanic Gardens, Kew, com gramado, canteiro de flores vermelhas e lago ao fundo": [
+    "Panoramic view of the Palm House, the great glasshouse of the Royal Botanic Gardens, Kew, with lawn, a bed of red flowers and a lake in the background",
+    "Vista panorámica de la Palm House, el gran invernadero de vidrio del Royal Botanic Gardens, Kew, con césped, un cantero de flores rojas y un lago al fondo"
+  ],
+  "Natural History Museum — Londres, 2026.": [
+    "Natural History Museum — London, 2026.",
+    "Natural History Museum — Londres, 2026."
+  ],
+  "Augusto Giaretta de casaco vermelho em frente ao Natural History Museum, em Londres, com a fachada de pedra ornamentada, a torre e o esqueleto de dinossauro no jardim ao fundo": [
+    "Augusto Giaretta in a red coat in front of the Natural History Museum in London, with the ornate stone façade, the tower and the dinosaur skeleton in the garden behind",
+    "Augusto Giaretta con abrigo rojo frente al Natural History Museum, en Londres, con la fachada de piedra ornamentada, la torre y el esqueleto de dinosaurio en el jardín al fondo"
+  ],
+  "Universidade de Oxford — Oxford, Reino Unido, 2017.": [
+    "University of Oxford — Oxford, United Kingdom, 2017.",
+    "Universidad de Oxford — Oxford, Reino Unido, 2017."
+  ],
+  "Prédio histórico de pedra da Universidade de Oxford, com janelas em arco, hera na fachada, gramado e caminho de pedestres em primeiro plano": [
+    "Historic stone building of the University of Oxford, with arched windows, ivy on the façade, lawn and a pedestrian path in the foreground",
+    "Edificio histórico de piedra de la Universidad de Oxford, con ventanas en arco, hiedra en la fachada, césped y un sendero peatonal en primer plano"
+  ],
+  "Galerie de Botanique du Muséum (Herbário P) — Paris, França, 2017.": [
+    "Galerie de Botanique du Muséum (P Herbarium) — Paris, France, 2017.",
+    "Galerie de Botanique du Muséum (Herbario P) — París, Francia, 2017."
+  ],
+  "Fachada de pedra da Galerie de Botanique du Muséum, em Paris, com escadaria de entrada, janelas em arco e placa verde com o nome da galeria em primeiro plano": [
+    "Stone façade of the Galerie de Botanique du Muséum in Paris, with entrance steps, arched windows and a green sign with the gallery's name in the foreground",
+    "Fachada de piedra de la Galerie de Botanique du Muséum, en París, con escalinata de entrada, ventanas en arco y una placa verde con el nombre de la galería en primer plano"
+  ],
+  "Conservatoire et Jardin botaniques de Genève — Genebra, Suíça, 2017.": [
+    "Conservatoire et Jardin botaniques de Genève — Geneva, Switzerland, 2017.",
+    "Conservatoire et Jardin botaniques de Genève — Ginebra, Suiza, 2017."
+  ],
+  "Prédio do Conservatoire et Jardin botaniques de Genève visto do gramado, com arcadas no andar superior, painéis envidraçados no térreo e árvores ao fundo": [
+    "Building of the Conservatoire et Jardin botaniques de Genève seen from the lawn, with arcades on the upper floor, glazed panels on the ground floor and trees behind",
+    "Edificio del Conservatoire et Jardin botaniques de Genève visto desde el césped, con arcadas en el piso superior, paneles acristalados en la planta baja y árboles al fondo"
+  ],
+  "Naturhistorisches Museum Wien (Herbário W) — Viena, Áustria, 2017.": [
+    "Naturhistorisches Museum Wien (W Herbarium) — Vienna, Austria, 2017.",
+    "Naturhistorisches Museum Wien (Herbario W) — Viena, Austria, 2017."
+  ],
+  "Fachada do Naturhistorisches Museum Wien, prédio histórico de pedra com cúpula central, vista dos jardins com arbustos podados e bicicletas estacionadas em primeiro plano": [
+    "Façade of the Naturhistorisches Museum Wien, a historic stone building with a central dome, seen from the gardens with clipped shrubs and parked bicycles in the foreground",
+    "Fachada del Naturhistorisches Museum Wien, edificio histórico de piedra con cúpula central, vista desde los jardines con arbustos podados y bicicletas estacionadas en primer plano"
+  ],
+  "Fitotério do Jardim Botânico Pedro, o Grande, Instituto Botânico Komarov (Herbário LE) — São Petersburgo, Rússia, 2017.": [
+    "Phytotron of the Peter the Great Botanical Garden, Komarov Botanical Institute (LE Herbarium) — Saint Petersburg, Russia, 2017.",
+    "Fitotrón del Jardín Botánico Pedro el Grande, Instituto Botánico Komárov (Herbario LE) — San Petersburgo, Rusia, 2017."
+  ],
+  "Canteiros do Jardim Botânico Pedro, o Grande, em São Petersburgo: coníferas e arbustos identificados por plaquetas, estufa de vidro à esquerda e o prédio amarelo do Instituto Botânico Komarov ao fundo": [
+    "Beds of the Peter the Great Botanical Garden in Saint Petersburg: conifers and shrubs identified by small labels, a glasshouse on the left and the yellow Komarov Botanical Institute building behind",
+    "Canteros del Jardín Botánico Pedro el Grande, en San Petersburgo: coníferas y arbustos identificados con plaquetas, invernadero de vidrio a la izquierda y el edificio amarillo del Instituto Botánico Komárov al fondo"
+  ],
+  "Campus da Universidad Nacional de Colombia, onde fica o Herbario Nacional Colombiano (COL) — Bogotá, 2016.": [
+    "Campus of the Universidad Nacional de Colombia, home to the Herbario Nacional Colombiano (COL) — Bogotá, 2016.",
+    "Campus de la Universidad Nacional de Colombia, donde se encuentra el Herbario Nacional Colombiano (COL) — Bogotá, 2016."
+  ],
+  "Foto panorâmica do campus da Universidad Nacional de Colombia, em Bogotá: gramados, árvores, estudantes e prédios brancos ao fundo": [
+    "Panoramic photo of the Universidad Nacional de Colombia campus in Bogotá: lawns, trees, students and white buildings in the background",
+    "Foto panorámica del campus de la Universidad Nacional de Colombia, en Bogotá: céspedes, árboles, estudiantes y edificios blancos al fondo"
+  ],
+  "Herbário DDMS, UFGD — Dourados (MS), 2024.": [
+    "DDMS Herbarium, UFGD — Dourados (MS), 2024.",
+    "Herbario DDMS, UFGD — Dourados (MS), 2024."
+  ],
+  "Augusto Giaretta sorrindo diante das prateleiras de exsicatas do Herbário DDMS, na UFGD": [
+    "Augusto Giaretta smiling in front of the specimen shelves of the DDMS Herbarium at UFGD",
+    "Augusto Giaretta sonriendo frente a los estantes de pliegos del Herbario DDMS, en la UFGD"
+  ],
+  "Identificadores, vínculos e canais para colaboração.": [
+    "Identifiers, affiliations and channels for collaboration.",
+    "Identificadores, vínculos y canales para colaboración."
+  ],
+  "Vínculos e contato": [
+    "Affiliations and contact",
+    "Vínculos y contacto"
+  ],
+  "Professor efetivo — FCBA/UFGD": [
+    "Tenured professor — FCBA/UFGD",
+    "Profesor titular — FCBA/UFGD"
+  ],
+  "Desde março de 2020, em Dourados, MS.": [
+    "Since March 2020, in Dourados, MS.",
+    "Desde marzo de 2020, en Dourados, MS."
+  ],
+  "Curador — Herbário DDMS": [
+    "Curator — DDMS Herbarium",
+    "Curador — Herbario DDMS"
+  ],
+  "Desde novembro de 2020.": [
+    "Since November 2020.",
+    "Desde noviembre de 2020."
+  ],
+  "Para colaborações, bancas e conversas sobre": [
+    "For collaborations, examination committees and conversations about",
+    "Para colaboraciones, tribunales y conversaciones sobre"
+  ],
+  "E-mail UFGD": [
+    "UFGD e-mail",
+    "Correo UFGD"
+  ],
+  "E-mail pessoal": [
+    "Personal e-mail",
+    "Correo personal"
+  ],
+  "Tema": [
+    "Subject",
+    "Tema"
+  ],
+  "Sistemática de": [
+    "Systematics of",
+    "Sistemática de"
+  ],
+  "· Myrtaceae · Filogenômica": [
+    "· Myrtaceae · Phylogenomics",
+    "· Myrtaceae · Filogenómica"
+  ],
+  "Identificadores": [
+    "Identifiers",
+    "Identificadores"
+  ],
+  "Use estes IDs ao citar, buscar ou vincular a produção:": [
+    "Use these IDs when citing, searching for or linking the output:",
+    "Use estos ID al citar, buscar o vincular la producción:"
+  ],
+  "Site": [
+    "Website",
+    "Sitio"
+  ],
+  "© 2026 Augusto Giaretta · Sistemática e evolução de": [
+    "© 2026 Augusto Giaretta · Systematics and evolution of",
+    "© 2026 Augusto Giaretta · Sistemática y evolución de"
+  ]
+};
+        var META = {
+  "pt": "Site acadêmico de Augusto Giaretta — sistemática, taxonomia e evolução de Eugenia e Myrtaceae. Publicações, projetos, interesses de pesquisa e trabalho de campo.",
+  "en": "Academic website of Augusto Giaretta — systematics, taxonomy and evolution of Eugenia and Myrtaceae. Publications, projects, research interests and fieldwork.",
+  "es": "Sitio académico de Augusto Giaretta — sistemática, taxonomía y evolución de Eugenia y Myrtaceae. Publicaciones, proyectos, intereses de investigación y trabajo de campo."
+};
+        var PLACES = {
+          en: [['Guiana Francesa','French Guiana'],['São Petersburgo','Saint Petersburg'],
+               ['Reino Unido','United Kingdom'],['Colômbia','Colombia'],['Londres','London'],
+               ['Genebra','Geneva'],['Viena','Vienna'],['Caiena','Cayenne'],['França','France'],
+               ['Suíça','Switzerland'],['Áustria','Austria'],['Rússia','Russia']],
+          es: [['Guiana Francesa','Guayana Francesa'],['São Petersburgo','San Petersburgo'],
+               ['Colômbia','Colombia'],['Genebra','Ginebra'],['Caiena','Cayena'],
+               ['Paris','París'],['França','Francia'],['Suíça','Suiza'],
+               ['Áustria','Austria'],['Rússia','Rusia']]
+        };
+        var lang = 'pt';
+        try {
+          var saved = localStorage.getItem('augusto-giaretta-lang');
+          if (saved === 'en' || saved === 'es' || saved === 'pt') lang = saved;
+        } catch (e) {}
+        function norm(s){ return String(s).replace(/\s+/g, ' ').trim(); }
+        function placeNames(s, idx){
+          var map = PLACES[idx === 0 ? 'en' : 'es'];
+          for (var i = 0; i < map.length; i++)
+            s = s.split(map[i][0]).join(map[i][1]);
+          return s;
+        }
+        function t(text){
+          if (lang === 'pt' || text == null) return text;
+          var idx = lang === 'en' ? 0 : 1;
+          var key = norm(text);
+          if (DICT[key]) return DICT[key][idx];
+          var m = key.match(/^Interior do Herbário (.+?) — (.+?): coleção de exsicatas$/);
+          if (m) return idx === 0
+            ? 'Interior of the ' + m[1] + ' Herbarium — ' + placeNames(m[2], idx) + ': specimen collection'
+            : 'Interior del Herbario ' + m[1] + ' — ' + placeNames(m[2], idx) + ': colección de pliegos';
+          m = key.match(/^Interior do Herbário (.+?) — (.+)\.$/);
+          if (m) return idx === 0
+            ? 'Interior of the ' + m[1] + ' Herbarium — ' + placeNames(m[2], idx) + '.'
+            : 'Interior del Herbario ' + m[1] + ' — ' + placeNames(m[2], idx) + '.';
+          m = key.match(/^Foto de (.+)$/);
+          if (m) return (idx === 0 ? 'Photo of ' : 'Foto de ') + m[1];
+          m = key.match(/^Currículo Lattes de (.+) \(abre em nova aba\)$/);
+          if (m) return idx === 0
+            ? 'Lattes CV of ' + m[1] + ' (opens in a new tab)'
+            : 'Currículum Lattes de ' + m[1] + ' (se abre en una pestaña nueva)';
+          return placeNames(key, idx);
+        }
+        /* guarda os textos originais (PT) para poder voltar */
+        var textNodes = [], attrNodes = [];
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(n){
+            if (!norm(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+            var p = n.parentNode;
+            if (p && (p.tagName === 'SCRIPT' || p.tagName === 'STYLE'))
+              return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        while (walker.nextNode())
+          textNodes.push({ node: walker.currentNode, orig: walker.currentNode.nodeValue });
+        document.querySelectorAll('[alt],[aria-label],[title]').forEach(function(el){
+          ['alt', 'aria-label', 'title'].forEach(function(a){
+            if (el.hasAttribute(a))
+              attrNodes.push({ el: el, attr: a, orig: el.getAttribute(a) });
+          });
+        });
+        function apply(){
+          document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+          var meta = document.querySelector('meta[name="description"]');
+          if (meta) meta.setAttribute('content', META[lang]);
+          textNodes.forEach(function(it){
+            if (lang === 'pt') { it.node.nodeValue = it.orig; return; }
+            var lead = it.orig.match(/^\s*/)[0];
+            var trail = it.orig.match(/\s*$/)[0];
+            it.node.nodeValue = lead + t(it.orig) + trail;
+          });
+          attrNodes.forEach(function(it){
+            it.el.setAttribute(it.attr, lang === 'pt' ? it.orig : t(it.orig));
+          });
+          document.querySelectorAll('.lang-switch button').forEach(function(b){
+            b.setAttribute('aria-pressed',
+              b.getAttribute('data-lang') === lang ? 'true' : 'false');
+          });
+          var toggle = document.getElementById('navToggle');
+          if (toggle) toggle.setAttribute('aria-label',
+            t(toggle.getAttribute('aria-expanded') === 'true' ? 'Fechar menu' : 'Abrir menu'));
+          document.querySelectorAll('a[href*="scholar.google"]').forEach(function(a){
+            a.href = a.href.replace(/([?&])hl=[^&]*/,
+              '$1hl=' + (lang === 'pt' ? 'pt-BR' : lang));
+          });
+        }
+        function setLang(next, remount){
+          if (next !== 'pt' && next !== 'en' && next !== 'es') next = 'pt';
+          lang = next;
+          try { localStorage.setItem('augusto-giaretta-lang', lang); } catch (e) {}
+          apply();
+          if (remount && window.__remountMap) window.__remountMap();
+        }
+        document.querySelectorAll('.lang-switch button').forEach(function(b){
+          b.addEventListener('click', function(){
+            setLang(b.getAttribute('data-lang'), true);
+          });
+        });
+        window.SiteI18n = {
+          t: t,
+          getLang: function(){ return lang; },
+          setLang: setLang
+        };
+        apply();
       })();
     </script>
     <script src="assets/hatch-maps.js"></script>
@@ -1482,6 +2726,7 @@
           ]}
         ];
 
+        var t = window.SiteI18n ? window.SiteI18n.t : function(x){ return x; };
         var frame = document.getElementById('mapaTrajetoria');
         var detail = document.getElementById('mapaDetalhe');
         var fallback = document.getElementById('mapaFallback');
@@ -1502,9 +2747,16 @@
           LAYERS.forEach(function(layer){
             if (!isOn(layer.id)) return;
             layer.points.forEach(function(p){
+              var photo = p[4] || null;
+              function trPhoto(ph){
+                return { src: ph.src, alt: t(ph.alt || ''),
+                  caption: ph.caption ? t(ph.caption) : ph.caption, pos: ph.pos };
+              }
+              photo = !photo ? null :
+                (Array.isArray(photo) ? photo.map(trPhoto) : trPhoto(photo));
               places.push({
-                lat: p[0], lng: p[1], label: p[2],
-                category: layer.id, categoryLabel: layer.label, detail: p[3], photo: p[4] || null
+                lat: p[0], lng: p[1], label: t(p[2]),
+                category: layer.id, categoryLabel: t(layer.label), detail: t(p[3]), photo: photo
               });
             });
           });
@@ -1512,7 +2764,7 @@
         }
         function showHint(){
           detail.innerHTML = '<span class="swatch" aria-hidden="true"></span>' +
-            '<p>Toque em um ponto do mapa para ver o lugar, o ano e o motivo da visita.</p>';
+            '<p>' + t('Toque em um ponto do mapa para ver o lugar, o ano e o motivo da visita.') + '</p>';
         }
         function showPlace(place){
           if (!place){ showHint(); return; }
@@ -1539,13 +2791,13 @@
             if (!isOn(layer.id)) return;
             var col = document.createElement('div');
             var html = '<h3><span class="swatch ' + layer.id + '" aria-hidden="true"></span>' +
-              esc(layer.label) + '</h3><ul>';
+              esc(t(layer.label)) + '</h3><ul>';
             layer.points.forEach(function(p){
-              html += '<li><b>' + esc(p[2]) + '</b> — ' + esc(p[3]);
+              html += '<li><b>' + esc(t(p[2])) + '</b> — ' + esc(t(p[3]));
               var photos = !p[4] ? [] : (Array.isArray(p[4]) ? p[4] : [p[4]]);
               photos.forEach(function(photo){
-                html += '<br><a href="' + esc(photo.src) + '" target="_blank" rel="noopener">Ver foto</a>' +
-                  (photo.caption ? ' — ' + photo.caption : '');
+                html += '<br><a href="' + esc(photo.src) + '" target="_blank" rel="noopener">' + t('Ver foto') + '</a>' +
+                  (photo.caption ? ' — ' + t(photo.caption) : '');
               });
               html += '</li>';
             });
@@ -1558,7 +2810,7 @@
           frame.hidden = true;
           if (fallback) fallback.hidden = false;
           detail.innerHTML = '<span class="swatch" aria-hidden="true"></span>' +
-            '<p>O mapa interativo não carregou neste aparelho; abaixo estão todos os lugares, camada por camada.</p>';
+            '<p>' + t('O mapa interativo não carregou neste aparelho; abaixo estão todos os lugares, camada por camada.') + '</p>';
         }
 
         /* ---- Leque (spiderfy) para pontos sobrepostos/próximos ----
@@ -1590,8 +2842,8 @@
             if (cats.indexOf(label) === -1) cats.push(label);
           });
           detail.innerHTML = '<span class="swatch" aria-hidden="true"></span>' +
-            '<div class="map-detail-txt"><p><b>' + indices.length + ' lugares neste ponto</b> (' +
-            esc(cats.join(' · ')) + ') — toque em um ponto do leque para ver cada visita.</p></div>';
+            '<div class="map-detail-txt"><p><b>' + indices.length + ' ' + t('lugares neste ponto') + '</b> (' +
+            esc(cats.join(' · ')) + ') — ' + t('toque em um ponto do leque para ver cada visita.') + '</p></div>';
         }
         function spiderFollow(){
           if (!spider) return;
@@ -1657,8 +2909,8 @@
           hub.style.left = cx + 'px';
           hub.style.top = cy + 'px';
           hub.textContent = String(n);
-          hub.setAttribute('aria-label', 'Fechar o leque de ' + n + ' lugares');
-          hub.title = 'Fechar leque';
+          hub.setAttribute('aria-label', t('Fechar o leque de') + ' ' + n + ' ' + t('lugares'));
+          hub.title = t('Fechar leque');
           hub.addEventListener('click', closeSpider);
           overlay.appendChild(hub);
           frame.appendChild(overlay);
@@ -1732,7 +2984,7 @@
             }, showFallback);
             if (!places.length){
               detail.innerHTML = '<span class="swatch" aria-hidden="true"></span>' +
-                '<p>Nenhuma camada ligada. Ligue Campo, Herbários ou Congressos para ver os pontos.</p>';
+                '<p>' + t('Nenhuma camada ligada. Ligue Campo, Herbários ou Congressos para ver os pontos.') + '</p>';
             }
           } catch (e) {
             showFallback();
@@ -1743,6 +2995,8 @@
           var box = document.getElementById('toggle-' + layer.id);
           if (box) box.addEventListener('change', mount);
         });
+        /* troca de idioma: remonta o mapa já traduzido */
+        window.__remountMap = mount;
         mount();
       })();
     </script>
